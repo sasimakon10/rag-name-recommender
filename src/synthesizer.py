@@ -35,11 +35,19 @@ if "PYTHAINLP_DATA_DIR" not in os.environ:
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import errors as genai_errors
-from google.genai import types
+from pythainlp.util import normalize
 from pydantic import BaseModel, Field
 
 from src.linguistic_filter import estimate_name_profile
+from src.llm_client import (
+    PRIMARY_LLM_MODEL,
+    GeminiLLMClient,
+    is_daily_quota_error as _is_daily_quota_error,
+    is_rate_limit_429 as _is_rate_limit_429,
+    is_transient_503 as _is_transient_503,
+    mark_embedding_api_call,
+    wait_before_api_call,
+)
 from src.name_validator import (
     _clean,
     validate_existing_recommendations,
@@ -48,7 +56,7 @@ from src.name_validator import (
 from src.retriever import HybridNameRetriever
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-LLM_MODEL_NAME = "gemini-3.5-flash"
+LLM_MODEL_NAME = PRIMARY_LLM_MODEL
 SYNTHESIS_CANDIDATE_POOL = 6
 RETRIEVAL_TOP_K = 20
 RETRIEVAL_POOL_SIZE = 80
@@ -96,35 +104,6 @@ class SynthesizerLLMResponseSchema(BaseModel):
     synthesized_candidates: list[SynthesizedCandidateSchema]
 
 
-def _is_daily_quota_error(exc: Exception) -> bool:
-    """Detect daily quota exhaustion so we stop immediately instead of retrying."""
-    text = str(exc).lower()
-    daily_markers = (
-        "perday",
-        "per_day",
-        "requestsperday",
-        "generaterequestsperday",
-        "daily",
-    )
-    return any(marker in text for marker in daily_markers)
-
-
-def _is_rate_limit_429(exc: Exception) -> bool:
-    """Detect HTTP 429 / RESOURCE_EXHAUSTED rate-limit errors."""
-    if isinstance(exc, genai_errors.APIError) and getattr(exc, "code", None) == 429:
-        return True
-    text = str(exc).lower()
-    return "429" in text or "resource_exhausted" in text
-
-
-def _is_transient_503(exc: Exception) -> bool:
-    """Detect transient HTTP 503 / UNAVAILABLE server load errors."""
-    if isinstance(exc, genai_errors.APIError) and getattr(exc, "code", None) == 503:
-        return True
-    text = str(exc).lower()
-    return "503" in text or "unavailable" in text
-
-
 class NameSynthesizer:
     """Grounded Thai character name recommender and morpheme synthesizer."""
 
@@ -133,14 +112,20 @@ class NameSynthesizer:
         retriever: HybridNameRetriever | None = None,
         api_key: str | None = None,
         model_name: str = LLM_MODEL_NAME,
+        llm_client: GeminiLLMClient | None = None,
     ) -> None:
         load_dotenv(PROJECT_ROOT / ".env")
         self.retriever = retriever if retriever is not None else HybridNameRetriever(api_key=api_key)
         self.model_name = model_name
         resolved_key = api_key or os.getenv("GEMINI_API_KEY")
-        self._client: genai.Client | None = (
-            genai.Client(api_key=resolved_key) if resolved_key else None
+        self._llm_client: GeminiLLMClient = (
+            llm_client
+            if llm_client is not None
+            else GeminiLLMClient(api_key=resolved_key, default_model=model_name)
         )
+        self._client: genai.Client | None = self._llm_client.client
+        self._last_model_used: str | None = None
+        self._last_api_attempts: int = 0
         self._corpus_names: set[str] = {
             _clean(c["name"]) for c in self.retriever.chunks if _clean(c.get("name"))
         }
@@ -216,44 +201,21 @@ class NameSynthesizer:
 {synthesis_instructions}"""
 
     def _call_llm_structured(self, prompt: str) -> SynthesizerLLMResponseSchema:
-        """Invoke the Gemini LLM once with Structured JSON output and safe 429 handling."""
+        """Invoke Gemini via shared GeminiLLMClient (retry/backoff + model auto-fallback)."""
         if self._client is None:
             raise RuntimeError(
                 "GEMINI_API_KEY is not configured. Set it in .env to run synthesis."
             )
 
-        config = types.GenerateContentConfig(
-            response_mime_type="application/json",
+        call_result = self._llm_client.generate_structured(
+            prompt=prompt,
             response_schema=SynthesizerLLMResponseSchema,
             temperature=0.3,
+            preferred_model=self.model_name,
         )
-
-        last_exc: Exception | None = None
-        for attempt in range(2):  # at most 1 retry on non-daily 429
-            try:
-                response = self._client.models.generate_content(
-                    model=self.model_name,
-                    contents=prompt,
-                    config=config,
-                )
-                if getattr(response, "parsed", None) is not None:
-                    return response.parsed
-                if response.text:
-                    return SynthesizerLLMResponseSchema.model_validate_json(response.text)
-                raise ValueError("Empty response from Gemini structured generation.")
-            except Exception as exc:
-                last_exc = exc
-                if _is_daily_quota_error(exc):
-                    raise RuntimeError(
-                        f"Gemini daily quota exhausted ({self.model_name}): {exc}"
-                    ) from exc
-                if (_is_rate_limit_429(exc) or _is_transient_503(exc)) and attempt == 0:
-                    time.sleep(5.0)
-                    continue
-                raise
-
-        assert last_exc is not None
-        raise last_exc
+        self._last_model_used = call_result.model_used
+        self._last_api_attempts = call_result.api_attempts
+        return call_result.parsed
 
     def recommend_and_synthesize(
         self,
@@ -273,6 +235,10 @@ class NameSynthesizer:
             )
 
         # Step 1: Hybrid RAG + Syllable Filter + 3-Layer Sound Clash + Tiered Gender Filter
+        cache_before = len(self.retriever._query_embedding_cache)
+        if normalize(query.strip()) not in self.retriever._query_embedding_cache:
+            wait_before_api_call()
+
         retrieval = self.retriever.search(
             query,
             mode="hybrid",
@@ -283,6 +249,9 @@ class NameSynthesizer:
             max_syllables=max_syl,
             candidate_pool_size=RETRIEVAL_POOL_SIZE,
         )
+        new_embed_calls = len(self.retriever._query_embedding_cache) - cache_before
+        if new_embed_calls > 0:
+            mark_embedding_api_call(new_embed_calls)
 
         # Step 2: Refusal Guardrail (Zero LLM Call)
         if retrieval.is_low_confidence:
@@ -312,7 +281,7 @@ class NameSynthesizer:
         allowed_chunk_ids = [c["chunk_id"] for c in retrieved_chunks]
         allowed_chunks_by_id = {c["chunk_id"]: c for c in retrieved_chunks}
 
-        # Step 3: Single-Call Structured Generation via gemini-2.5-flash
+        # Step 3: Single-Call Structured Generation via GeminiLLMClient (with auto-fallback)
         prompt = self._build_prompt(
             query=query,
             target_gender=target_gender,
@@ -324,6 +293,7 @@ class NameSynthesizer:
         )
         llm_output = self._call_llm_structured(prompt)
         llm_calls_used = 1
+        actual_model_used = self._last_model_used or self.model_name
 
         # Step 4a: Validate existing recommendations against Top-20 ground truth
         raw_existing = [item.model_dump() for item in llm_output.existing_recommendations]
@@ -363,7 +333,7 @@ class NameSynthesizer:
             "is_low_confidence": False,
             "guardrail_message": None,
             "llm_calls_used": llm_calls_used,
-            "model_used": self.model_name,
+            "model_used": actual_model_used,
             "retrieved_top_k_count": len(retrieved_chunks),
             "retrieved_chunk_ids": allowed_chunk_ids,
             "existing_recommendations": valid_existing,

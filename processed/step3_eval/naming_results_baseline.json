@@ -1,0 +1,820 @@
+{
+  "mode": "baseline_single_keyword",
+  "is_complete": true,
+  "loaded_from_cache": false,
+  "selection_strategy": "existing_top1",
+  "initial_existing_character_names": [
+    "กนกพร",
+    "ปาริดารินทร์"
+  ],
+  "final_existing_character_names": [
+    "กนกพร",
+    "ปาริดารินทร์",
+    "ธวัลหทัย",
+    "ณิชมน"
+  ],
+  "total_naming_llm_calls": 2,
+  "character_results": [
+    {
+      "step_index": 1,
+      "char_id": "CHAR_01",
+      "placeholder_label": "หัวหน้าทีม (บอส)",
+      "polysemy_group": "บริสุทธิ์ (มิติความซื่อตรง เที่ยงธรรม ยึดมั่นในมาตรฐาน)",
+      "baseline_query": "บริสุทธิ์",
+      "target_gender": "หญิง",
+      "existing_names_before": [
+        "กนกพร",
+        "ปาริดารินทร์"
+      ],
+      "selected_top1_name": "ธวัลหทัย",
+      "selected_top1_source": "existing_top1",
+      "selected_top1_detail": {
+        "chunk_id": "NAME_0496",
+        "name": "ธวัลหทัย",
+        "pronunciation": "ทะ-วัน-หะ-ไท",
+        "syllable_count": 4,
+        "meaning": "มีใจบริสุทธิ์",
+        "gender": "หญิง",
+        "gender_tier": 1,
+        "gender_tier_label": "Tier 1: หญิง",
+        "soundex": "ท096820",
+        "raw_cosine_score": 0.813103,
+        "bm25_score": 4.233394,
+        "rrf_score": 0.030579,
+        "reason": "สื่อความหมายถึงผู้ที่มีจิตใจบริสุทธิ์ ตรงตามบุคลิกที่ต้องการ เหมาะสำหรับตัวละครหญิง มีความไพเราะ 4 พยางค์"
+      },
+      "existing_names_after": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "ธวัลหทัย"
+      ],
+      "naming_result": {
+        "query": "บริสุทธิ์",
+        "target_gender": "หญิง",
+        "syllable_range": [
+          2,
+          4
+        ],
+        "existing_character_names": [
+          "กนกพร",
+          "ปาริดารินทร์"
+        ],
+        "max_raw_cosine": 0.814772,
+        "min_cosine_threshold": 0.65,
+        "is_low_confidence": false,
+        "guardrail_message": null,
+        "llm_calls_used": 1,
+        "model_used": "gemini-3.5-flash",
+        "retrieved_top_k_count": 20,
+        "retrieved_chunk_ids": [
+          "NAME_0474",
+          "NAME_0258",
+          "NAME_0496",
+          "NAME_0588",
+          "NAME_0928",
+          "NAME_0632",
+          "NAME_1039",
+          "NAME_0812",
+          "NAME_0730",
+          "NAME_0591",
+          "NAME_0808",
+          "NAME_0811",
+          "NAME_0742",
+          "NAME_0303",
+          "NAME_0667",
+          "NAME_0980",
+          "NAME_0866",
+          "NAME_1084",
+          "NAME_0492",
+          "NAME_0850"
+        ],
+        "existing_recommendations": [
+          {
+            "chunk_id": "NAME_0496",
+            "name": "ธวัลหทัย",
+            "pronunciation": "ทะ-วัน-หะ-ไท",
+            "syllable_count": 4,
+            "meaning": "มีใจบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ท096820",
+            "raw_cosine_score": 0.813103,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.030579,
+            "reason": "สื่อความหมายถึงผู้ที่มีจิตใจบริสุทธิ์ ตรงตามบุคลิกที่ต้องการ เหมาะสำหรับตัวละครหญิง มีความไพเราะ 4 พยางค์"
+          },
+          {
+            "chunk_id": "NAME_0588",
+            "name": "ณิชภัทร",
+            "pronunciation": "นิด-ชะ-พัด",
+            "syllable_count": 3,
+            "meaning": "ความงดงามอันบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "น758900",
+            "raw_cosine_score": 0.762426,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.029199,
+            "reason": "หมายถึงความงดงามอันบริสุทธิ์ สื่อถึงความบริสุทธิ์เพียบพร้อมและเป็นมงคล"
+          },
+          {
+            "chunk_id": "NAME_0980",
+            "name": "ศุทธินี",
+            "pronunciation": "สุด-ทิ-นี",
+            "syllable_count": 3,
+            "meaning": "ผู้มีความหมดจด, ผู้มีความบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ส883000",
+            "raw_cosine_score": 0.814772,
+            "bm25_score": 0.0,
+            "rrf_score": 0.016393,
+            "reason": "แปลว่าผู้มีความหมดจดหรือมีความบริสุทธิ์ สื่อความหมายบริสุทธิ์โดยตรง ไพเราะเหมาะกับตัวละครหญิง"
+          },
+          {
+            "chunk_id": "NAME_0812",
+            "name": "ณิชาพัชร์",
+            "pronunciation": "นิ-ชา-พัด",
+            "syllable_count": 3,
+            "meaning": "เพชรที่บริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "น757000",
+            "raw_cosine_score": 0.750492,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.02632,
+            "reason": "หมายถึงเพชรที่บริสุทธิ์ สะท้อนความแข็งแกร่งและบริสุทธิ์เลอค่า"
+          },
+          {
+            "chunk_id": "NAME_0730",
+            "name": "จินต์ศุจี",
+            "pronunciation": "จิน-สุ-จี",
+            "syllable_count": 3,
+            "meaning": "ผู้มีความคิดบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "จ347000",
+            "raw_cosine_score": 0.731142,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.025278,
+            "reason": "หมายถึงผู้มีความคิดบริสุทธิ์ สะท้อนความบริสุทธิ์ทางด้านจิตใจและความคิด"
+          }
+        ],
+        "rejected_existing_recommendations": [],
+        "synthesized_names": [
+          {
+            "name": "ศุจีมน",
+            "pronunciation": "สุ-จี-มน",
+            "combined_meaning": "ผู้มีจิตใจอันบริสุทธิ์",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ศุจี",
+                "meaning": "บริสุทธิ์",
+                "source_id": "NAME_0730",
+                "source_name": "จินต์ศุจี"
+              },
+              {
+                "morpheme": "มน",
+                "meaning": "ใจ",
+                "source_id": "NAME_0928",
+                "source_name": "ณิชมน"
+              }
+            ],
+            "rationale": "เป็นการรวมคำว่า 'ศุจี' (บริสุทธิ์) และ 'มน' (ใจ) ได้ความหมายตรงกับความต้องการบริสุทธิ์ ไม่ซ้ำกับตัวละครเดิม",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "วิมลหทัย",
+            "pronunciation": "วิ-มน-หะ-ไท",
+            "combined_meaning": "ผู้มีใจอันบริสุทธิ์ไร้ราคี",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "วิมล",
+                "meaning": "บริสุทธิ์",
+                "source_id": "NAME_0258",
+                "source_name": "วิมลพรรณ์"
+              },
+              {
+                "morpheme": "หทัย",
+                "meaning": "ใจ",
+                "source_id": "NAME_0496",
+                "source_name": "ธวัลหทัย"
+              }
+            ],
+            "rationale": "นำคำว่า 'วิมล' และ 'หทัย' มาสมาสกัน ได้ความหมายสื่อถึงความบริสุทธิ์ของจิตใจ มีความยาว 4 พยางค์ อ่อนหวาน",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ศุทธินิภา",
+            "pronunciation": "สุด-ทิ-นิ-พา",
+            "combined_meaning": "ดุจดังความบริสุทธิ์ หรือมีแสงแห่งความบริสุทธิ์",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ศุทธิ",
+                "meaning": "ความบริสุทธิ์",
+                "source_id": "NAME_0980",
+                "source_name": "ศุทธินี"
+              },
+              {
+                "morpheme": "นิภา",
+                "meaning": "แสงสว่าง หรือ เสมือน",
+                "source_id": "NAME_0303",
+                "source_name": "กชนิภา"
+              }
+            ],
+            "rationale": "ประสมคำสื่อถึงงดงามบริสุทธิ์เหมือนแสงสว่าง ไพเราะ เหมาะแก่ตัวละครเอกหญิง",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          }
+        ],
+        "rejected_synthesized": [],
+        "extra_valid_synthesized_count": 3,
+        "sound_clash_rejected_log": [
+          {
+            "chunk_id": "NAME_0623",
+            "name": "นิรัชพร",
+            "pronunciation": "นิ-รัด-ชะ-พอน",
+            "soundex": "น975900",
+            "meaning": "บริสุทธิ์และประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.738531,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.027072,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0679",
+            "name": "ธวัลพร",
+            "pronunciation": "ทะ-วัน-พอน",
+            "soundex": "ท095900",
+            "meaning": "บริสุทธิ์และประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.738531,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.026519,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0314",
+            "name": "กมลชนก",
+            "pronunciation": "กะ-มน-ชะ-นก",
+            "soundex": "ก097310",
+            "meaning": "บุตรแห่งความบริสุทธิ์",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.760351,
+            "bm25_score": 0.0,
+            "rrf_score": 0.014493,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0786",
+            "name": "กฤษณาพร",
+            "pronunciation": "กริด-สะ-นา-พอน",
+            "soundex": "ก943590",
+            "meaning": "ดำสนิท",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.716519,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011111,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "syllable_rejected_log": [
+          {
+            "chunk_id": "NAME_1117",
+            "name": "รชต",
+            "syllable_count": 1,
+            "reason": "จำนวนพยางค์น้อยกว่าเกณฑ์ (1 < 2)"
+          },
+          {
+            "chunk_id": "NAME_1110",
+            "name": "พชร",
+            "syllable_count": 1,
+            "reason": "จำนวนพยางค์น้อยกว่าเกณฑ์ (1 < 2)"
+          },
+          {
+            "chunk_id": "NAME_0595",
+            "name": "ดิษย์",
+            "syllable_count": 1,
+            "reason": "จำนวนพยางค์น้อยกว่าเกณฑ์ (1 < 2)"
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "char_id": "CHAR_03",
+      "placeholder_label": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+      "polysemy_group": "บริสุทธิ์ (มิติความไร้เดียงสา อ่อนโยน จริงใจ)",
+      "baseline_query": "บริสุทธิ์",
+      "target_gender": "หญิง",
+      "existing_names_before": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "ธวัลหทัย"
+      ],
+      "selected_top1_name": "ณิชมน",
+      "selected_top1_source": "existing_top1",
+      "selected_top1_detail": {
+        "chunk_id": "NAME_0928",
+        "name": "ณิชมน",
+        "pronunciation": "ชิด-ชะ-มน",
+        "syllable_count": 3,
+        "meaning": "มีใจบริสุทธิ์",
+        "gender": "หญิง",
+        "gender_tier": 1,
+        "gender_tier_label": "Tier 1: หญิง",
+        "soundex": "น703000",
+        "raw_cosine_score": 0.813103,
+        "bm25_score": 4.233394,
+        "rrf_score": 0.028446,
+        "reason": "มีความหมายว่ามีใจบริสุทธิ์ ตรงตามความต้องการของผู้ใช้"
+      },
+      "existing_names_after": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "ธวัลหทัย",
+        "ณิชมน"
+      ],
+      "naming_result": {
+        "query": "บริสุทธิ์",
+        "target_gender": "หญิง",
+        "syllable_range": [
+          2,
+          4
+        ],
+        "existing_character_names": [
+          "กนกพร",
+          "ปาริดารินทร์",
+          "ธวัลหทัย"
+        ],
+        "max_raw_cosine": 0.814772,
+        "min_cosine_threshold": 0.65,
+        "is_low_confidence": false,
+        "guardrail_message": null,
+        "llm_calls_used": 1,
+        "model_used": "gemini-3.5-flash-lite",
+        "retrieved_top_k_count": 20,
+        "retrieved_chunk_ids": [
+          "NAME_0474",
+          "NAME_0258",
+          "NAME_0588",
+          "NAME_0928",
+          "NAME_0632",
+          "NAME_1039",
+          "NAME_0812",
+          "NAME_0730",
+          "NAME_0591",
+          "NAME_0808",
+          "NAME_0811",
+          "NAME_0742",
+          "NAME_0303",
+          "NAME_0667",
+          "NAME_0980",
+          "NAME_0866",
+          "NAME_1084",
+          "NAME_0850",
+          "NAME_0997",
+          "NAME_1025"
+        ],
+        "existing_recommendations": [
+          {
+            "chunk_id": "NAME_0928",
+            "name": "ณิชมน",
+            "pronunciation": "ชิด-ชะ-มน",
+            "syllable_count": 3,
+            "meaning": "มีใจบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "น703000",
+            "raw_cosine_score": 0.813103,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.028446,
+            "reason": "มีความหมายว่ามีใจบริสุทธิ์ ตรงตามความต้องการของผู้ใช้"
+          },
+          {
+            "chunk_id": "NAME_0588",
+            "name": "ณิชภัทร",
+            "pronunciation": "นิด-ชะ-พัด",
+            "syllable_count": 3,
+            "meaning": "ความงดงามอันบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "น758900",
+            "raw_cosine_score": 0.762426,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.029199,
+            "reason": "มีความหมายว่าความงดงามอันบริสุทธิ์ สอดคล้องกับความต้องการ"
+          },
+          {
+            "chunk_id": "NAME_0980",
+            "name": "ศุทธินี",
+            "pronunciation": "สุด-ทิ-นี",
+            "syllable_count": 3,
+            "meaning": "ผู้มีความหมดจด, ผู้มีความบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ส883000",
+            "raw_cosine_score": 0.814772,
+            "bm25_score": 0.0,
+            "rrf_score": 0.016393,
+            "reason": "มีความหมายว่าผู้มีความบริสุทธิ์ เหมาะกับเพศหญิงเป็นอย่างยิ่ง"
+          },
+          {
+            "chunk_id": "NAME_0866",
+            "name": "วิรชา",
+            "pronunciation": "วิ-ระ-ชา",
+            "syllable_count": 3,
+            "meaning": "ผู้ปราศจากมลทิน",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ว970000",
+            "raw_cosine_score": 0.774997,
+            "bm25_score": 0.0,
+            "rrf_score": 0.014925,
+            "reason": "มีความหมายว่าผู้ปราศจากมลทิน สื่อถึงความบริสุทธิ์สะอาด"
+          },
+          {
+            "chunk_id": "NAME_1025",
+            "name": "จิตตวิสุทธิ",
+            "pronunciation": "จิด-ตะ-วิ-สุด",
+            "syllable_count": 4,
+            "meaning": "ความหมดจดของจิต",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "จ440488",
+            "raw_cosine_score": 0.734856,
+            "bm25_score": 0.0,
+            "rrf_score": 0.0125,
+            "reason": "มีความหมายว่าความหมดจดของจิต สอดคล้องกับแนวคิดความบริสุทธิ์"
+          }
+        ],
+        "rejected_existing_recommendations": [],
+        "synthesized_names": [
+          {
+            "name": "ณิชวิมล",
+            "pronunciation": "นิด-วิ-มน",
+            "combined_meaning": "มีความบริสุทธิ์และไร้มลทิน",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ณิช",
+                "meaning": "บริสุทธิ์",
+                "source_id": "NAME_0928",
+                "source_name": "ณิชมน"
+              },
+              {
+                "morpheme": "วิมล",
+                "meaning": "ปราศจากมลทิน",
+                "source_id": "NAME_0258",
+                "source_name": "วิมลพรรณ์"
+              }
+            ],
+            "rationale": "เป็นการนำหน่วยคำจากชื่อณิชมนและวิมลพรรณ์มาสมาสกันเพื่อให้ได้ความหมายว่าบริสุทธิ์และไร้มลทิน มีความไพเราะและ 3 พยางค์",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ศุทธมน",
+            "pronunciation": "สุด-ทะ-มน",
+            "combined_meaning": "ผู้มีใจบริสุทธิ์",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ศุทธ",
+                "meaning": "บริสุทธิ์",
+                "source_id": "NAME_0980",
+                "source_name": "ศุทธินี"
+              },
+              {
+                "morpheme": "มน",
+                "meaning": "ใจ",
+                "source_id": "NAME_0928",
+                "source_name": "ณิชมน"
+              }
+            ],
+            "rationale": "ประสมหน่วยคำจากศุทธินีและณิชมน สื่อถึงจิตใจที่บริสุทธิ์สะอาด 3 พยางค์",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ณิชรดา",
+            "pronunciation": "นิด-ชะ-ระ-ดา",
+            "combined_meaning": "ความบริสุทธิ์อันขาวสะอาด",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ณิช",
+                "meaning": "บริสุทธิ์",
+                "source_id": "NAME_0742",
+                "source_name": "ณิชรัตน์"
+              },
+              {
+                "morpheme": "รดา",
+                "meaning": "ขาวสะอาด",
+                "source_id": "NAME_1084",
+                "source_name": "ศุภรดา"
+              }
+            ],
+            "rationale": "นำหน่วยคำจากณิชรัตน์และศุภรดามาสมาสรวมกัน ได้ 4 พยางค์ สื่อความหมายถึงความบริสุทธิ์และขาวสะอาด",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          }
+        ],
+        "rejected_synthesized": [],
+        "extra_valid_synthesized_count": 3,
+        "sound_clash_rejected_log": [
+          {
+            "chunk_id": "NAME_0496",
+            "name": "ธวัลหทัย",
+            "pronunciation": "ทะ-วัน-หะ-ไท",
+            "soundex": "ท096820",
+            "meaning": "มีใจบริสุทธิ์",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.813103,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.030579,
+            "clashes": [
+              {
+                "existing_name": "ธวัลหทัย",
+                "existing_pronunciation": "ทะ-วัน-หะ-ไท",
+                "existing_soundex": "ท096820",
+                "layers": [
+                  "Layer 1: soundex(udom83)",
+                  "Layer 2: พยางค์แรก",
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 1 soundex(udom83) ตรงกัน (ท096820) กับ 'ธวัลหทัย'",
+                  "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)",
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ไท') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+                ]
+              }
+            ],
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (ท096820) กับ 'ธวัลหทัย' ; Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ไท') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          },
+          {
+            "chunk_id": "NAME_0623",
+            "name": "นิรัชพร",
+            "pronunciation": "นิ-รัด-ชะ-พอน",
+            "soundex": "น975900",
+            "meaning": "บริสุทธิ์และประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.738531,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.027072,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0679",
+            "name": "ธวัลพร",
+            "pronunciation": "ทะ-วัน-พอน",
+            "soundex": "ท095900",
+            "meaning": "บริสุทธิ์และประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.738531,
+            "bm25_score": 4.233394,
+            "rrf_score": 0.026519,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              },
+              {
+                "existing_name": "ธวัลหทัย",
+                "existing_pronunciation": "ทะ-วัน-หะ-ไท",
+                "existing_soundex": "ท096820",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน) ; Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          },
+          {
+            "chunk_id": "NAME_0314",
+            "name": "กมลชนก",
+            "pronunciation": "กะ-มน-ชะ-นก",
+            "soundex": "ก097310",
+            "meaning": "บุตรแห่งความบริสุทธิ์",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.760351,
+            "bm25_score": 0.0,
+            "rrf_score": 0.014493,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0492",
+            "name": "ธมน",
+            "pronunciation": "ทะ-มน",
+            "soundex": "ท030000",
+            "meaning": "สวย",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.752678,
+            "bm25_score": 0.0,
+            "rrf_score": 0.013699,
+            "clashes": [
+              {
+                "existing_name": "ธวัลหทัย",
+                "existing_pronunciation": "ทะ-วัน-หะ-ไท",
+                "existing_soundex": "ท096820",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          },
+          {
+            "chunk_id": "NAME_0786",
+            "name": "กฤษณาพร",
+            "pronunciation": "กริด-สะ-นา-พอน",
+            "soundex": "ก943590",
+            "meaning": "ดำสนิท",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.716519,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011111,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0932",
+            "name": "ธนิดา",
+            "pronunciation": "ทะ-นิ-ดา",
+            "soundex": "ท340000",
+            "meaning": "หนักแน่น",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.682902,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008929,
+            "clashes": [
+              {
+                "existing_name": "ธวัลหทัย",
+                "existing_pronunciation": "ทะ-วัน-หะ-ไท",
+                "existing_soundex": "ท096820",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          }
+        ],
+        "syllable_rejected_log": [
+          {
+            "chunk_id": "NAME_1117",
+            "name": "รชต",
+            "syllable_count": 1,
+            "reason": "จำนวนพยางค์น้อยกว่าเกณฑ์ (1 < 2)"
+          },
+          {
+            "chunk_id": "NAME_1110",
+            "name": "พชร",
+            "syllable_count": 1,
+            "reason": "จำนวนพยางค์น้อยกว่าเกณฑ์ (1 < 2)"
+          },
+          {
+            "chunk_id": "NAME_0595",
+            "name": "ดิษย์",
+            "syllable_count": 1,
+            "reason": "จำนวนพยางค์น้อยกว่าเกณฑ์ (1 < 2)"
+          }
+        ]
+      }
+    }
+  ]
+}

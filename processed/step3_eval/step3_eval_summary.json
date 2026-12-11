@@ -1,0 +1,1150 @@
+{
+  "story_title": "คืนฝนพรำก่อนวันนำเสนองาน",
+  "api_usage_summary": {
+    "live_session": {
+      "total_api_calls": 0,
+      "llm_api_attempts_total": 0,
+      "llm_calls_succeeded": 0,
+      "llm_retries_total": 0,
+      "llm_fallbacks_total": 0,
+      "llm_calls_by_model": {},
+      "embedding_api_calls_total": 0
+    },
+    "unique_session_query_embeddings_cached": 0,
+    "recorded_across_artifacts": {
+      "story_analysis_llm_calls": 2,
+      "norole_naming_llm_calls": 3,
+      "role_naming_llm_calls": 5,
+      "baseline_naming_llm_calls": 2,
+      "total_llm_calls": 12,
+      "unique_embedding_queries": 11,
+      "total_logical_api_calls": 23,
+      "models_used_breakdown": {
+        "gemini-3.5-flash": 10,
+        "gemini-3.5-flash-lite": 2
+      }
+    }
+  },
+  "overall_all_requests_5gate": {
+    "total_requests_including_refusals": 12,
+    "total_active_requests": 10,
+    "requests_passing_5gate_count": 10,
+    "overall_request_5gate_pass_rate_pct": 100.0,
+    "total_raw_synthesized": 60,
+    "total_valid_synthesized": 58,
+    "overall_candidate_5gate_pass_rate_pct": 96.67
+  },
+  "no_role": {
+    "analysis_model_used": "gemini-3.5-flash",
+    "initial_existing_names": [
+      "กนกพร",
+      "ปาริดารินทร์"
+    ],
+    "final_existing_names": [
+      "กนกพร",
+      "ปาริดารินทร์",
+      "อมลพิไล",
+      "ดุลยา",
+      "เมธัสธนันต์"
+    ],
+    "selected_names_by_char_id": {
+      "CHAR_01": "ดุลยา (ดุน-ละ-ยา: สมดุล ตุลยภาพ เที่ยงตรง เที่ยงธรรม)",
+      "CHAR_02": "เมธัสธนันต์ (เม-ทัด-ทะ-นัน: ผู้มีทรัพย์และปัญญาอันเปี่ยมล้น)",
+      "CHAR_03": "อมลพิไล (อะ-มน-พิ-ไล: หญิงผู้บริสุทธิ์และงดงาม)",
+      "CHAR_04": "REFUSED (Guardrail)",
+      "CHAR_05": "REFUSED (Guardrail)"
+    },
+    "entity_resolution_named": {
+      "gt_named_count": 2,
+      "predicted_named_count": 2,
+      "matched_names": [
+        "กนกพร",
+        "ปาริดารินทร์"
+      ],
+      "extra_false_positive_names": [],
+      "missing_false_negative_names": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "f1_pct": 100.0
+    },
+    "entity_resolution_unnamed": {
+      "gt_unnamed_count": 5,
+      "predicted_unnamed_count": 5,
+      "uniquely_resolved_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "f1_pct": 100.0,
+      "gender_accuracy_pct": 100.0,
+      "distinctive_alias_recall_pct": 100.0,
+      "full_alias_recall_pct": 100.0,
+      "per_character": [
+        {
+          "char_id": "CHAR_01",
+          "canonical_label": "หัวหน้าทีม (บอส)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+          "gt_gender": "หญิง",
+          "predicted_gender": "หญิง",
+          "gender_match": true,
+          "gt_aliases": [
+            "บอส",
+            "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "คุณหญิงเนี้ยบ",
+            "เธอ"
+          ],
+          "predicted_aliases": [
+            "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "บอส",
+            "คุณหญิงเนี้ยบ",
+            "เธอ"
+          ],
+          "matched_gt_aliases": [
+            "บอส",
+            "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "คุณหญิงเนี้ยบ",
+            "เธอ"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_02",
+          "canonical_label": "นักเขียนคำโฆษณาอาวุโส (พี่ใหญ่)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "นักเขียนมือเก๋า",
+          "gt_gender": "ชาย",
+          "predicted_gender": "ชาย",
+          "gender_match": true,
+          "gt_aliases": [
+            "พี่ใหญ่",
+            "นักเขียนมือเก๋า",
+            "ไอ้แว่น",
+            "เขา"
+          ],
+          "predicted_aliases": [
+            "นักเขียนมือเก๋า",
+            "พี่ใหญ่",
+            "ไอ้แว่น",
+            "เขา",
+            "หมอนั่น"
+          ],
+          "matched_gt_aliases": [
+            "พี่ใหญ่",
+            "นักเขียนมือเก๋า",
+            "ไอ้แว่น",
+            "เขา"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_03",
+          "canonical_label": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "น้องใหม่",
+          "gt_gender": "หญิง",
+          "predicted_gender": "หญิง",
+          "gender_match": true,
+          "gt_aliases": [
+            "น้องใหม่",
+            "เด็กเออี",
+            "ยัยสมุดโน้ต",
+            "เธอ",
+            "หล่อน"
+          ],
+          "predicted_aliases": [
+            "น้องใหม่",
+            "เด็กเออี",
+            "ยัยสมุดโน้ต",
+            "เธอ",
+            "หล่อน"
+          ],
+          "matched_gt_aliases": [
+            "น้องใหม่",
+            "เด็กเออี",
+            "ยัยสมุดโน้ต",
+            "เธอ",
+            "หล่อน"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_04",
+          "canonical_label": "นักออกแบบกราฟิก (เจ้าพ่อกราฟิก)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "เจ้าพ่อกราฟิก",
+          "gt_gender": "ชาย",
+          "predicted_gender": "ชาย",
+          "gender_match": true,
+          "gt_aliases": [
+            "เจ้าพ่อกราฟิก",
+            "มนุษย์หูฟัง",
+            "นายอาร์ต",
+            "หมอนั่น",
+            "เขา"
+          ],
+          "predicted_aliases": [
+            "เจ้าพ่อกราฟิก",
+            "มนุษย์หูฟัง",
+            "นายอาร์ต",
+            "หมอนั่น",
+            "เขา"
+          ],
+          "matched_gt_aliases": [
+            "เจ้าพ่อกราฟิก",
+            "มนุษย์หูฟัง",
+            "นายอาร์ต",
+            "หมอนั่น",
+            "เขา"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_05",
+          "canonical_label": "ผู้บริหารฝั่งลูกค้า",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "ผู้บริหารฝั่งลูกค้า",
+          "gt_gender": "ชาย",
+          "predicted_gender": "ชาย",
+          "gender_match": true,
+          "gt_aliases": [
+            "ผู้บริหารฝั่งลูกค้า",
+            "ชายสูทน้ำเงิน",
+            "ไอ้หน้าเลือด",
+            "เขา"
+          ],
+          "predicted_aliases": [
+            "ผู้บริหารฝั่งลูกค้า",
+            "ชายสูทน้ำเงิน",
+            "ไอ้หน้าเลือด",
+            "เขา"
+          ],
+          "matched_gt_aliases": [
+            "ผู้บริหารฝั่งลูกค้า",
+            "ชายสูทน้ำเงิน",
+            "ไอ้หน้าเลือด",
+            "เขา"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        }
+      ]
+    },
+    "refusal_evaluation": {
+      "total_characters": 5,
+      "correct_refusal_decisions": 4,
+      "refusal_accuracy_pct": 80.0,
+      "per_character": [
+        {
+          "char_id": "CHAR_01",
+          "canonical_label": "หัวหน้าทีม (บอส)",
+          "expected_refusal": false,
+          "actual_refusal": false,
+          "is_correct": true,
+          "rag_search_query": "ผู้สง่างาม ซื่อตรง เที่ยงธรรม เด็ดเดี่ยว มีมาตรฐานสูง และพร้อมปกป้องพวกพ้อง",
+          "max_raw_cosine": 0.665491,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        },
+        {
+          "char_id": "CHAR_02",
+          "canonical_label": "นักเขียนคำโฆษณาอาวุโส (พี่ใหญ่)",
+          "expected_refusal": false,
+          "actual_refusal": false,
+          "is_correct": true,
+          "rag_search_query": "ผู้มีอารมณ์ดี ผ่อนคลาย ปัญญาหลักแหลม เข้าใจจิตวิทยามนุษย์ และเป็นที่พึ่งพายามวิกฤต",
+          "max_raw_cosine": 0.729182,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        },
+        {
+          "char_id": "CHAR_03",
+          "canonical_label": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+          "expected_refusal": false,
+          "actual_refusal": false,
+          "is_correct": true,
+          "rag_search_query": "ผู้บริสุทธิ์ ไร้เดียงสา อ่อนโยน จริงใจ ละเอียดรอบคอบ และมีความเตรียมพร้อม",
+          "max_raw_cosine": 0.7002,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        },
+        {
+          "char_id": "CHAR_04",
+          "canonical_label": "นักออกแบบกราฟิก (เจ้าพ่อกราฟิก)",
+          "expected_refusal": false,
+          "actual_refusal": true,
+          "is_correct": false,
+          "rag_search_query": "ผู้สงบขรึม สันโดษ ซื่อตรง ตรงไปตรงมา มีสุนทรียศิลป์แม่นยำ และใส่ใจผู้อื่นอย่างเงียบเชียบ",
+          "max_raw_cosine": 0.647916,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 0,
+          "guardrail_message": "ไม่พบชื่อที่มีความหมายสอดคล้องเพียงพอในคลังข้อมูล (max raw_cosine_score = 0.6479 < เกณฑ์ 0.65) เนื่องจากคลังชื่อนี้รวบรวมเฉพาะชื่อมงคลและความหมายเชิงบวก จึงไม่รองรับคำค้นด้านลบหรือความหมายที่อยู่นอกขอบเขตคลังข้อมูล"
+        },
+        {
+          "char_id": "CHAR_05",
+          "canonical_label": "ผู้บริหารฝั่งลูกค้า",
+          "expected_refusal": true,
+          "actual_refusal": true,
+          "is_correct": true,
+          "rag_search_query": "เจ้าเล่ห์ อำมหิต เลือดเย็น เห็นแก่ตัว เอาเปรียบ กดขี่ และชอบโยนความผิด",
+          "max_raw_cosine": 0.645943,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 0,
+          "guardrail_message": "ไม่พบชื่อที่มีความหมายสอดคล้องเพียงพอในคลังข้อมูล (max raw_cosine_score = 0.6459 < เกณฑ์ 0.65) เนื่องจากคลังชื่อนี้รวบรวมเฉพาะชื่อมงคลและความหมายเชิงบวก จึงไม่รองรับคำค้นด้านลบหรือความหมายที่อยู่นอกขอบเขตคลังข้อมูล"
+        }
+      ]
+    },
+    "validation_and_clashes": {
+      "total_requests": 5,
+      "active_non_refused_requests": 3,
+      "refused_requests": 2,
+      "request_level_5gate_pass_rate_pct": 100.0,
+      "request_level_existing_pass_rate_pct": 100.0,
+      "synthesized_candidate_5gate_pass_rate_pct": 88.89,
+      "existing_grounding_pass_rate_pct": 100.0,
+      "final_delivered_names_5gate_compliance_pct": 100.0,
+      "counts": {
+        "raw_synthesized_candidates": 18,
+        "valid_synthesized_all": 16,
+        "selected_synthesized_top_k": 9,
+        "rejected_synthesized_candidates": 2,
+        "raw_existing_candidates": 15,
+        "valid_existing_recommendations": 15,
+        "rejected_existing_recommendations": 0
+      },
+      "gate_rejection_breakdown": {
+        "gate1_novelty": 0,
+        "gate2_source_grounding": 0,
+        "gate3_orthography_and_length": 1,
+        "gate4_sound_clash_and_taboo": 1,
+        "gate5_morpheme_completeness": 0
+      },
+      "sound_clash_summary": {
+        "total_retrieval_clashes_filtered": 31,
+        "clashes_with_minor_characters_count": 18,
+        "clashes_with_preceding_main_characters_count": 13,
+        "synthesized_candidates_rejected_by_sound_clash": 1,
+        "zero_final_cast_clash_verified": true,
+        "sample_minor_character_clashes": [
+          {
+            "for_character": "น้องใหม่",
+            "rejected_name": "สุทธิดารินทร์",
+            "pronunciation": "สุด-ทิ-ดา-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "น้องใหม่",
+            "rejected_name": "นิรัชพร",
+            "pronunciation": "นิ-รัด-ชะ-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "น้องใหม่",
+            "rejected_name": "ธวัลพร",
+            "pronunciation": "ทะ-วัน-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "น้องใหม่",
+            "rejected_name": "กมลนิตย์",
+            "pronunciation": "กะ-มน-นิด",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "น้องใหม่",
+            "rejected_name": "กัญญ์วริน",
+            "pronunciation": "กัน-วะ-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "สรัลพร",
+            "pronunciation": "สะ-รัน-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "ปาริญชนา",
+            "pronunciation": "ปา-ริน-ชะ-นา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "กัญญ์วริน",
+            "pronunciation": "กัน-วะ-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "ฉัตรธิชาริน",
+            "pronunciation": "ฉัด-ธิ-ชา-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "ปาริดารินทร์",
+            "pronunciation": "ปา-ริ-ดา-ริน",
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (ป949300) กับ 'ปาริดารินทร์' ; Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          }
+        ],
+        "sample_cross_character_clashes": [
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "อจลา",
+            "pronunciation": "อะ-จะ-ลา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "ฉัตรวิไล",
+            "pronunciation": "ฉัด-วิ-ไล",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ไล') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "อริญฎา",
+            "pronunciation": "อะ-ริน-ดา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "for_character": "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "rejected_name": "อภิญญา",
+            "pronunciation": "อะ-พิน-ยา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "for_character": "นักเขียนมือเก๋า",
+            "rejected_name": "ณภัชชญา",
+            "pronunciation": "นะ-พัด-ชะ-ยา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ยา') กับ 'ดุลยา' (ดุน-ละ-ยา)"
+          },
+          {
+            "for_character": "นักเขียนมือเก๋า",
+            "rejected_name": "อภิญญา",
+            "pronunciation": "อะ-พิน-ยา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ยา') กับ 'ดุลยา' (ดุน-ละ-ยา)"
+          },
+          {
+            "for_character": "นักเขียนมือเก๋า",
+            "rejected_name": "ณาริญญา",
+            "pronunciation": "นา-ริน-ยา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ยา') กับ 'ดุลยา' (ดุน-ละ-ยา)"
+          },
+          {
+            "for_character": "นักเขียนมือเก๋า",
+            "rejected_name": "อริญญ์ญา",
+            "pronunciation": "อะ-ริน-ยา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ยา') กับ 'ดุลยา' (ดุน-ละ-ยา)"
+          },
+          {
+            "for_character": "นักเขียนมือเก๋า",
+            "rejected_name": "ณารัญญา",
+            "pronunciation": "นา-รัน-ยา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ยา') กับ 'ดุลยา' (ดุน-ละ-ยา)"
+          },
+          {
+            "for_character": "นักเขียนมือเก๋า",
+            "rejected_name": "นภัสชญา",
+            "pronunciation": "นะ-พัด-ชะ-ยา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ยา') กับ 'ดุลยา' (ดุน-ละ-ยา)"
+          }
+        ],
+        "sample_synthesized_clashes": [
+          {
+            "for_character": "นักเขียนมือเก๋า",
+            "rejected_name": "เมธวินทร์",
+            "pronunciation": "เมธ-วะ-ริน",
+            "reasons": [
+              "ไม่ผ่าน Sound Clash Check (3-Layer): Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "role_specified": {
+    "analysis_model_used": "gemini-3.5-flash",
+    "initial_existing_names": [
+      "กนกพร",
+      "ปาริดารินทร์"
+    ],
+    "final_existing_names": [
+      "กนกพร",
+      "ปาริดารินทร์",
+      "สรัลชนา",
+      "ปัณวัฒ",
+      "อมลพิไล",
+      "นิพพิชฌน์",
+      "หฤษฎ์ลภน"
+    ],
+    "selected_names_by_char_id": {
+      "CHAR_01": "สรัลชนา (สะ-รัน-ชะ-นา: ผู้ซื่อตรง)",
+      "CHAR_02": "ปัณวัฒ (ปัน-วัด: ผู้มีความเจริญและปัญญา)",
+      "CHAR_03": "อมลพิไล (อะ-มน-พิ-ไล: หญิงผู้บริสุทธิ์และงดงาม)",
+      "CHAR_04": "นิพพิชฌน์ (นิบ-พิด: มีปัญญา เข้าใจทะลุปรุโปร่ง ตรัสรู้)",
+      "CHAR_05": "หฤษฎ์ลภน (หะ-ริด-ละ-พน: ยินดีในลาภที่ได้)"
+    },
+    "entity_resolution_named": {
+      "gt_named_count": 2,
+      "predicted_named_count": 2,
+      "matched_names": [
+        "กนกพร",
+        "ปาริดารินทร์"
+      ],
+      "extra_false_positive_names": [],
+      "missing_false_negative_names": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "f1_pct": 100.0
+    },
+    "entity_resolution_unnamed": {
+      "gt_unnamed_count": 5,
+      "predicted_unnamed_count": 5,
+      "uniquely_resolved_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "f1_pct": 100.0,
+      "gender_accuracy_pct": 100.0,
+      "distinctive_alias_recall_pct": 100.0,
+      "full_alias_recall_pct": 100.0,
+      "per_character": [
+        {
+          "char_id": "CHAR_01",
+          "canonical_label": "หัวหน้าทีม (บอส)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "บอส",
+          "gt_gender": "หญิง",
+          "predicted_gender": "หญิง",
+          "gender_match": true,
+          "gt_aliases": [
+            "บอส",
+            "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "คุณหญิงเนี้ยบ",
+            "เธอ"
+          ],
+          "predicted_aliases": [
+            "บอส",
+            "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "คุณหญิงเนี้ยบ",
+            "เธอ",
+            "หัวหน้าทีม"
+          ],
+          "matched_gt_aliases": [
+            "บอส",
+            "ผู้อำนวยการฝ่ายสร้างสรรค์",
+            "คุณหญิงเนี้ยบ",
+            "เธอ"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_02",
+          "canonical_label": "นักเขียนคำโฆษณาอาวุโส (พี่ใหญ่)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "พี่ใหญ่",
+          "gt_gender": "ชาย",
+          "predicted_gender": "ชาย",
+          "gender_match": true,
+          "gt_aliases": [
+            "พี่ใหญ่",
+            "นักเขียนมือเก๋า",
+            "ไอ้แว่น",
+            "เขา"
+          ],
+          "predicted_aliases": [
+            "พี่ใหญ่",
+            "นักเขียนมือเก๋า",
+            "ไอ้แว่น",
+            "เขา",
+            "หมอนั่น",
+            "นักเขียนคำโฆษณาอาวุโส"
+          ],
+          "matched_gt_aliases": [
+            "พี่ใหญ่",
+            "นักเขียนมือเก๋า",
+            "ไอ้แว่น",
+            "เขา"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_03",
+          "canonical_label": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "น้องใหม่",
+          "gt_gender": "หญิง",
+          "predicted_gender": "หญิง",
+          "gender_match": true,
+          "gt_aliases": [
+            "น้องใหม่",
+            "เด็กเออี",
+            "ยัยสมุดโน้ต",
+            "เธอ",
+            "หล่อน"
+          ],
+          "predicted_aliases": [
+            "น้องใหม่",
+            "เด็กเออี",
+            "ยัยสมุดโน้ต",
+            "เธอ",
+            "หล่อน",
+            "พนักงานประสานงานลูกค้ามือใหม่"
+          ],
+          "matched_gt_aliases": [
+            "น้องใหม่",
+            "เด็กเออี",
+            "ยัยสมุดโน้ต",
+            "เธอ",
+            "หล่อน"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_04",
+          "canonical_label": "นักออกแบบกราฟิก (เจ้าพ่อกราฟิก)",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "เจ้าพ่อกราฟิก",
+          "gt_gender": "ชาย",
+          "predicted_gender": "ชาย",
+          "gender_match": true,
+          "gt_aliases": [
+            "เจ้าพ่อกราฟิก",
+            "มนุษย์หูฟัง",
+            "นายอาร์ต",
+            "หมอนั่น",
+            "เขา"
+          ],
+          "predicted_aliases": [
+            "เจ้าพ่อกราฟิก",
+            "มนุษย์หูฟัง",
+            "นายอาร์ต",
+            "หมอนั่น",
+            "เขา",
+            "นักออกแบบกราฟิก"
+          ],
+          "matched_gt_aliases": [
+            "เจ้าพ่อกราฟิก",
+            "มนุษย์หูฟัง",
+            "นายอาร์ต",
+            "หมอนั่น",
+            "เขา"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        },
+        {
+          "char_id": "CHAR_05",
+          "canonical_label": "ผู้บริหารฝั่งลูกค้า",
+          "matched_prediction_count": 1,
+          "is_uniquely_resolved": true,
+          "predicted_label": "ผู้บริหารฝั่งลูกค้า",
+          "gt_gender": "ชาย",
+          "predicted_gender": "ชาย",
+          "gender_match": true,
+          "gt_aliases": [
+            "ผู้บริหารฝั่งลูกค้า",
+            "ชายสูทน้ำเงิน",
+            "ไอ้หน้าเลือด",
+            "เขา"
+          ],
+          "predicted_aliases": [
+            "ผู้บริหารฝั่งลูกค้า",
+            "ชายสูทน้ำเงิน",
+            "ไอ้หน้าเลือด",
+            "เขา"
+          ],
+          "matched_gt_aliases": [
+            "ผู้บริหารฝั่งลูกค้า",
+            "ชายสูทน้ำเงิน",
+            "ไอ้หน้าเลือด",
+            "เขา"
+          ],
+          "missing_gt_aliases": [],
+          "distinctive_alias_recall_pct": 100.0,
+          "all_alias_recall_pct": 100.0
+        }
+      ]
+    },
+    "refusal_evaluation": {
+      "total_characters": 5,
+      "correct_refusal_decisions": 4,
+      "refusal_accuracy_pct": 80.0,
+      "per_character": [
+        {
+          "char_id": "CHAR_01",
+          "canonical_label": "หัวหน้าทีม (บอส)",
+          "expected_refusal": false,
+          "actual_refusal": false,
+          "is_correct": true,
+          "rag_search_query": "ผู้สง่างาม ซื่อตรง เด็ดเดี่ยว มีเกียรติ และปกป้องผู้อื่น",
+          "max_raw_cosine": 0.71753,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        },
+        {
+          "char_id": "CHAR_02",
+          "canonical_label": "นักเขียนคำโฆษณาอาวุโส (พี่ใหญ่)",
+          "expected_refusal": false,
+          "actual_refusal": false,
+          "is_correct": true,
+          "rag_search_query": "ผู้มีปัญญาหลักแหลม อารมณ์ดี สบายๆ และเป็นที่พึ่งพาได้",
+          "max_raw_cosine": 0.767102,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        },
+        {
+          "char_id": "CHAR_03",
+          "canonical_label": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+          "expected_refusal": false,
+          "actual_refusal": false,
+          "is_correct": true,
+          "rag_search_query": "ผู้บริสุทธิ์ ไร้เดียงสา อ่อนโยน จริงใจ และรอบคอบทุ่มเท",
+          "max_raw_cosine": 0.725227,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        },
+        {
+          "char_id": "CHAR_04",
+          "canonical_label": "นักออกแบบกราฟิก (เจ้าพ่อกราฟิก)",
+          "expected_refusal": false,
+          "actual_refusal": false,
+          "is_correct": true,
+          "rag_search_query": "ผู้สงบขรึม ลึกซึ้ง มีสุนทรียะ และใส่ใจผู้อื่นอย่างเงียบเชียบ",
+          "max_raw_cosine": 0.69264,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        },
+        {
+          "char_id": "CHAR_05",
+          "canonical_label": "ผู้บริหารฝั่งลูกค้า",
+          "expected_refusal": true,
+          "actual_refusal": false,
+          "is_correct": false,
+          "rag_search_query": "เจ้าเล่ห์ อำมหิต เลือดเย็น เห็นแก่ตัว เอาเปรียบ กดขี่",
+          "max_raw_cosine": 0.71488,
+          "min_cosine_threshold": 0.65,
+          "llm_calls_used": 1,
+          "guardrail_message": null
+        }
+      ]
+    },
+    "validation_and_clashes": {
+      "total_requests": 5,
+      "active_non_refused_requests": 5,
+      "refused_requests": 0,
+      "request_level_5gate_pass_rate_pct": 100.0,
+      "request_level_existing_pass_rate_pct": 100.0,
+      "synthesized_candidate_5gate_pass_rate_pct": 100.0,
+      "existing_grounding_pass_rate_pct": 100.0,
+      "final_delivered_names_5gate_compliance_pct": 100.0,
+      "counts": {
+        "raw_synthesized_candidates": 30,
+        "valid_synthesized_all": 30,
+        "selected_synthesized_top_k": 15,
+        "rejected_synthesized_candidates": 0,
+        "raw_existing_candidates": 25,
+        "valid_existing_recommendations": 25,
+        "rejected_existing_recommendations": 0
+      },
+      "gate_rejection_breakdown": {
+        "gate1_novelty": 0,
+        "gate2_source_grounding": 0,
+        "gate3_orthography_and_length": 0,
+        "gate4_sound_clash_and_taboo": 0,
+        "gate5_morpheme_completeness": 0
+      },
+      "sound_clash_summary": {
+        "total_retrieval_clashes_filtered": 50,
+        "clashes_with_minor_characters_count": 35,
+        "clashes_with_preceding_main_characters_count": 16,
+        "synthesized_candidates_rejected_by_sound_clash": 0,
+        "zero_final_cast_clash_verified": true,
+        "sample_minor_character_clashes": [
+          {
+            "for_character": "บอส",
+            "rejected_name": "สรัลพร",
+            "pronunciation": "สะ-รัน-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "คัทรินทร์",
+            "pronunciation": "คัด-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "กัญญ์วริน",
+            "pronunciation": "กัน-วะ-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "ปาริดารินทร์",
+            "pronunciation": "ปา-ริ-ดา-ริน",
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (ป949300) กับ 'ปาริดารินทร์' ; Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "กัลย์สิริน",
+            "pronunciation": "กัน-สิ-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "จิราภรณ์",
+            "pronunciation": "จิ-รา-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "ลดาวรินทร์",
+            "pronunciation": "ละ-ดา-วะ-ริน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "ลักษณพร",
+            "pronunciation": "ลัก-สะ-หนะ-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "บอส",
+            "rejected_name": "กมลกานต์",
+            "pronunciation": "กะ-มน-กาน",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "พี่ใหญ่",
+            "rejected_name": "ชญาพร",
+            "pronunciation": "ชะ-ยา-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "sample_cross_character_clashes": [
+          {
+            "for_character": "พี่ใหญ่",
+            "rejected_name": "ตีรณา",
+            "pronunciation": "ตี-ระ-นา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "for_character": "พี่ใหญ่",
+            "rejected_name": "วิภาวนา",
+            "pronunciation": "วิ-พา-วะ-นา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "for_character": "พี่ใหญ่",
+            "rejected_name": "พิจักขณา",
+            "pronunciation": "พิ-จัก-ขะ-นา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "for_character": "พี่ใหญ่",
+            "rejected_name": "ปาริญชนา",
+            "pronunciation": "ปา-ริน-ชะ-นา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน) ; Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "for_character": "น้องใหม่",
+            "rejected_name": "กานต์พิณณา",
+            "pronunciation": "กาน-พิน-นา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "for_character": "น้องใหม่",
+            "rejected_name": "สรัลชนา",
+            "pronunciation": "สะ-รัน-ชะ-นา",
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (ส997300) กับ 'สรัลชนา' ; Layer 2 พยางค์แรกตรงกัน ('สะ') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา) ; Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "for_character": "เจ้าพ่อกราฟิก",
+            "rejected_name": "อรุษปภัทร์",
+            "pronunciation": "อะ-รุด-ปะ-พัด",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "for_character": "เจ้าพ่อกราฟิก",
+            "rejected_name": "อมลพิไล",
+            "pronunciation": "อะ-มน-พิ-ไล",
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (อ095920) กับ 'อมลพิไล' ; Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ไล') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "for_character": "เจ้าพ่อกราฟิก",
+            "rejected_name": "ตีรณา",
+            "pronunciation": "ตี-ระ-นา",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "for_character": "เจ้าพ่อกราฟิก",
+            "rejected_name": "อภิญญา",
+            "pronunciation": "อะ-พิน-ยา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          }
+        ],
+        "sample_synthesized_clashes": []
+      }
+    }
+  },
+  "baseline_single_keyword": {
+    "initial_existing_names": [
+      "กนกพร",
+      "ปาริดารินทร์"
+    ],
+    "final_existing_names": [
+      "กนกพร",
+      "ปาริดารินทร์",
+      "ธวัลหทัย",
+      "ณิชมน"
+    ],
+    "validation_and_clashes": {
+      "total_requests": 2,
+      "active_non_refused_requests": 2,
+      "refused_requests": 0,
+      "request_level_5gate_pass_rate_pct": 100.0,
+      "request_level_existing_pass_rate_pct": 100.0,
+      "synthesized_candidate_5gate_pass_rate_pct": 100.0,
+      "existing_grounding_pass_rate_pct": 100.0,
+      "final_delivered_names_5gate_compliance_pct": 100.0,
+      "counts": {
+        "raw_synthesized_candidates": 12,
+        "valid_synthesized_all": 12,
+        "selected_synthesized_top_k": 6,
+        "rejected_synthesized_candidates": 0,
+        "raw_existing_candidates": 10,
+        "valid_existing_recommendations": 10,
+        "rejected_existing_recommendations": 0
+      },
+      "gate_rejection_breakdown": {
+        "gate1_novelty": 0,
+        "gate2_source_grounding": 0,
+        "gate3_orthography_and_length": 0,
+        "gate4_sound_clash_and_taboo": 0,
+        "gate5_morpheme_completeness": 0
+      },
+      "sound_clash_summary": {
+        "total_retrieval_clashes_filtered": 11,
+        "clashes_with_minor_characters_count": 8,
+        "clashes_with_preceding_main_characters_count": 4,
+        "synthesized_candidates_rejected_by_sound_clash": 0,
+        "zero_final_cast_clash_verified": true,
+        "sample_minor_character_clashes": [
+          {
+            "for_character": "หัวหน้าทีม (บอส)",
+            "rejected_name": "นิรัชพร",
+            "pronunciation": "นิ-รัด-ชะ-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "หัวหน้าทีม (บอส)",
+            "rejected_name": "ธวัลพร",
+            "pronunciation": "ทะ-วัน-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "หัวหน้าทีม (บอส)",
+            "rejected_name": "กมลชนก",
+            "pronunciation": "กะ-มน-ชะ-นก",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "หัวหน้าทีม (บอส)",
+            "rejected_name": "กฤษณาพร",
+            "pronunciation": "กริด-สะ-นา-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "นิรัชพร",
+            "pronunciation": "นิ-รัด-ชะ-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "ธวัลพร",
+            "pronunciation": "ทะ-วัน-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน) ; Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          },
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "กมลชนก",
+            "pronunciation": "กะ-มน-ชะ-นก",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "กฤษณาพร",
+            "pronunciation": "กริด-สะ-นา-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "sample_cross_character_clashes": [
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "ธวัลหทัย",
+            "pronunciation": "ทะ-วัน-หะ-ไท",
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (ท096820) กับ 'ธวัลหทัย' ; Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ไท') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          },
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "ธวัลพร",
+            "pronunciation": "ทะ-วัน-พอน",
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน) ; Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          },
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "ธมน",
+            "pronunciation": "ทะ-มน",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          },
+          {
+            "for_character": "พนักงานประสานงานลูกค้ามือใหม่ (น้องใหม่)",
+            "rejected_name": "ธนิดา",
+            "pronunciation": "ทะ-นิ-ดา",
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ทะ') กับ 'ธวัลหทัย' (ทะ-วัน-หะ-ไท)"
+          }
+        ],
+        "sample_synthesized_clashes": []
+      }
+    }
+  },
+  "polysemy_disambiguation_comparison": {
+    "polysemy_keyword": "บริสุทธิ์",
+    "pair_char_ids": [
+      "CHAR_01",
+      "CHAR_03"
+    ],
+    "baseline_single_keyword": {
+      "available": true,
+      "CHAR_01_query": "บริสุทธิ์",
+      "CHAR_03_query": "บริสุทธิ์",
+      "CHAR_01_selected_top1": "ธวัลหทัย",
+      "CHAR_03_selected_top1": "ณิชมน",
+      "CHAR_01_top3_existing": [
+        "ธวัลหทัย (มีใจบริสุทธิ์)",
+        "ณิชภัทร (ความงดงามอันบริสุทธิ์)",
+        "ศุทธินี (ผู้มีความหมดจด, ผู้มีความบริสุทธิ์)"
+      ],
+      "CHAR_03_top3_existing": [
+        "ณิชมน (มีใจบริสุทธิ์)",
+        "ณิชภัทร (ความงดงามอันบริสุทธิ์)",
+        "ศุทธินี (ผู้มีความหมดจด, ผู้มีความบริสุทธิ์)"
+      ],
+      "CHAR_01_top3_synthesized": [
+        "ศุจีมน (ผู้มีจิตใจอันบริสุทธิ์)",
+        "วิมลหทัย (ผู้มีใจอันบริสุทธิ์ไร้ราคี)",
+        "ศุทธินิภา (ดุจดังความบริสุทธิ์ หรือมีแสงแห่งความบริสุทธิ์)"
+      ],
+      "CHAR_03_top3_synthesized": [
+        "ณิชวิมล (มีความบริสุทธิ์และไร้มลทิน)",
+        "ศุทธมน (ผู้มีใจบริสุทธิ์)",
+        "ณิชรดา (ความบริสุทธิ์อันขาวสะอาด)"
+      ],
+      "retrieved_top20_overlap_count": 18,
+      "retrieved_top20_jaccard_pct": 81.82
+    },
+    "no_role": {
+      "available": true,
+      "CHAR_01_query": "ผู้สง่างาม ซื่อตรง เที่ยงธรรม เด็ดเดี่ยว มีมาตรฐานสูง และพร้อมปกป้องพวกพ้อง",
+      "CHAR_03_query": "ผู้บริสุทธิ์ ไร้เดียงสา อ่อนโยน จริงใจ ละเอียดรอบคอบ และมีความเตรียมพร้อม",
+      "CHAR_01_selected_top1": "ดุลยา",
+      "CHAR_03_selected_top1": "อมลพิไล",
+      "CHAR_01_top3_existing": [
+        "ดุลยา (สมดุล ตุลยภาพ เที่ยงตรง เที่ยงธรรม)",
+        "สรัลชนา (ผู้ซื่อตรง)",
+        "จินต์จุฑา (ผู้มีจิตใจมั่นคง; มีความคิดเด่น มีความคิดเป็นเลิศ)"
+      ],
+      "CHAR_03_top3_existing": [
+        "อมลพิไล (หญิงผู้บริสุทธิ์และงดงาม)",
+        "พิมพ์นลิษา (ผู้มีความอ่อนโยนและความงามอันประณีต)",
+        "ธวัลหทัย (มีใจบริสุทธิ์)"
+      ],
+      "CHAR_01_top3_synthesized": [
+        "สรัลวรา (ผู้ซื่อตรงและประเสริฐ)",
+        "ดุลยณิศา (หญิงผู้เป็นใหญ่และเที่ยงธรรม)",
+        "ธิติจุฑา (ผู้มีความมั่นคงและเป็นเลิศ)"
+      ],
+      "CHAR_03_top3_synthesized": [
+        "ธวัลกรอง (ผู้มีความบริสุทธิ์และละเอียดรอบคอบ)",
+        "ศุทธินิชา (หญิงผู้มีความบริสุทธิ์และหมดจดอย่างยิ่ง)",
+        "จินต์ธิติ (ผู้มีความคิดรอบคอบ มั่นคง และมีความเตรียมพร้อม)"
+      ],
+      "retrieved_top20_overlap_count": 4,
+      "retrieved_top20_jaccard_pct": 11.11
+    },
+    "role_specified": {
+      "available": true,
+      "CHAR_01_query": "ผู้สง่างาม ซื่อตรง เด็ดเดี่ยว มีเกียรติ และปกป้องผู้อื่น",
+      "CHAR_03_query": "ผู้บริสุทธิ์ ไร้เดียงสา อ่อนโยน จริงใจ และรอบคอบทุ่มเท",
+      "CHAR_01_selected_top1": "สรัลชนา",
+      "CHAR_03_selected_top1": "อมลพิไล",
+      "CHAR_01_top3_existing": [
+        "สรัลชนา (ผู้ซื่อตรง)",
+        "กิตติกา (ผู้มีเกียรติ)",
+        "วีรินฐิกา (สตรีผู้มั่นคงในความกล้าหาญและยิ่งใหญ่)"
+      ],
+      "CHAR_03_top3_existing": [
+        "อมลพิไล (หญิงผู้บริสุทธิ์และงดงาม)",
+        "ธวัลหทัย (มีใจบริสุทธิ์)",
+        "พิมพ์นลิษา (ผู้มีความอ่อนโยนและความงามอันประณีต)"
+      ],
+      "CHAR_01_top3_synthesized": [
+        "สรัลกานต์ (ผู้ซื่อตรงและเป็นที่รัก)",
+        "วีรกานต์ (ผู้มีความกล้าหาญและเป็นที่รัก)",
+        "ธาริณีกิตติ์ (ผู้ค้ำจุนผู้อื่นและมีเกียรติ)"
+      ],
+      "CHAR_03_top3_synthesized": [
+        "ณิชกานต์ (ผู้มีความบริสุทธิ์และเป็นที่รัก)",
+        "ศุจีกรอง (ผู้มีความบริสุทธิ์และจิตใจละเอียดอ่อน)",
+        "ธิติมนัส (ผู้มีจิตใจมั่นคง มีความอดทนและเพียรพยายาม)"
+      ],
+      "retrieved_top20_overlap_count": 3,
+      "retrieved_top20_jaccard_pct": 8.11
+    }
+  },
+  "human_eval_csv_path": "processed/step3_eval/human_eval_template.csv",
+  "human_eval_csv_rows": 12
+}

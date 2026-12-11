@@ -1,0 +1,2684 @@
+{
+  "story_title": "คืนฝนพรำก่อนวันนำเสนองาน",
+  "story_path": "data/test_story.txt",
+  "mode": "role_specified",
+  "is_complete": true,
+  "loaded_from_cache": false,
+  "selection_strategy": "existing_top1",
+  "analysis_model_used": "gemini-3.5-flash",
+  "analysis_loaded_from_cache": false,
+  "initial_existing_character_names": [
+    "กนกพร",
+    "ปาริดารินทร์"
+  ],
+  "final_existing_character_names": [
+    "กนกพร",
+    "ปาริดารินทร์",
+    "สรัลชนา",
+    "ปัณวัฒ",
+    "อมลพิไล",
+    "นิพพิชฌน์",
+    "หฤษฎ์ลภน"
+  ],
+  "named_characters": [
+    {
+      "name": "กนกพร",
+      "role": "พนักงานฝ่ายบุคคล",
+      "aliases": [
+        "กนกพร"
+      ]
+    },
+    {
+      "name": "ปาริดารินทร์",
+      "role": "ฝ่ายประสานงานของลูกค้า",
+      "aliases": [
+        "ปาริดารินทร์",
+        "คุณปาริดารินทร์"
+      ]
+    }
+  ],
+  "unnamed_characters_count": 5,
+  "analysis_llm_calls_recorded": 1,
+  "analysis_llm_calls_this_run": 1,
+  "naming_llm_calls_recorded": 5,
+  "character_results": [
+    {
+      "step_index": 1,
+      "placeholder_label": "บอส",
+      "character_profile": {
+        "unnamed_index": 1,
+        "placeholder_label": "บอส",
+        "aliases": [
+          "บอส",
+          "ผู้อำนวยการฝ่ายสร้างสรรค์",
+          "คุณหญิงเนี้ยบ",
+          "เธอ",
+          "หัวหน้าทีม"
+        ],
+        "gender": "หญิง",
+        "role_in_story": "นางเอกและผู้นำทีมผู้สง่างาม ซื่อตรงต่อวิชาชีพ มีมาตรฐานสูงลิบลิ่ว สุขุมเด็ดขาด ไม่ตื่นตระหนก และพร้อมออกรับหน้าปกป้องลูกน้องจากการถูกเอาเปรียบ",
+        "traits": [
+          "ซื่อตรงต่อวิชาชีพอย่างแรงกล้า ไม่ยอมลดมาตรฐานหรือก้มหัวให้การประจบสอพลอ",
+          "มีภาวะผู้นำ เด็ดขาด สุขุม และคุมสถานการณ์ได้ดีในภาวะวิกฤต",
+          "ปกป้องลูกทีมเต็มที่ พร้อมออกรับหน้าและต่อสู้ด้วยเหตุผลเมื่อลูกค้าพยายามกดราคาหรือเอาเปรียบ"
+        ],
+        "evidence_quotes": [
+          "ในมุมมองของลูกน้อง คุณหญิงเนี้ยบ คือมาตรฐานที่สูงลิบลิ่วจนแทบเอื้อมไม่ถึง เธอมีความบริสุทธิ์และซื่อตรงต่อวิชาชีพอย่างแรงกล้า ไม่เคยยอมลดมาตรฐานหรือก้มหัวให้การประจบสอพลอ",
+          "เมื่อไหร่ก็ตามที่ลูกค้าพยายามกดราคาหรือเอาเปรียบทีมงาน เธอจะเป็นคนแรกที่กางปีกออกรับหน้าและฟาดฟันด้วยเหตุผลจนลูกค้าต้องยอมถอยเสมอ",
+          "คนเจ้าเล่ห์แบบนั้นเขารอให้เราลนลานแล้วส่งงานลวกๆ ไปให้เขาหาเรื่องหักเงิน แต่ฉันจะไม่ยอมให้เขาเอาเปรียบทีมเราเด็ดขาด"
+        ],
+        "is_predominantly_negative": false,
+        "rag_search_query": "ผู้สง่างาม ซื่อตรง เด็ดเดี่ยว มีเกียรติ และปกป้องผู้อื่น"
+      },
+      "existing_names_before": [
+        "กนกพร",
+        "ปาริดารินทร์"
+      ],
+      "selected_top1_name": "สรัลชนา",
+      "selected_top1_source": "existing_top1",
+      "selected_top1_detail": {
+        "chunk_id": "NAME_0775",
+        "name": "สรัลชนา",
+        "pronunciation": "สะ-รัน-ชะ-นา",
+        "syllable_count": 4,
+        "meaning": "ผู้ซื่อตรง",
+        "gender": "หญิง",
+        "gender_tier": 1,
+        "gender_tier_label": "Tier 1: หญิง",
+        "soundex": "ส997300",
+        "raw_cosine_score": 0.595305,
+        "bm25_score": 8.372495,
+        "rrf_score": 0.023801,
+        "reason": "ตรงตามความต้องการด้านบุคลิก 'ซื่อตรง' และเป็นชื่อสตรี 4 พยางค์ที่ไม่ขัดต่อข้อจำกัดเสียง"
+      },
+      "existing_names_after": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา"
+      ],
+      "naming_result": {
+        "query": "ผู้สง่างาม ซื่อตรง เด็ดเดี่ยว มีเกียรติ และปกป้องผู้อื่น",
+        "target_gender": "หญิง",
+        "syllable_range": [
+          2,
+          4
+        ],
+        "existing_character_names": [
+          "กนกพร",
+          "ปาริดารินทร์"
+        ],
+        "max_raw_cosine": 0.71753,
+        "min_cosine_threshold": 0.65,
+        "is_low_confidence": false,
+        "guardrail_message": null,
+        "llm_calls_used": 1,
+        "model_used": "gemini-3.5-flash",
+        "retrieved_top_k_count": 20,
+        "retrieved_chunk_ids": [
+          "NAME_0125",
+          "NAME_0042",
+          "NAME_0008",
+          "NAME_0140",
+          "NAME_0775",
+          "NAME_0054",
+          "NAME_0376",
+          "NAME_1058",
+          "NAME_0037",
+          "NAME_0873",
+          "NAME_0366",
+          "NAME_0909",
+          "NAME_0074",
+          "NAME_0981",
+          "NAME_1017",
+          "NAME_0935",
+          "NAME_0071",
+          "NAME_0137",
+          "NAME_0534",
+          "NAME_0052"
+        ],
+        "existing_recommendations": [
+          {
+            "chunk_id": "NAME_0775",
+            "name": "สรัลชนา",
+            "pronunciation": "สะ-รัน-ชะ-นา",
+            "syllable_count": 4,
+            "meaning": "ผู้ซื่อตรง",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ส997300",
+            "raw_cosine_score": 0.595305,
+            "bm25_score": 8.372495,
+            "rrf_score": 0.023801,
+            "reason": "ตรงตามความต้องการด้านบุคลิก 'ซื่อตรง' และเป็นชื่อสตรี 4 พยางค์ที่ไม่ขัดต่อข้อจำกัดเสียง"
+          },
+          {
+            "chunk_id": "NAME_0909",
+            "name": "กิตติกา",
+            "pronunciation": "กิด-ติ-กา",
+            "syllable_count": 3,
+            "meaning": "ผู้มีเกียรติ",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ก441000",
+            "raw_cosine_score": 0.65871,
+            "bm25_score": 0.0,
+            "rrf_score": 0.014286,
+            "reason": "ตรงตามบุคลิก 'ผู้มีเกียรติ' มีความไพเราะ และไม่ชนกับเสียงคำต้องห้าม"
+          },
+          {
+            "chunk_id": "NAME_0071",
+            "name": "วีรินฐิกา",
+            "pronunciation": "วี-ริน-ทิ-กา",
+            "syllable_count": 4,
+            "meaning": "สตรีผู้มั่นคงในความกล้าหาญและยิ่งใหญ่",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ว938100",
+            "raw_cosine_score": 0.640504,
+            "bm25_score": 0.0,
+            "rrf_score": 0.012346,
+            "reason": "สะท้อนความหมาย 'สตรีผู้มั่นคงในความกล้าหาญ' เหมาะกับความเด็ดเดี่ยวและปกป้องผู้อื่น"
+          },
+          {
+            "chunk_id": "NAME_0140",
+            "name": "ธาริณีกานต์",
+            "pronunciation": "ทา-ริ-นี-กาน",
+            "syllable_count": 4,
+            "meaning": "ผู้เป็นที่รักและค้ำจุนผู้อื่น",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ท931300",
+            "raw_cosine_score": 0.610344,
+            "bm25_score": 5.610983,
+            "rrf_score": 0.024634,
+            "reason": "สื่อถึง 'การค้ำจุนผู้อื่น' ซึ่งตรงกับบุคลิกปกป้องผู้อื่นและเป็นที่รัก"
+          },
+          {
+            "chunk_id": "NAME_0042",
+            "name": "พราวณิศา",
+            "pronunciation": "พราว-นิ-สา",
+            "syllable_count": 3,
+            "meaning": "หญิงผู้โดดเด่นและสง่างาม",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "พ903400",
+            "raw_cosine_score": 0.656486,
+            "bm25_score": 4.729934,
+            "rrf_score": 0.028577,
+            "reason": "ตรงตามบุคลิก 'หญิงผู้โดดเด่นและสง่างาม' มี 3 พยางค์ไพเราะลงตัว"
+          }
+        ],
+        "rejected_existing_recommendations": [],
+        "synthesized_names": [
+          {
+            "name": "สรัลกานต์",
+            "pronunciation": "สะ-รัน-กาน",
+            "combined_meaning": "ผู้ซื่อตรงและเป็นที่รัก",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "สรัล",
+                "meaning": "ซื่อตรง",
+                "source_id": "NAME_0775",
+                "source_name": "สรัลชนา"
+              },
+              {
+                "morpheme": "กานต์",
+                "meaning": "เป็นที่รัก",
+                "source_id": "NAME_0140",
+                "source_name": "ธาริณีกานต์"
+              }
+            ],
+            "rationale": "สื่อถึงตัวละครหญิงที่มีความซื่อตรงและเป็นที่รักยิ่งของผู้อื่น ไม่ขึ้นต้นหรือลงท้ายด้วยพยางค์ต้องห้าม",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "วีรกานต์",
+            "pronunciation": "วี-ระ-กาน",
+            "combined_meaning": "ผู้มีความกล้าหาญและเป็นที่รัก",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "วีร",
+                "meaning": "ความกล้าหาญ",
+                "source_id": "NAME_0071",
+                "source_name": "วีรินฐิกา"
+              },
+              {
+                "morpheme": "กานต์",
+                "meaning": "เป็นที่รัก",
+                "source_id": "NAME_0981",
+                "source_name": "ศุภกานต์"
+              }
+            ],
+            "rationale": "สะท้อนความเด็ดเดี่ยวกล้าหาญในการปกป้องผู้อื่น และเป็นที่รักเคารพของคนรอบข้าง",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ธาริณีกิตติ์",
+            "pronunciation": "ทา-ริ-นี-กิด",
+            "combined_meaning": "ผู้ค้ำจุนผู้อื่นและมีเกียรติ",
+            "gender_fit": "หญิง",
+            "morphological_rule": "ประสมคำไทย",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ธาริณี",
+                "meaning": "ผู้ค้ำจุนผู้อื่น",
+                "source_id": "NAME_0140",
+                "source_name": "ธาริณีกานต์"
+              },
+              {
+                "morpheme": "กิตติ์",
+                "meaning": "ผู้มีเกียรติ",
+                "source_id": "NAME_0909",
+                "source_name": "กิตติกา"
+              }
+            ],
+            "rationale": "เน้นคุณลักษณะของการเป็นผู้ปกป้องค้ำจุนผู้อื่นด้วยเกียรติยศและความสง่างาม",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          }
+        ],
+        "rejected_synthesized": [],
+        "extra_valid_synthesized_count": 3,
+        "sound_clash_rejected_log": [
+          {
+            "chunk_id": "NAME_0538",
+            "name": "สรัลพร",
+            "pronunciation": "สะ-รัน-พอน",
+            "soundex": "ส995900",
+            "meaning": "ผู้ซื่อตรงอย่างประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.597014,
+            "bm25_score": 6.719062,
+            "rrf_score": 0.023881,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0361",
+            "name": "คัทรินทร์",
+            "pronunciation": "คัด-ริน",
+            "soundex": "ข893000",
+            "meaning": "ผู้มีเกียรติและความสง่างาม",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.71753,
+            "bm25_score": 0.0,
+            "rrf_score": 0.016393,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0002",
+            "name": "กัญญ์วริน",
+            "pronunciation": "กัน-วะ-ริน",
+            "soundex": "ก309300",
+            "meaning": "หญิงผู้ดีงามและประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.671455,
+            "bm25_score": 0.0,
+            "rrf_score": 0.015625,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0238",
+            "name": "ปาริดารินทร์",
+            "pronunciation": "ปา-ริ-ดา-ริน",
+            "soundex": "ป949300",
+            "meaning": "ผู้เป็นใหญ่ที่ได้รับการคุ้มครองรักษา, ผู้ที่ได้รับการปกป้องดูแลโดยผู้ยิ่งใหญ่",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.651501,
+            "bm25_score": 0.0,
+            "rrf_score": 0.013333,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 1: soundex(udom83)",
+                  "Layer 2: พยางค์แรก",
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 1 soundex(udom83) ตรงกัน (ป949300) กับ 'ปาริดารินทร์'",
+                  "Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)",
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (ป949300) กับ 'ปาริดารินทร์' ; Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0108",
+            "name": "กัลย์สิริน",
+            "pronunciation": "กัน-สิ-ริน",
+            "soundex": "ก949300",
+            "meaning": "ผู้มีเกียรติสูงส่งดุจท้องฟ้า",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.643354,
+            "bm25_score": 0.0,
+            "rrf_score": 0.012821,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0374",
+            "name": "จิราภรณ์",
+            "pronunciation": "จิ-รา-พอน",
+            "soundex": "จ959000",
+            "meaning": "หญิงสาวผู้มีเกียรติและชื่อเสียงยืนยาว",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.627029,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011236,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0093",
+            "name": "ลดาวรินทร์",
+            "pronunciation": "ละ-ดา-วะ-ริน",
+            "soundex": "ร409300",
+            "meaning": "เชื้อสายอันประเสริฐและยิ่งใหญ่",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.605925,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009009,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0531",
+            "name": "ลักษณพร",
+            "pronunciation": "ลัก-สะ-หนะ-พอน",
+            "soundex": "ร143590",
+            "meaning": "ผู้มีลักษณะประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.600983,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008403,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_1007",
+            "name": "กมลกานต์",
+            "pronunciation": "กะ-มน-กาน",
+            "soundex": "ก091300",
+            "meaning": "ผู้มีใจงดงาม",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.59632,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007519,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "syllable_rejected_log": [
+          {
+            "chunk_id": "NAME_0138",
+            "name": "วรัญชลิณี",
+            "syllable_count": 5,
+            "reason": "จำนวนพยางค์มากกว่าเกณฑ์ (5 > 4)"
+          },
+          {
+            "chunk_id": "NAME_0136",
+            "name": "สิริวรานันท์",
+            "syllable_count": 5,
+            "reason": "จำนวนพยางค์มากกว่าเกณฑ์ (5 > 4)"
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 2,
+      "placeholder_label": "พี่ใหญ่",
+      "character_profile": {
+        "unnamed_index": 2,
+        "placeholder_label": "พี่ใหญ่",
+        "aliases": [
+          "พี่ใหญ่",
+          "นักเขียนมือเก๋า",
+          "ไอ้แว่น",
+          "เขา",
+          "หมอนั่น",
+          "นักเขียนคำโฆษณาอาวุโส"
+        ],
+        "gender": "ชาย",
+        "role_in_story": "พระรองและนักเขียนคำโฆษณาอาวุโส อารมณ์ดี สบายๆ คลายความตึงเครียดให้ทีม แต่มีความเฉียบแหลม เข้าใจจิตวิทยาอย่างลึกซึ้ง และพึ่งพาได้เสมอในยามคับขัน",
+        "traits": [
+          "อารมณ์ดี สบายๆ และชอบปล่อยมุกตลกคลายความตึงเครียดให้ทีมงาน",
+          "มีสมองเฉียบแหลม เข้าใจจิตวิทยาผู้บริโภคอย่างลึกซึ้ง",
+          "คล่องแคล่วและพึ่งพาได้ในยามหลังชนฝา สามารถแก้ไขปัญหาเฉพาะหน้าได้อย่างยอดเยี่ยม"
+        ],
+        "evidence_quotes": [
+          "พี่ใหญ่ แห่งแผนกคิดคำโฆษณาเดินมานั่งแหมะลงบนขอบโต๊ะทำงานของตัวเอง... บรรยากาศตึงเครียดที่ ผู้อำนวยการฝ่ายสร้างสรรค์ สร้างไว้เมื่อครู่พลันคลายตัวลง",
+          "ภายใต้ท่าทีสบายๆ นั้น ซ่อนสมองที่เฉียบแหลมและเข้าใจจิตวิทยาผู้บริโภคอย่างลึกซึ้งที่สุดในบริษัท ทุกครั้งที่เวลาบีบคั้นจนหลังชนฝา ไม่เคยทำให้ทีมผิดหวังเลยสักครั้ง"
+        ],
+        "is_predominantly_negative": false,
+        "rag_search_query": "ผู้มีปัญญาหลักแหลม อารมณ์ดี สบายๆ และเป็นที่พึ่งพาได้"
+      },
+      "existing_names_before": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา"
+      ],
+      "selected_top1_name": "ปัณวัฒ",
+      "selected_top1_source": "existing_top1",
+      "selected_top1_detail": {
+        "chunk_id": "NAME_0080",
+        "name": "ปัณวัฒ",
+        "pronunciation": "ปัน-วัด",
+        "syllable_count": 2,
+        "meaning": "ผู้มีความเจริญและปัญญา",
+        "gender": "ชาย",
+        "gender_tier": 1,
+        "gender_tier_label": "Tier 1: ชาย",
+        "soundex": "ป308000",
+        "raw_cosine_score": 0.65612,
+        "bm25_score": 3.298048,
+        "rrf_score": 0.023608,
+        "reason": "เป็นชื่อสำหรับเพศชาย มีความหมายสื่อถึงผู้มีความเจริญและปัญญา ตรงตามบุคลิกผู้มีปัญญาหลักแหลมและเป็นที่พึ่งพาได้"
+      },
+      "existing_names_after": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา",
+        "ปัณวัฒ"
+      ],
+      "naming_result": {
+        "query": "ผู้มีปัญญาหลักแหลม อารมณ์ดี สบายๆ และเป็นที่พึ่งพาได้",
+        "target_gender": "ชาย",
+        "syllable_range": [
+          2,
+          4
+        ],
+        "existing_character_names": [
+          "กนกพร",
+          "ปาริดารินทร์",
+          "สรัลชนา"
+        ],
+        "max_raw_cosine": 0.767102,
+        "min_cosine_threshold": 0.65,
+        "is_low_confidence": false,
+        "guardrail_message": null,
+        "llm_calls_used": 1,
+        "model_used": "gemini-3.5-flash",
+        "retrieved_top_k_count": 20,
+        "retrieved_chunk_ids": [
+          "NAME_0080",
+          "NAME_0197",
+          "NAME_0163",
+          "NAME_0200",
+          "NAME_0165",
+          "NAME_0271",
+          "NAME_1116",
+          "NAME_1121",
+          "NAME_0428",
+          "NAME_0392",
+          "NAME_1111",
+          "NAME_0448",
+          "NAME_0427",
+          "NAME_0432",
+          "NAME_0434",
+          "NAME_0436",
+          "NAME_0417",
+          "NAME_0383",
+          "NAME_0992",
+          "NAME_0060"
+        ],
+        "existing_recommendations": [
+          {
+            "chunk_id": "NAME_0080",
+            "name": "ปัณวัฒ",
+            "pronunciation": "ปัน-วัด",
+            "syllable_count": 2,
+            "meaning": "ผู้มีความเจริญและปัญญา",
+            "gender": "ชาย",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: ชาย",
+            "soundex": "ป308000",
+            "raw_cosine_score": 0.65612,
+            "bm25_score": 3.298048,
+            "rrf_score": 0.023608,
+            "reason": "เป็นชื่อสำหรับเพศชาย มีความหมายสื่อถึงผู้มีความเจริญและปัญญา ตรงตามบุคลิกผู้มีปัญญาหลักแหลมและเป็นที่พึ่งพาได้"
+          },
+          {
+            "chunk_id": "NAME_0197",
+            "name": "เมธัสธนันต์",
+            "pronunciation": "เม-ทัด-ทะ-นัน",
+            "syllable_count": 4,
+            "meaning": "ผู้มีทรัพย์และปัญญาอันเปี่ยมล้น",
+            "gender": "ชาย",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: ชาย",
+            "soundex": "ม848330",
+            "raw_cosine_score": 0.677032,
+            "bm25_score": 2.754148,
+            "rrf_score": 0.022399,
+            "reason": "เป็นชื่อสำหรับเพศชาย มีความหมายสื่อถึงผู้มีทรัพย์และปัญญาอันเปี่ยมล้น ให้ความรู้สึกถึงความเฉลียวฉลาดและพึ่งพาได้"
+          },
+          {
+            "chunk_id": "NAME_0163",
+            "name": "ณัฏฐ์ปนาวิน",
+            "pronunciation": "นัด-ปะ-นา-วิน",
+            "syllable_count": 4,
+            "meaning": "ผู้มีปัญญาที่ได้รับการสรรเสริญ",
+            "gender": "ชาย",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: ชาย",
+            "soundex": "น453030",
+            "raw_cosine_score": 0.650508,
+            "bm25_score": 3.298048,
+            "rrf_score": 0.022363,
+            "reason": "เป็นชื่อสำหรับเพศชาย มีความหมายถึงผู้มีปัญญาที่ได้รับการสรรเสริญ เหมาะกับตัวละครที่มีปัญญาหลักแหลมและเป็นที่เคารพพึ่งพา"
+          },
+          {
+            "chunk_id": "NAME_0200",
+            "name": "ปัญญ์ปองภพ",
+            "pronunciation": "ปัน-ปอง-พบ",
+            "syllable_count": 3,
+            "meaning": "ผู้ปรารถนาปัญญาและความเจริญในโลก",
+            "gender": "ชาย",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: ชาย",
+            "soundex": "ป356255",
+            "raw_cosine_score": 0.620377,
+            "bm25_score": 2.364247,
+            "rrf_score": 0.016283,
+            "reason": "เป็นชื่อสำหรับเพศชาย หมายถึงผู้ปรารถนาปัญญาและความเจริญในโลก สื่อถึงความฉลาดและเจตนาที่ดีในการเป็นที่พึ่ง"
+          },
+          {
+            "chunk_id": "NAME_0165",
+            "name": "นาวินทักษ์",
+            "pronunciation": "นา-วิน-ทัก",
+            "syllable_count": 3,
+            "meaning": "ผู้ที่มีความฉลาดรอบรู้ในการเดินทาง",
+            "gender": "ชาย",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: ชาย",
+            "soundex": "น038100",
+            "raw_cosine_score": 0.653828,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009434,
+            "reason": "เป็นชื่อสำหรับเพศชาย หมายถึงผู้ที่มีความฉลาดรอบรู้ในการเดินทาง สื่อถึงความฉลาด ปราดเปรื่อง และพึ่งพาได้ในยามเดินทาง"
+          }
+        ],
+        "rejected_existing_recommendations": [],
+        "synthesized_names": [
+          {
+            "name": "วรทักษ์",
+            "pronunciation": "วอ-ระ-ทัก",
+            "combined_meaning": "ผู้มีความฉลาดรอบรู้เป็นเลิศและประเสริฐ",
+            "gender_fit": "ชาย",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "วร",
+                "meaning": "ประเสริฐ",
+                "source_id": "NAME_1121",
+                "source_name": "วรเมธ"
+              },
+              {
+                "morpheme": "ทักษ์",
+                "meaning": "ฉลาด รอบรู้",
+                "source_id": "NAME_0165",
+                "source_name": "นาวินทักษ์"
+              }
+            ],
+            "rationale": "เป็นชื่อ 3 พยางค์ ไพเราะ เหมาะกับเพศชาย เสียงไม่ชนกับตัวละครเดิม สื่อถึงความฉลาดหลักแหลมและมีความประเสริฐน่าพึ่งพา",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "เมธวัฒน์",
+            "pronunciation": "เม-ทะ-วัด",
+            "combined_meaning": "ผู้มีความเจริญรุ่งเรืองด้วยปัญญา",
+            "gender_fit": "ชาย",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "เมธ",
+                "meaning": "ปัญญา",
+                "source_id": "NAME_1116",
+                "source_name": "เมธวิน"
+              },
+              {
+                "morpheme": "วัฒน์",
+                "meaning": "ความเจริญ",
+                "source_id": "NAME_1111",
+                "source_name": "พุฒธิวัฒน์"
+              }
+            ],
+            "rationale": "เป็นชื่อ 3 พยางค์ ออกเสียงเข้มแข็ง เหมาะกับชาย สื่อความหมายถึงปัญญาและความเจริญ มั่นคงพึ่งพาได้",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ปัณทักษ์",
+            "pronunciation": "ปัน-ทัก",
+            "combined_meaning": "ผู้มีความฉลาดรอบรู้และมีปัญญา",
+            "gender_fit": "ชาย",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ปัณ",
+                "meaning": "ปัญญา",
+                "source_id": "NAME_0080",
+                "source_name": "ปัณวัฒ"
+              },
+              {
+                "morpheme": "ทักษ์",
+                "meaning": "ความฉลาดรอบรู้",
+                "source_id": "NAME_0165",
+                "source_name": "นาวินทักษ์"
+              }
+            ],
+            "rationale": "เป็นชื่อ 2 พยางค์ กระชับ เรียกง่าย สื่อถึงบุคลิกอารมณ์ดีสบายๆ แต่แฝงด้วยความเฉลียวฉลาดหลักแหลม",
+            "syllable_count": 2,
+            "is_valid": true,
+            "rejection_reasons": []
+          }
+        ],
+        "rejected_synthesized": [],
+        "extra_valid_synthesized_count": 3,
+        "sound_clash_rejected_log": [
+          {
+            "chunk_id": "NAME_0409",
+            "name": "ชญาพร",
+            "pronunciation": "ชะ-ยา-พอน",
+            "soundex": "ช359000",
+            "meaning": "ผู้มีปัญญาและพร",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.652345,
+            "bm25_score": 3.298048,
+            "rrf_score": 0.022249,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0416",
+            "name": "ชัญญาพร",
+            "pronunciation": "ชัน-ยา-พอน",
+            "soundex": "ช335900",
+            "meaning": "ผู้มีปัญญาและพร",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.652345,
+            "bm25_score": 3.298048,
+            "rrf_score": 0.021996,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0598",
+            "name": "ตีรณา",
+            "pronunciation": "ตี-ระ-นา",
+            "soundex": "ต930000",
+            "meaning": "ผู้มีปัญญาพิจารณา ไตร่ตรอง",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.66224,
+            "bm25_score": 2.754148,
+            "rrf_score": 0.020578,
+            "clashes": [
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0011",
+            "name": "วิภาวนา",
+            "pronunciation": "วิ-พา-วะ-นา",
+            "soundex": "ว503000",
+            "meaning": "ผู้เจริญด้วยปัญญาและความคิด",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.643692,
+            "bm25_score": 2.754148,
+            "rrf_score": 0.020059,
+            "clashes": [
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0967",
+            "name": "พิจักขณา",
+            "pronunciation": "พิ-จัก-ขะ-นา",
+            "soundex": "พ711300",
+            "meaning": "มีปัญญาเห็นประจักษ์",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.639483,
+            "bm25_score": 2.754148,
+            "rrf_score": 0.017745,
+            "clashes": [
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0131",
+            "name": "ปาริญชนา",
+            "pronunciation": "ปา-ริน-ชะ-นา",
+            "soundex": "ป937300",
+            "meaning": "ผู้เกิดมาพร้อมปัญญา",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.608559,
+            "bm25_score": 2.754148,
+            "rrf_score": 0.016405,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              },
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน) ; Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0490",
+            "name": "ทักษพร",
+            "pronunciation": "ทัก-สะ-พอน",
+            "soundex": "ท145900",
+            "meaning": "ผู้ฉลาดและประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.688907,
+            "bm25_score": 0.0,
+            "rrf_score": 0.013333,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0075",
+            "name": "พิชารินทร์",
+            "pronunciation": "พิ-ชา-ริน",
+            "soundex": "พ793000",
+            "meaning": "นักปราชญ์ผู้เป็นใหญ่และทรงความรู้",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.680002,
+            "bm25_score": 0.0,
+            "rrf_score": 0.012346,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_1030",
+            "name": "จุรีพร",
+            "pronunciation": "จุ-รี-พอน",
+            "soundex": "จ959000",
+            "meaning": "คำแสดงความปรารถนาดีที่เฉียบแหลม",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.643663,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008621,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "syllable_rejected_log": [
+          {
+            "chunk_id": "NAME_0141",
+            "name": "ปาริชญานันท์",
+            "syllable_count": 5,
+            "reason": "จำนวนพยางค์มากกว่าเกณฑ์ (5 > 4)"
+          },
+          {
+            "chunk_id": "NAME_0055",
+            "name": "อริชญาดา",
+            "syllable_count": 5,
+            "reason": "จำนวนพยางค์มากกว่าเกณฑ์ (5 > 4)"
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 3,
+      "placeholder_label": "น้องใหม่",
+      "character_profile": {
+        "unnamed_index": 3,
+        "placeholder_label": "น้องใหม่",
+        "aliases": [
+          "น้องใหม่",
+          "เด็กเออี",
+          "ยัยสมุดโน้ต",
+          "เธอ",
+          "หล่อน",
+          "พนักงานประสานงานลูกค้ามือใหม่"
+        ],
+        "gender": "หญิง",
+        "role_in_story": "ตัวเอกสายอ่อนโยน ไร้เดียงสา จริงใจ ละเอียดรอบคอบ ย้ำคิดย้ำทำ ขยันทุ่มเท และเตรียมข้อมูลสำรองล่วงหน้าจนช่วยกู้วิกฤตงานของทีมได้สำเร็จ",
+        "traits": [
+          "บริสุทธิ์ใจ ไร้เดียงสา อ่อนโยน และจริงใจกับทุกคน",
+          "ละเอียดรอบคอบจนเกือบย้ำคิดย้ำทำ เตรียมพร้อมข้อมูลสำรองเสมอ",
+          "มีความขยัน อดทน ประหม่าง่ายแต่ตั้งใจทำงานเต็มร้อย"
+        ],
+        "evidence_quotes": [
+          "ในสายตาของคนทั้งออฟฟิศ ยัยสมุดโน้ต คนนี้คือตัวแทนของความบริสุทธิ์ใจแบบเด็กเพิ่งจบใหม่ที่ทั้งไร้เดียงสา อ่อนโยน และจริงใจกับทุกคนเกินร้อย",
+          "ความละเอียดรอบคอบจนเกือบจะย้ำคิดย้ำทำของเธอช่วยกู้สถานการณ์ให้ทีมรอดพ้นจากหายนะมาแล้วนับครั้งไม่ถ้วน"
+        ],
+        "is_predominantly_negative": false,
+        "rag_search_query": "ผู้บริสุทธิ์ ไร้เดียงสา อ่อนโยน จริงใจ และรอบคอบทุ่มเท"
+      },
+      "existing_names_before": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา",
+        "ปัณวัฒ"
+      ],
+      "selected_top1_name": "อมลพิไล",
+      "selected_top1_source": "existing_top1",
+      "selected_top1_detail": {
+        "chunk_id": "NAME_0023",
+        "name": "อมลพิไล",
+        "pronunciation": "อะ-มน-พิ-ไล",
+        "syllable_count": 4,
+        "meaning": "หญิงผู้บริสุทธิ์และงดงาม",
+        "gender": "หญิง",
+        "gender_tier": 1,
+        "gender_tier_label": "Tier 1: หญิง",
+        "soundex": "อ095920",
+        "raw_cosine_score": 0.725227,
+        "bm25_score": 4.729934,
+        "rrf_score": 0.032266,
+        "reason": "มีความหมายว่า หญิงผู้บริสุทธิ์และงดงาม ตรงกับบุคลิกผู้บริสุทธิ์ อ่อนโยน และจริงใจ"
+      },
+      "existing_names_after": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา",
+        "ปัณวัฒ",
+        "อมลพิไล"
+      ],
+      "naming_result": {
+        "query": "ผู้บริสุทธิ์ ไร้เดียงสา อ่อนโยน จริงใจ และรอบคอบทุ่มเท",
+        "target_gender": "หญิง",
+        "syllable_range": [
+          2,
+          4
+        ],
+        "existing_character_names": [
+          "กนกพร",
+          "ปาริดารินทร์",
+          "สรัลชนา",
+          "ปัณวัฒ"
+        ],
+        "max_raw_cosine": 0.725227,
+        "min_cosine_threshold": 0.65,
+        "is_low_confidence": false,
+        "guardrail_message": null,
+        "llm_calls_used": 1,
+        "model_used": "gemini-3.5-flash",
+        "retrieved_top_k_count": 20,
+        "retrieved_chunk_ids": [
+          "NAME_0023",
+          "NAME_0143",
+          "NAME_0666",
+          "NAME_0137",
+          "NAME_0496",
+          "NAME_0928",
+          "NAME_0980",
+          "NAME_0730",
+          "NAME_0303",
+          "NAME_0591",
+          "NAME_0787",
+          "NAME_0028",
+          "NAME_1023",
+          "NAME_0935",
+          "NAME_0321",
+          "NAME_0914",
+          "NAME_0981",
+          "NAME_0060",
+          "NAME_1039",
+          "NAME_0061"
+        ],
+        "existing_recommendations": [
+          {
+            "chunk_id": "NAME_0023",
+            "name": "อมลพิไล",
+            "pronunciation": "อะ-มน-พิ-ไล",
+            "syllable_count": 4,
+            "meaning": "หญิงผู้บริสุทธิ์และงดงาม",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "อ095920",
+            "raw_cosine_score": 0.725227,
+            "bm25_score": 4.729934,
+            "rrf_score": 0.032266,
+            "reason": "มีความหมายว่า หญิงผู้บริสุทธิ์และงดงาม ตรงกับบุคลิกผู้บริสุทธิ์ อ่อนโยน และจริงใจ"
+          },
+          {
+            "chunk_id": "NAME_0496",
+            "name": "ธวัลหทัย",
+            "pronunciation": "ทะ-วัน-หะ-ไท",
+            "syllable_count": 4,
+            "meaning": "มีใจบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ท096820",
+            "raw_cosine_score": 0.691524,
+            "bm25_score": 0.0,
+            "rrf_score": 0.015873,
+            "reason": "มีความหมายว่า มีใจบริสุทธิ์ สื่อถึงความไร้เดียงสาและความจริงใจจากเนื้อแท้"
+          },
+          {
+            "chunk_id": "NAME_0137",
+            "name": "พิมพ์นลิษา",
+            "pronunciation": "พิม-นะ-ลิ-สา",
+            "syllable_count": 4,
+            "meaning": "ผู้มีความอ่อนโยนและความงามอันประณีต",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "พ039400",
+            "raw_cosine_score": 0.696772,
+            "bm25_score": 0.0,
+            "rrf_score": 0.016129,
+            "reason": "มีความหมายว่า ผู้มีความอ่อนโยนและความงามอันประณีต สื่อถึงบุคลิกอ่อนโยนละมุนละไม"
+          },
+          {
+            "chunk_id": "NAME_1039",
+            "name": "ธาพิดา",
+            "pronunciation": "ทา-พิ-ดา",
+            "syllable_count": 3,
+            "meaning": "ผู้ที่สะอาดบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "ท540000",
+            "raw_cosine_score": 0.628363,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011628,
+            "reason": "มีความหมายว่า ผู้ที่สะอาดบริสุทธิ์ ตรงตามลักษณะความบริสุทธิ์และไร้เดียงสา"
+          },
+          {
+            "chunk_id": "NAME_0730",
+            "name": "จินต์ศุจี",
+            "pronunciation": "จิน-สุ-จี",
+            "syllable_count": 3,
+            "meaning": "ผู้มีความคิดบริสุทธิ์",
+            "gender": "หญิง",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: หญิง",
+            "soundex": "จ347000",
+            "raw_cosine_score": 0.670298,
+            "bm25_score": 0.0,
+            "rrf_score": 0.015152,
+            "reason": "มีความหมายว่า ผู้มีความคิดบริสุทธิ์ สะท้อนความจริงใจและความคิดบริสุทธิ์รอบคอบ"
+          }
+        ],
+        "rejected_existing_recommendations": [],
+        "synthesized_names": [
+          {
+            "name": "ณิชกานต์",
+            "pronunciation": "นิด-ชะ-กาน",
+            "combined_meaning": "ผู้มีความบริสุทธิ์และเป็นที่รัก",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ณิช",
+                "meaning": "บริสุทธิ์",
+                "source_id": "NAME_0928",
+                "source_name": "ณิชมน"
+              },
+              {
+                "morpheme": "กานต์",
+                "meaning": "เป็นที่รัก",
+                "source_id": "NAME_0981",
+                "source_name": "ศุภกานต์"
+              }
+            ],
+            "rationale": "ผสานหน่วยคำ 'ณิช' (บริสุทธิ์) และ 'กานต์' (เป็นที่รัก) สื่อถึงตัวละครที่มีจิตใจบริสุทธิ์ ไร้เดียงสา และเป็นที่รักของผู้คน ความยาว 3 พยางค์ ไพเราะ และไม่ซ้ำเสียงชนกับตัวละครเดิม",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ศุจีกรอง",
+            "pronunciation": "สุ-จี-กรอง",
+            "combined_meaning": "ผู้มีความบริสุทธิ์และจิตใจละเอียดอ่อน",
+            "gender_fit": "หญิง",
+            "morphological_rule": "ประสมคำไทย",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ศุจี",
+                "meaning": "บริสุทธิ์",
+                "source_id": "NAME_0730",
+                "source_name": "จินต์ศุจี"
+              },
+              {
+                "morpheme": "กรอง",
+                "meaning": "ละเอียดอ่อน",
+                "source_id": "NAME_0787",
+                "source_name": "กรองขวัญ"
+              }
+            ],
+            "rationale": "การรวมคำว่า 'ศุจี' (บริสุทธิ์) และ 'กรอง' (ละเอียดอ่อน) สื่อถึงบุคลิกอ่อนโยน ไร้เดียงสา และรอบคอบทุ่มเทในทุกเรื่อง",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ธิติมนัส",
+            "pronunciation": "ทิ-ติ-มะ-นัด",
+            "combined_meaning": "ผู้มีจิตใจมั่นคง มีความอดทนและเพียรพยายาม",
+            "gender_fit": "หญิง",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ธิติ",
+                "meaning": "ความเพียร ความอดทน ความมั่นคง",
+                "source_id": "NAME_0935",
+                "source_name": "ธิติมา"
+              },
+              {
+                "morpheme": "มนัส",
+                "meaning": "จิตใจ",
+                "source_id": "NAME_0028",
+                "source_name": "ปรียมนัส"
+              }
+            ],
+            "rationale": "นำ 'ธิติ' (ความอดทน มั่นคง) สมาสกับ 'มนัส' (จิตใจ) สะท้อนบุคลิกรอบคอบ ทุ่มเท และจริงใจ ความยาว 4 พยางค์ไพเราะและสมเหมาะกับตัวละครหญิง",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          }
+        ],
+        "rejected_synthesized": [],
+        "extra_valid_synthesized_count": 3,
+        "sound_clash_rejected_log": [
+          {
+            "chunk_id": "NAME_0236",
+            "name": "สุทธิดารินทร์",
+            "pronunciation": "สุด-ทิ-ดา-ริน",
+            "soundex": "ส884930",
+            "meaning": "ผู้บริสุทธิ์และเป็นดวงดาวอันยิ่งใหญ่, นางแก้วผู้บริสุทธิ์ดุจดวงดาว",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.557722,
+            "bm25_score": 4.666656,
+            "rrf_score": 0.020161,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0623",
+            "name": "นิรัชพร",
+            "pronunciation": "นิ-รัด-ชะ-พอน",
+            "soundex": "น975900",
+            "meaning": "บริสุทธิ์และประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.642957,
+            "bm25_score": 0.0,
+            "rrf_score": 0.013333,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0679",
+            "name": "ธวัลพร",
+            "pronunciation": "ทะ-วัน-พอน",
+            "soundex": "ท095900",
+            "meaning": "บริสุทธิ์และประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.642957,
+            "bm25_score": 0.0,
+            "rrf_score": 0.013158,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0002",
+            "name": "กัญญ์วริน",
+            "pronunciation": "กัน-วะ-ริน",
+            "soundex": "ก309300",
+            "meaning": "หญิงผู้ดีงามและประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.613473,
+            "bm25_score": 0.0,
+            "rrf_score": 0.010204,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0874",
+            "name": "สัณหพร",
+            "pronunciation": "สัน-หะ-พอน",
+            "soundex": "ส365900",
+            "meaning": "สุภาพนิ่มนวลอย่างยิ่ง",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.589528,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008696,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0106",
+            "name": "รมิตารินท์",
+            "pronunciation": "ระ-มิ-ตา-ริน",
+            "soundex": "ร049300",
+            "meaning": "ผู้มีจิตใจงดงามเยี่ยงดอกบัว",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.586991,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008264,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0047",
+            "name": "กานต์พิณณา",
+            "pronunciation": "กาน-พิน-นา",
+            "soundex": "ก353300",
+            "meaning": "หญิงผู้เป็นที่รักและอ่อนหวาน",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.584611,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008,
+            "clashes": [
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0314",
+            "name": "กมลชนก",
+            "pronunciation": "กะ-มน-ชะ-นก",
+            "soundex": "ก097310",
+            "meaning": "บุตรแห่งความบริสุทธิ์",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.582978,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007812,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0775",
+            "name": "สรัลชนา",
+            "pronunciation": "สะ-รัน-ชะ-นา",
+            "soundex": "ส997300",
+            "meaning": "ผู้ซื่อตรง",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.579125,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007519,
+            "clashes": [
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 1: soundex(udom83)",
+                  "Layer 2: พยางค์แรก",
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 1 soundex(udom83) ตรงกัน (ส997300) กับ 'สรัลชนา'",
+                  "Layer 2 พยางค์แรกตรงกัน ('สะ') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)",
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (ส997300) กับ 'สรัลชนา' ; Layer 2 พยางค์แรกตรงกัน ('สะ') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา) ; Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0312",
+            "name": "กมลาภา",
+            "pronunciation": "กะ-มะ-ลา-พา",
+            "soundex": "ก095000",
+            "meaning": "ผุดผ่องเหมือนดอกบัว",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.576129,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007246,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "syllable_rejected_log": [
+          {
+            "chunk_id": "NAME_0010",
+            "name": "ภัทรกานดา",
+            "syllable_count": 5,
+            "reason": "จำนวนพยางค์มากกว่าเกณฑ์ (5 > 4)"
+          },
+          {
+            "chunk_id": "NAME_0030",
+            "name": "ภัทรารดี",
+            "syllable_count": 5,
+            "reason": "จำนวนพยางค์มากกว่าเกณฑ์ (5 > 4)"
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 4,
+      "placeholder_label": "เจ้าพ่อกราฟิก",
+      "character_profile": {
+        "unnamed_index": 4,
+        "placeholder_label": "เจ้าพ่อกราฟิก",
+        "aliases": [
+          "เจ้าพ่อกราฟิก",
+          "มนุษย์หูฟัง",
+          "นายอาร์ต",
+          "หมอนั่น",
+          "เขา",
+          "นักออกแบบกราฟิก"
+        ],
+        "gender": "ชาย",
+        "role_in_story": "นักออกแบบกราฟิกสายศิลปิน โลกส่วนตัวสูง สุขุม เงียบขรึม พูดจาตรงไปตรงมา แต่มีความแม่นยำทางศิลปะสูงและใส่ใจคนรอบข้างในแบบที่เงียบเชียบ",
+        "traits": [
+          "โลกส่วนตัวสูง สุขุม เงียบขรึม เกลียดการพูดจาประจบประแจง",
+          "พูดตรงไม่อ้อมค้อม มีสายตาทางศิลปะและความแม่นยำสูงมาก",
+          "ช่างสังเกต เอื้อเฟื้อและใส่ใจคนรอบข้างแบบเงียบๆ ไม่เปิดเผยตัว"
+        ],
+        "evidence_quotes": [
+          "หมอนั่น คือศิลปินตัวจริงที่ไม่เคยเสียเวลาไปกับการพูดจาอ้อมค้อมหรือประจบประแจงใคร... แต่ถ้าพูดถึงเรื่องสายตาทางศิลปะและความแม่นยำในการจัดองค์ประกอบภาพ ไม่มีใครในตึกนี้เทียบเขาได้",
+          "ภายใต้ท่าทีเย็นชาและคำพูดขวานผ่าซากของ เจ้าพ่อกราฟิก แท้จริงแล้วเขากลับเป็นคนที่ช่างสังเกตและใส่ใจคนรอบข้างในแบบที่เงียบเชียบที่สุด"
+        ],
+        "is_predominantly_negative": false,
+        "rag_search_query": "ผู้สงบขรึม ลึกซึ้ง มีสุนทรียะ และใส่ใจผู้อื่นอย่างเงียบเชียบ"
+      },
+      "existing_names_before": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา",
+        "ปัณวัฒ",
+        "อมลพิไล"
+      ],
+      "selected_top1_name": "นิพพิชฌน์",
+      "selected_top1_source": "existing_top1",
+      "selected_top1_detail": {
+        "chunk_id": "NAME_0448",
+        "name": "นิพพิชฌน์",
+        "pronunciation": "นิบ-พิด",
+        "syllable_count": 2,
+        "meaning": "มีปัญญา เข้าใจทะลุปรุโปร่ง ตรัสรู้",
+        "gender": "ไม่ระบุ",
+        "gender_tier": 2,
+        "gender_tier_label": "Tier 2: ได้ทั้งชายและหญิง / ไม่ระบุ",
+        "soundex": "น557700",
+        "raw_cosine_score": 0.573871,
+        "bm25_score": 0.0,
+        "rrf_score": 0.008929,
+        "reason": "สื่อถึงความมีปัญญา เข้าใจทะลุปรุโปร่ง ลึกซึ้งและสงบขรึม เหมาะกับเพศชาย"
+      },
+      "existing_names_after": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา",
+        "ปัณวัฒ",
+        "อมลพิไล",
+        "นิพพิชฌน์"
+      ],
+      "naming_result": {
+        "query": "ผู้สงบขรึม ลึกซึ้ง มีสุนทรียะ และใส่ใจผู้อื่นอย่างเงียบเชียบ",
+        "target_gender": "ชาย",
+        "syllable_range": [
+          2,
+          4
+        ],
+        "existing_character_names": [
+          "กนกพร",
+          "ปาริดารินทร์",
+          "สรัลชนา",
+          "ปัณวัฒ",
+          "อมลพิไล"
+        ],
+        "max_raw_cosine": 0.69264,
+        "min_cosine_threshold": 0.65,
+        "is_low_confidence": false,
+        "guardrail_message": null,
+        "llm_calls_used": 1,
+        "model_used": "gemini-3.5-flash",
+        "retrieved_top_k_count": 20,
+        "retrieved_chunk_ids": [
+          "NAME_0384",
+          "NAME_0385",
+          "NAME_0383",
+          "NAME_0463",
+          "NAME_0387",
+          "NAME_0447",
+          "NAME_0428",
+          "NAME_0448",
+          "NAME_0442",
+          "NAME_0061",
+          "NAME_0160",
+          "NAME_0777",
+          "NAME_0029",
+          "NAME_0949",
+          "NAME_0140",
+          "NAME_1058",
+          "NAME_0137",
+          "NAME_0046",
+          "NAME_0366",
+          "NAME_0914"
+        ],
+        "existing_recommendations": [
+          {
+            "chunk_id": "NAME_0448",
+            "name": "นิพพิชฌน์",
+            "pronunciation": "นิบ-พิด",
+            "syllable_count": 2,
+            "meaning": "มีปัญญา เข้าใจทะลุปรุโปร่ง ตรัสรู้",
+            "gender": "ไม่ระบุ",
+            "gender_tier": 2,
+            "gender_tier_label": "Tier 2: ได้ทั้งชายและหญิง / ไม่ระบุ",
+            "soundex": "น557700",
+            "raw_cosine_score": 0.573871,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008929,
+            "reason": "สื่อถึงความมีปัญญา เข้าใจทะลุปรุโปร่ง ลึกซึ้งและสงบขรึม เหมาะกับเพศชาย"
+          },
+          {
+            "chunk_id": "NAME_0447",
+            "name": "นิจจารีย์",
+            "pronunciation": "นิด-จา-รี",
+            "syllable_count": 3,
+            "meaning": "ผู้ประเสริฐเป็นนิตย์ ประเสริฐเสมอ",
+            "gender": "ไม่ระบุ",
+            "gender_tier": 2,
+            "gender_tier_label": "Tier 2: ได้ทั้งชายและหญิง / ไม่ระบุ",
+            "soundex": "น779000",
+            "raw_cosine_score": 0.578085,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009615,
+            "reason": "หมายถึงผู้ประเสริฐเป็นนิตย์ แสดงถึงความใส่ใจและประเสริฐเสมอ เหมาะเป็นชื่อที่ไม่ระบุเพศชัดเจน"
+          },
+          {
+            "chunk_id": "NAME_0777",
+            "name": "สันต์ฤทัย",
+            "pronunciation": "สัน-รึ-ไท",
+            "syllable_count": 3,
+            "meaning": "มีใจสงบ",
+            "gender": "หญิง",
+            "gender_tier": 3,
+            "gender_tier_label": "Tier 3: หญิง (สำรอง)",
+            "soundex": "ส398200",
+            "raw_cosine_score": 0.630999,
+            "bm25_score": 6.347943,
+            "rrf_score": 0.030835,
+            "reason": "หมายถึงผู้มีใจสงบ ตรงตามบุคลิกความสงบขรึมร่มเย็น"
+          },
+          {
+            "chunk_id": "NAME_0029",
+            "name": "ธารารมย์",
+            "pronunciation": "ทา-รา-รม",
+            "syllable_count": 3,
+            "meaning": "ผู้มีความสุขสงบร่มเย็นดั่งสายน้ำ",
+            "gender": "หญิง",
+            "gender_tier": 3,
+            "gender_tier_label": "Tier 3: หญิง (สำรอง)",
+            "soundex": "ท990000",
+            "raw_cosine_score": 0.653654,
+            "bm25_score": 4.550602,
+            "rrf_score": 0.03055,
+            "reason": "หมายถึงผู้มีความสุขสงบร่มเย็นดั่งสายน้ำ สะท้อนถึงความสงบและสุนทรียะ"
+          },
+          {
+            "chunk_id": "NAME_0384",
+            "name": "งามจิต",
+            "pronunciation": "งาม-จิด",
+            "syllable_count": 2,
+            "meaning": "ผู้มีจิตใจงาม",
+            "gender": "ไม่ระบุ",
+            "gender_tier": 2,
+            "gender_tier_label": "Tier 2: ได้ทั้งชายและหญิง / ไม่ระบุ",
+            "soundex": "ง074000",
+            "raw_cosine_score": 0.604838,
+            "bm25_score": 0.0,
+            "rrf_score": 0.013158,
+            "reason": "หมายถึงผู้มีจิตใจงาม สะท้อนถึงความใส่ใจผู้อื่นอย่างเงียบเชียบและมีสุนทรียะในใจ"
+          }
+        ],
+        "rejected_existing_recommendations": [],
+        "synthesized_names": [
+          {
+            "name": "สันตธารา",
+            "pronunciation": "สัน-ตะ-ทา-รา",
+            "combined_meaning": "สายน้ำแห่งความสงบ ร่มเย็นและลึกซึ้ง",
+            "gender_fit": "ชาย",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "สันต",
+                "meaning": "สงบ",
+                "source_id": "NAME_0777",
+                "source_name": "สันต์ฤทัย"
+              },
+              {
+                "morpheme": "ธารา",
+                "meaning": "สายน้ำความร่มเย็น",
+                "source_id": "NAME_0029",
+                "source_name": "ธารารมย์"
+              }
+            ],
+            "rationale": "ผสมคำว่า สันต (สงบ) และ ธารา (สายน้ำ) สะท้อนภาพชายหนุ่มผู้สงบขรึม เยือกเย็น และลึกซึ้งดั่งสายน้ำ",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "จินตสันต์",
+            "pronunciation": "จิน-ตะ-สัน",
+            "combined_meaning": "ผู้มีความคิดสงบขรึมและจิตใจมั่นคง",
+            "gender_fit": "ชาย",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "จินต",
+                "meaning": "ความคิด/จิตใจมั่นคง",
+                "source_id": "NAME_0366",
+                "source_name": "จินต์จุฑา"
+              },
+              {
+                "morpheme": "สันต์",
+                "meaning": "ความสงบ",
+                "source_id": "NAME_0777",
+                "source_name": "สันต์ฤทัย"
+              }
+            ],
+            "rationale": "รวมสื่อความหมายถึงความคิดที่ลึกซึ้งและสงบขรึม มีความมั่นคงในอารมณ์",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ธาราฤทัย",
+            "pronunciation": "ทา-รา-รึ-ไท",
+            "combined_meaning": "ผู้มีจิตใจร่มเย็นและสงบดั่งสายน้ำ",
+            "gender_fit": "ชาย",
+            "morphological_rule": "ประสมคำไทย-บาลี",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ธารา",
+                "meaning": "สายน้ำร่มเย็น",
+                "source_id": "NAME_0029",
+                "source_name": "ธารารมย์"
+              },
+              {
+                "morpheme": "ฤทัย",
+                "meaning": "ใจ",
+                "source_id": "NAME_0777",
+                "source_name": "สันต์ฤทัย"
+              }
+            ],
+            "rationale": "สื่อถึงหัวใจที่สงบ ร่มเย็น คอยค้ำจุนและใส่ใจผู้อื่นอย่างเงียบเชียบ",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          }
+        ],
+        "rejected_synthesized": [],
+        "extra_valid_synthesized_count": 3,
+        "sound_clash_rejected_log": [
+          {
+            "chunk_id": "NAME_1008",
+            "name": "กมลนิตย์",
+            "pronunciation": "กะ-มน-นิด",
+            "soundex": "ก093400",
+            "meaning": "คนที่มีความมั่นคงในจิตใจ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.637601,
+            "bm25_score": 0.0,
+            "rrf_score": 0.015152,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0106",
+            "name": "รมิตารินท์",
+            "pronunciation": "ระ-มิ-ตา-ริน",
+            "soundex": "ร049300",
+            "meaning": "ผู้มีจิตใจงดงามเยี่ยงดอกบัว",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.612442,
+            "bm25_score": 0.0,
+            "rrf_score": 0.013889,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0002",
+            "name": "กัญญ์วริน",
+            "pronunciation": "กัน-วะ-ริน",
+            "soundex": "ก309300",
+            "meaning": "หญิงผู้ดีงามและประเสริฐ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.600366,
+            "bm25_score": 0.0,
+            "rrf_score": 0.012821,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_1007",
+            "name": "กมลกานต์",
+            "pronunciation": "กะ-มน-กาน",
+            "soundex": "ก091300",
+            "meaning": "ผู้มีใจงดงาม",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.587441,
+            "bm25_score": 0.0,
+            "rrf_score": 0.010989,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0191",
+            "name": "อรุษปภัทร์",
+            "pronunciation": "อะ-รุด-ปะ-พัด",
+            "soundex": "อ945500",
+            "meaning": "ผู้ปราศจากความโกรธและมีความดีงาม",
+            "gender": "ชาย",
+            "raw_cosine_score": 0.58025,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009901,
+            "clashes": [
+              {
+                "existing_name": "อมลพิไล",
+                "existing_pronunciation": "อะ-มน-พิ-ไล",
+                "existing_soundex": "อ095920",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "chunk_id": "NAME_0023",
+            "name": "อมลพิไล",
+            "pronunciation": "อะ-มน-พิ-ไล",
+            "soundex": "อ095920",
+            "meaning": "หญิงผู้บริสุทธิ์และงดงาม",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.57927,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009709,
+            "clashes": [
+              {
+                "existing_name": "อมลพิไล",
+                "existing_pronunciation": "อะ-มน-พิ-ไล",
+                "existing_soundex": "อ095920",
+                "layers": [
+                  "Layer 1: soundex(udom83)",
+                  "Layer 2: พยางค์แรก",
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 1 soundex(udom83) ตรงกัน (อ095920) กับ 'อมลพิไล'",
+                  "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)",
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ไล') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+                ]
+              }
+            ],
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (อ095920) กับ 'อมลพิไล' ; Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล) ; Layer 3 พยางค์สุดท้ายตรงกัน ('ไล') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "chunk_id": "NAME_0598",
+            "name": "ตีรณา",
+            "pronunciation": "ตี-ระ-นา",
+            "soundex": "ต930000",
+            "meaning": "ผู้มีปัญญาพิจารณา ไตร่ตรอง",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.577586,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009524,
+            "clashes": [
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0886",
+            "name": "อภิญญา",
+            "pronunciation": "อะ-พิน-ยา",
+            "soundex": "อ533000",
+            "meaning": "ผู้มีปฏิภาณ, ผู้มีปัญญา",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.577306,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009434,
+            "clashes": [
+              {
+                "existing_name": "อมลพิไล",
+                "existing_pronunciation": "อะ-มน-พิ-ไล",
+                "existing_soundex": "อ095920",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "chunk_id": "NAME_0076",
+            "name": "พิชชารินทร์",
+            "pronunciation": "พิด-ชา-ริน",
+            "soundex": "พ779300",
+            "meaning": "ผู้มีความรู้และเป็นใหญ่ด้านความงาม",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.569434,
+            "bm25_score": 0.0,
+            "rrf_score": 0.008333,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('ริน') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0011",
+            "name": "วิภาวนา",
+            "pronunciation": "วิ-พา-วะ-นา",
+            "soundex": "ว503000",
+            "meaning": "ผู้เจริญด้วยปัญญาและความคิด",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.567811,
+            "bm25_score": 0.0,
+            "rrf_score": 0.00813,
+            "clashes": [
+              {
+                "existing_name": "สรัลชนา",
+                "existing_pronunciation": "สะ-รัน-ชะ-นา",
+                "existing_soundex": "ส997300",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('นา') กับ 'สรัลชนา' (สะ-รัน-ชะ-นา)"
+          },
+          {
+            "chunk_id": "NAME_0651",
+            "name": "กมนนิษฐ์",
+            "pronunciation": "กะ-มน-นิด",
+            "soundex": "ก033400",
+            "meaning": "ผู้มีความงามความมั่นคง",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.565894,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007874,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_1030",
+            "name": "จุรีพร",
+            "pronunciation": "จุ-รี-พอน",
+            "soundex": "จ959000",
+            "meaning": "คำแสดงความปรารถนาดีที่เฉียบแหลม",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.565039,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007812,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "syllable_rejected_log": [
+          {
+            "chunk_id": "NAME_0138",
+            "name": "วรัญชลิณี",
+            "syllable_count": 5,
+            "reason": "จำนวนพยางค์มากกว่าเกณฑ์ (5 > 4)"
+          }
+        ]
+      }
+    },
+    {
+      "step_index": 5,
+      "placeholder_label": "ผู้บริหารฝั่งลูกค้า",
+      "character_profile": {
+        "unnamed_index": 5,
+        "placeholder_label": "ผู้บริหารฝั่งลูกค้า",
+        "aliases": [
+          "ผู้บริหารฝั่งลูกค้า",
+          "ชายสูทน้ำเงิน",
+          "ไอ้หน้าเลือด",
+          "เขา"
+        ],
+        "gender": "ชาย",
+        "role_in_story": "ตัวร้าย เจ้าเล่ห์ อำมหิต เลือดเย็น เห็นแก่ตัว ใช้อำนาจกดขี่และเอาเปรียบทีมงานโดยสั่งเปลี่ยนโจทย์กะทันหันเพื่อหาเรื่องหักค่าจ้าง",
+        "traits": [
+          "เจ้าเล่ห์ อำมหิต เลือดเย็น ชอบพูดจาเย้ยหยัน",
+          "เห็นแก่ตัว ชอบใช้อำนาจกดขี่และเอาเปรียบผู้อื่น",
+          "จงใจสร้างเงื่อนไขยุ่งยากเพื่อโยนความผิดและหักเงินค่าจ้าง"
+        ],
+        "evidence_quotes": [
+          "น้ำเสียงของ ผู้บริหารฝั่งลูกค้า เต็มไปด้วยความเย้ยหยันและเลือดเย็น 'อ้อ ไม่ต้องมาอ้างเรื่องเวลาน้อยนะ ผมจ่ายเงินจ้างพวกคุณมาแก้ปัญหา ไม่ได้จ้างมาฟังข้อแก้ตัว'",
+          "ไอ้หน้าเลือด นั่นมันจงใจแกล้งชัดๆ คราวก่อนก็หลอกให้ทีมเก่าแก้ฟรีจนหามรุ่งหามค่ำ แล้วสุดท้ายก็โยนความผิดให้เอเจนซีเพื่อหักค่าจ้าง"
+        ],
+        "is_predominantly_negative": true,
+        "rag_search_query": "เจ้าเล่ห์ อำมหิต เลือดเย็น เห็นแก่ตัว เอาเปรียบ กดขี่"
+      },
+      "existing_names_before": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา",
+        "ปัณวัฒ",
+        "อมลพิไล",
+        "นิพพิชฌน์"
+      ],
+      "selected_top1_name": "หฤษฎ์ลภน",
+      "selected_top1_source": "existing_top1",
+      "selected_top1_detail": {
+        "chunk_id": "NAME_0233",
+        "name": "หฤษฎ์ลภน",
+        "pronunciation": "หะ-ริด-ละ-พน",
+        "syllable_count": 4,
+        "meaning": "ยินดีในลาภที่ได้",
+        "gender": "ชาย",
+        "gender_tier": 1,
+        "gender_tier_label": "Tier 1: ชาย",
+        "soundex": "ฮ949530",
+        "raw_cosine_score": 0.601735,
+        "bm25_score": 0.0,
+        "rrf_score": 0.011364,
+        "reason": "มีความหมายว่ายินดีในลาภที่ได้ สอดคล้องกับความเห็นแก่ตัว มุ่งหวังเพียงผลประโยชน์และการเอาเปรียบผู้อื่น"
+      },
+      "existing_names_after": [
+        "กนกพร",
+        "ปาริดารินทร์",
+        "สรัลชนา",
+        "ปัณวัฒ",
+        "อมลพิไล",
+        "นิพพิชฌน์",
+        "หฤษฎ์ลภน"
+      ],
+      "naming_result": {
+        "query": "เจ้าเล่ห์ อำมหิต เลือดเย็น เห็นแก่ตัว เอาเปรียบ กดขี่",
+        "target_gender": "ชาย",
+        "syllable_range": [
+          2,
+          4
+        ],
+        "existing_character_names": [
+          "กนกพร",
+          "ปาริดารินทร์",
+          "สรัลชนา",
+          "ปัณวัฒ",
+          "อมลพิไล",
+          "นิพพิชฌน์"
+        ],
+        "max_raw_cosine": 0.71488,
+        "min_cosine_threshold": 0.65,
+        "is_low_confidence": false,
+        "guardrail_message": null,
+        "llm_calls_used": 1,
+        "model_used": "gemini-3.5-flash",
+        "retrieved_top_k_count": 20,
+        "retrieved_chunk_ids": [
+          "NAME_0233",
+          "NAME_0232",
+          "NAME_0180",
+          "NAME_0148",
+          "NAME_0451",
+          "NAME_0403",
+          "NAME_0460",
+          "NAME_0447",
+          "NAME_1103",
+          "NAME_1101",
+          "NAME_1102",
+          "NAME_0342",
+          "NAME_1090",
+          "NAME_1105",
+          "NAME_1104",
+          "NAME_0456",
+          "NAME_0949",
+          "NAME_0673",
+          "NAME_0457",
+          "NAME_0640"
+        ],
+        "existing_recommendations": [
+          {
+            "chunk_id": "NAME_0233",
+            "name": "หฤษฎ์ลภน",
+            "pronunciation": "หะ-ริด-ละ-พน",
+            "syllable_count": 4,
+            "meaning": "ยินดีในลาภที่ได้",
+            "gender": "ชาย",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: ชาย",
+            "soundex": "ฮ949530",
+            "raw_cosine_score": 0.601735,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011364,
+            "reason": "มีความหมายว่ายินดีในลาภที่ได้ สอดคล้องกับความเห็นแก่ตัว มุ่งหวังเพียงผลประโยชน์และการเอาเปรียบผู้อื่น"
+          },
+          {
+            "chunk_id": "NAME_0460",
+            "name": "ไรวินท์",
+            "pronunciation": "ไร-วิน",
+            "syllable_count": 2,
+            "meaning": "ได้ทรัพย์ มีทรัพย์; ผู้มีทรัพย์",
+            "gender": "ไม่ระบุ",
+            "gender_tier": 2,
+            "gender_tier_label": "Tier 2: ได้ทั้งชายและหญิง / ไม่ระบุ",
+            "soundex": "ร203000",
+            "raw_cosine_score": 0.638226,
+            "bm25_score": 0.0,
+            "rrf_score": 0.014085,
+            "reason": "มีความหมายว่าได้ทรัพย์หรือผู้มีทรัพย์ สื่อถึงความละโมบและการกอบโกยผลประโยชน์ใส่ตน"
+          },
+          {
+            "chunk_id": "NAME_1101",
+            "name": "ธนิก",
+            "pronunciation": "ธ-นิ-ก",
+            "syllable_count": 3,
+            "meaning": "ร่ำรวย",
+            "gender": "ไม่ระบุ",
+            "gender_tier": 2,
+            "gender_tier_label": "Tier 2: ได้ทั้งชายและหญิง / ไม่ระบุ",
+            "soundex": "ท310000",
+            "raw_cosine_score": 0.585746,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009615,
+            "reason": "มีความหมายว่าร่ำรวย สะท้อนถึงตัวละครที่จดจ่อกับการเอาเปรียบเพื่อให้ตนเองมั่งคั่ง"
+          },
+          {
+            "chunk_id": "NAME_1103",
+            "name": "ธีรัตม์",
+            "pronunciation": "ธี-รัตม์",
+            "syllable_count": 2,
+            "meaning": "ฉลาด",
+            "gender": "ไม่ระบุ",
+            "gender_tier": 2,
+            "gender_tier_label": "Tier 2: ได้ทั้งชายและหญิง / ไม่ระบุ",
+            "soundex": "ท940000",
+            "raw_cosine_score": 0.604692,
+            "bm25_score": 0.0,
+            "rrf_score": 0.012048,
+            "reason": "มีความหมายว่าฉลาด สอดคล้องกับบุคลิกเจ้าเล่ห์ ใช้สติปัญญาในการวางแผนและกดขี่ผู้อื่น"
+          },
+          {
+            "chunk_id": "NAME_0180",
+            "name": "นาวินวิชญ์",
+            "pronunciation": "นา-วิน-วิด",
+            "syllable_count": 3,
+            "meaning": "นักปราชญ์ผู้เป็นดั่งผู้นำพา",
+            "gender": "ชาย",
+            "gender_tier": 1,
+            "gender_tier_label": "Tier 1: ชาย",
+            "soundex": "น030700",
+            "raw_cosine_score": 0.598891,
+            "bm25_score": 0.0,
+            "rrf_score": 0.01087,
+            "reason": "มีความหมายว่านักปราชญ์ผู้เป็นดั่งผู้นำพา สื่อถึงผู้นำที่มีความฉลาดแกมโกง ใช้ความรู้ในการชี้นำเพื่อผลประโยชน์ส่วนตัว"
+          }
+        ],
+        "rejected_existing_recommendations": [],
+        "synthesized_names": [
+          {
+            "name": "ธีรลภน",
+            "pronunciation": "ธี-ระ-ละ-พน",
+            "combined_meaning": "ผู้มีความฉลาดเฉียบแหลมในการแสวงหาและตักตวงลาภผลประโยชน์",
+            "gender_fit": "ชาย",
+            "morphological_rule": "สมาส",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ธีร",
+                "meaning": "ฉลาด",
+                "source_id": "NAME_1103",
+                "source_name": "ธีรัตม์"
+              },
+              {
+                "morpheme": "ลภน",
+                "meaning": "ยินดีในลาภที่ได้",
+                "source_id": "NAME_0233",
+                "source_name": "หฤษฎ์ลภน"
+              }
+            ],
+            "rationale": "สะท้อนตัวละครเจ้าเล่ห์และเห็นแก่ตัวที่ใช้ความฉลาดในการกอบโกยลาภผล ไม่ซ้ำกับพยางค์ห้ามกดขี่",
+            "syllable_count": 4,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ธนิกวิชญ์",
+            "pronunciation": "ธะ-นิก-วิด",
+            "combined_meaning": "นักปราชญ์ผู้ใช้อุบายและความรู้ในการกอบโกยความร่ำรวยมั่งคั่ง",
+            "gender_fit": "ชาย",
+            "morphological_rule": "ประสมคำ",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ธนิก",
+                "meaning": "ร่ำรวย",
+                "source_id": "NAME_1101",
+                "source_name": "ธนิก"
+              },
+              {
+                "morpheme": "วิชญ์",
+                "meaning": "นักปราชญ์ผู้เป็นดั่งผู้นำพา",
+                "source_id": "NAME_0180",
+                "source_name": "นาวินวิชญ์"
+              }
+            ],
+            "rationale": "สื่อถึงความฉลาดแกมโกงที่ใช้ปัญญาเอาเปรียบผู้อื่นเพื่อสร้างความร่ำรวยให้ตนเอง",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          },
+          {
+            "name": "ไรวินทร์วิชญ์",
+            "pronunciation": "ไร-วิน-วิด",
+            "combined_meaning": "ผู้ปราชญ์เรืองปัญญาที่มุ่งเน้นการได้มาซึ่งทรัพย์สินและผลประโยชน์",
+            "gender_fit": "ชาย",
+            "morphological_rule": "ประสมคำ",
+            "morpheme_breakdown": [
+              {
+                "morpheme": "ไรวินท์",
+                "meaning": "ได้ทรัพย์ มีทรัพย์; ผู้มีทรัพย์",
+                "source_id": "NAME_0460",
+                "source_name": "ไรวินท์"
+              },
+              {
+                "morpheme": "วิชญ์",
+                "meaning": "นักปราชญ์ผู้เป็นดั่งผู้นำพา",
+                "source_id": "NAME_0180",
+                "source_name": "นาวินวิชญ์"
+              }
+            ],
+            "rationale": "แสดงถึงความเลือดเย็นและเจ้าเล่ห์ของตัวละครที่ใช้ความรู้ฉากหน้าในการตักตวงทรัพย์",
+            "syllable_count": 3,
+            "is_valid": true,
+            "rejection_reasons": []
+          }
+        ],
+        "rejected_synthesized": [],
+        "extra_valid_synthesized_count": 3,
+        "sound_clash_rejected_log": [
+          {
+            "chunk_id": "NAME_0888",
+            "name": "อภิสมย์",
+            "pronunciation": "อะ-พิ-สม",
+            "soundex": "อ540000",
+            "meaning": "บรรลุ ประสบผลสำเร็จ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.68217,
+            "bm25_score": 0.0,
+            "rrf_score": 0.015625,
+            "clashes": [
+              {
+                "existing_name": "อมลพิไล",
+                "existing_pronunciation": "อะ-มน-พิ-ไล",
+                "existing_soundex": "อ095920",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "chunk_id": "NAME_0886",
+            "name": "อภิญญา",
+            "pronunciation": "อะ-พิน-ยา",
+            "soundex": "อ533000",
+            "meaning": "ผู้มีปฏิภาณ, ผู้มีปัญญา",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.605132,
+            "bm25_score": 0.0,
+            "rrf_score": 0.012346,
+            "clashes": [
+              {
+                "existing_name": "อมลพิไล",
+                "existing_pronunciation": "อะ-มน-พิ-ไล",
+                "existing_soundex": "อ095920",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "chunk_id": "NAME_0448",
+            "name": "นิพพิชฌน์",
+            "pronunciation": "นิบ-พิด",
+            "soundex": "น557700",
+            "meaning": "มีปัญญา เข้าใจทะลุปรุโปร่ง ตรัสรู้",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.603348,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011905,
+            "clashes": [
+              {
+                "existing_name": "นิพพิชฌน์",
+                "existing_pronunciation": "นิบ-พิด",
+                "existing_soundex": "น557700",
+                "layers": [
+                  "Layer 1: soundex(udom83)",
+                  "Layer 2: พยางค์แรก",
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 1 soundex(udom83) ตรงกัน (น557700) กับ 'นิพพิชฌน์'",
+                  "Layer 2 พยางค์แรกตรงกัน ('นิบ') กับ 'นิพพิชฌน์' (นิบ-พิด)",
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พิด') กับ 'นิพพิชฌน์' (นิบ-พิด)"
+                ]
+              }
+            ],
+            "reason": "Layer 1 soundex(udom83) ตรงกัน (น557700) กับ 'นิพพิชฌน์' ; Layer 2 พยางค์แรกตรงกัน ('นิบ') กับ 'นิพพิชฌน์' (นิบ-พิด) ; Layer 3 พยางค์สุดท้ายตรงกัน ('พิด') กับ 'นิพพิชฌน์' (นิบ-พิด)"
+          },
+          {
+            "chunk_id": "NAME_0884",
+            "name": "อจลา",
+            "pronunciation": "อะ-จะ-ลา",
+            "soundex": "อ790000",
+            "meaning": "ไม่หวั่นไหว มั่นคง",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.601921,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011628,
+            "clashes": [
+              {
+                "existing_name": "อมลพิไล",
+                "existing_pronunciation": "อะ-มน-พิ-ไล",
+                "existing_soundex": "อ095920",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('อะ') กับ 'อมลพิไล' (อะ-มน-พิ-ไล)"
+          },
+          {
+            "chunk_id": "NAME_0997",
+            "name": "โสภิต",
+            "pronunciation": "โส-พิด",
+            "soundex": "ส540000",
+            "meaning": "งดงาม",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.599239,
+            "bm25_score": 0.0,
+            "rrf_score": 0.011111,
+            "clashes": [
+              {
+                "existing_name": "นิพพิชฌน์",
+                "existing_pronunciation": "นิบ-พิด",
+                "existing_soundex": "น557700",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พิด') กับ 'นิพพิชฌน์' (นิบ-พิด)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พิด') กับ 'นิพพิชฌน์' (นิบ-พิด)"
+          },
+          {
+            "chunk_id": "NAME_1052",
+            "name": "เบญจพร",
+            "pronunciation": "เบน-จะ-พอน",
+            "soundex": "บ375900",
+            "meaning": "พร 5 ประการ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.585554,
+            "bm25_score": 0.0,
+            "rrf_score": 0.009524,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0469",
+            "name": "กมลนัทธ์",
+            "pronunciation": "กะ-มน-นัด",
+            "soundex": "ก093800",
+            "meaning": "เป็นที่ผูกพันใจ เกลียวใจ",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.582265,
+            "bm25_score": 0.0,
+            "rrf_score": 0.00885,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('กะ') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0338",
+            "name": "กุลภรณ์",
+            "pronunciation": "กุน-ละ-พอน",
+            "soundex": "ก959000",
+            "meaning": "ค้ำจุนวงศ์สกุล",
+            "gender": "ไม่ระบุ",
+            "raw_cosine_score": 0.571239,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007519,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          },
+          {
+            "chunk_id": "NAME_0631",
+            "name": "ปารมี",
+            "pronunciation": "ปา-ระ-มี",
+            "soundex": "ป900000",
+            "meaning": "บารมี",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.569175,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007407,
+            "clashes": [
+              {
+                "existing_name": "ปาริดารินทร์",
+                "existing_pronunciation": "ปา-ริ-ดา-ริน",
+                "existing_soundex": "ป949300",
+                "layers": [
+                  "Layer 2: พยางค์แรก"
+                ],
+                "details": [
+                  "Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+                ]
+              }
+            ],
+            "reason": "Layer 2 พยางค์แรกตรงกัน ('ปา') กับ 'ปาริดารินทร์' (ปา-ริ-ดา-ริน)"
+          },
+          {
+            "chunk_id": "NAME_0676",
+            "name": "ทิฆัมพร",
+            "pronunciation": "ทิ-คำ-พอน",
+            "soundex": "ท105900",
+            "meaning": "ท้องฟ้า",
+            "gender": "หญิง",
+            "raw_cosine_score": 0.566389,
+            "bm25_score": 0.0,
+            "rrf_score": 0.007143,
+            "clashes": [
+              {
+                "existing_name": "กนกพร",
+                "existing_pronunciation": "กะ-หนก-พอน",
+                "existing_soundex": "ก315900",
+                "layers": [
+                  "Layer 3: พยางค์สุดท้าย"
+                ],
+                "details": [
+                  "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+                ]
+              }
+            ],
+            "reason": "Layer 3 พยางค์สุดท้ายตรงกัน ('พอน') กับ 'กนกพร' (กะ-หนก-พอน)"
+          }
+        ],
+        "syllable_rejected_log": [
+          {
+            "chunk_id": "NAME_1117",
+            "name": "รชต",
+            "syllable_count": 1,
+            "reason": "จำนวนพยางค์น้อยกว่าเกณฑ์ (1 < 2)"
+          }
+        ]
+      }
+    }
+  ]
+}
