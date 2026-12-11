@@ -1,0 +1,289 @@
+{
+  "source_file": "raw/name_dataset.xlsx",
+  "output_chunks_file": "processed/names_chunks.json",
+  "engines": {
+    "soundex_engine": "udom83",
+    "syllable_tokenize_engine": "dict"
+  },
+  "sheets": {
+    "Sheet1": {
+      "total_excel_rows": 300,
+      "non_empty_rows": 300,
+      "empty_rows": 0,
+      "parsed_rows": 300,
+      "unparsed_rows": 0
+    },
+    "Sheet2": {
+      "total_excel_rows": 1152,
+      "non_empty_rows": 1152,
+      "empty_rows": 0,
+      "excluded_rows": 1152,
+      "reason": "contains only name and URL without meaning"
+    },
+    "Sheet3": {
+      "total_excel_rows": 930,
+      "non_empty_rows": 911,
+      "empty_rows": 19,
+      "parsed_rows": 903,
+      "recovered_malformed_rows": 3,
+      "unparsed_rows": 8
+    },
+    "Sheet4": {
+      "total_excel_rows": 38,
+      "non_empty_rows": 38,
+      "empty_rows": 0,
+      "parsed_rows": 38,
+      "unparsed_rows": 0
+    }
+  },
+  "sheet2_excluded_rows": 1152,
+  "unparsed_rows": {
+    "count": 8,
+    "examples": [
+      {
+        "sheet": "Sheet3",
+        "row": 175,
+        "raw_text": "ชื่อจริงผู้หญิงสำหรับคนเกิดวันจันทร์",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 260,
+        "raw_text": "ชื่อจริงผู้หญิงสำหรับคนเกิดวันอังคาร",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 377,
+        "raw_text": "ชื่อจริงผู้หญิงสำหรับคนเกิดวันพุธ",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 379,
+        "raw_text": "วันพุธกลางวัน",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 458,
+        "raw_text": "วันพุธกลางคืน",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 540,
+        "raw_text": "ชื่อจริงผู้หญิงสำหรับคนเกิดวันพฤหัสบดี",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 685,
+        "raw_text": "ชื่อจริงผู้หญิงสำหรับคนเกิดวันศุกร์",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 815,
+        "raw_text": "ชื่อจริงผู้หญิงสำหรับคนเกิดวันเสาร์",
+        "reason": "does not match 'ชื่อ (คำอ่าน) ความหมาย' format (likely section header)"
+      }
+    ]
+  },
+  "recovered_malformed_rows": {
+    "count": 3,
+    "examples": [
+      {
+        "sheet": "Sheet3",
+        "row": 17,
+        "raw_text": "เกวลิน เก-วะ-ลิน) มีความรู้พิเศษ มีความรู้อย่างสูงสุด",
+        "parsed_name": "เกวลิน",
+        "parsed_pronunciation": "เก-วะ-ลิน",
+        "parsed_meaning": "มีความรู้พิเศษ มีความรู้อย่างสูงสุด",
+        "note": "recovered missing opening parenthesis"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 461,
+        "raw_text": "กนกลักษณ์ กะ-หนก-ลัก )ลักษณะดุจทอง",
+        "parsed_name": "กนกลักษณ์",
+        "parsed_pronunciation": "กะ-หนก-ลัก",
+        "parsed_meaning": "ลักษณะดุจทอง",
+        "note": "recovered missing opening parenthesis"
+      },
+      {
+        "sheet": "Sheet3",
+        "row": 468,
+        "raw_text": "ขวัญรตา อ่านว่าว ฝัน-ระ-ตา ) ผู้เป็นมิ่งขวัญที่ยินดี",
+        "parsed_name": "ขวัญรตา",
+        "parsed_pronunciation": "ฝัน-ระ-ตา",
+        "parsed_meaning": "ผู้เป็นมิ่งขวัญที่ยินดี",
+        "note": "recovered missing opening parenthesis"
+      }
+    ]
+  },
+  "deduplication": {
+    "total_parsed_records_before_dedup": 1241,
+    "duplicate_rows_collapsed": 116,
+    "unique_names_with_duplicates": 98,
+    "unique_names_duplicated_across_sheets": 2,
+    "unique_names_duplicated_within_same_sheet_only": 96,
+    "net_chunk_count": 1125
+  },
+  "distributions": {
+    "by_primary_sheet": {
+      "Sheet1": 300,
+      "Sheet3": 789,
+      "Sheet4": 36
+    },
+    "by_pronunciation_source": {
+      "dataset": 1089,
+      "pythainlp_estimated": 36
+    },
+    "by_gender": {
+      "หญิง": 852,
+      "ชาย": 91,
+      "ได้ทั้งชายและหญิง": 7,
+      "ไม่ระบุ": 175
+    },
+    "by_gender_source": {
+      "dataset": 300,
+      "none": 174,
+      "sheet3_section_header": 651
+    }
+  },
+  "samples": [
+    {
+      "case": "Sheet1 (complete metadata)",
+      "chunk": {
+        "chunk_id": "NAME_0001",
+        "name": "ธัญญ์ภัสรา",
+        "meaning": "ผู้เปล่งประกายด้วยความรุ่งเรือง",
+        "pronunciation": "ทัน-พัด-สะ-รา",
+        "syllable_count": 4,
+        "pronunciation_source": "dataset",
+        "gender": "หญิง",
+        "gender_source": "dataset",
+        "roman": "Than Phat Sa Ra",
+        "numerology": 42,
+        "soundex": "ท354900",
+        "soundex_engine": "udom83",
+        "sources": [
+          {
+            "sheet": "Sheet1",
+            "row": 1
+          }
+        ],
+        "embed_text": "ชื่อ: ธัญญ์ภัสรา | ความหมาย: ผู้เปล่งประกายด้วยความรุ่งเรือง | เพศ: หญิง"
+      }
+    },
+    {
+      "case": "Sheet3 (regex parsed)",
+      "chunk": {
+        "chunk_id": "NAME_0301",
+        "name": "กชกร",
+        "meaning": "ผู้ประดิษฐ์สิ่งงดงาม",
+        "pronunciation": "กด-ชะ-กอน",
+        "syllable_count": 3,
+        "pronunciation_source": "dataset",
+        "gender": "ไม่ระบุ",
+        "gender_source": "none",
+        "roman": null,
+        "numerology": null,
+        "soundex": "ก719000",
+        "soundex_engine": "udom83",
+        "sources": [
+          {
+            "sheet": "Sheet3",
+            "row": 1
+          }
+        ],
+        "embed_text": "ชื่อ: กชกร | ความหมาย: ผู้ประดิษฐ์สิ่งงดงาม | เพศ: ไม่ระบุ"
+      }
+    },
+    {
+      "case": "Sheet4 (PyThaiNLP estimated pronunciation)",
+      "chunk": {
+        "chunk_id": "NAME_1090",
+        "name": "กฤติมุก",
+        "meaning": "ปราชญ์",
+        "pronunciation": "กฤ-ติ-มุก",
+        "syllable_count": 3,
+        "pronunciation_source": "pythainlp_estimated",
+        "gender": "ไม่ระบุ",
+        "gender_source": "none",
+        "roman": null,
+        "numerology": null,
+        "soundex": "ก940100",
+        "soundex_engine": "udom83",
+        "sources": [
+          {
+            "sheet": "Sheet4",
+            "row": 1
+          }
+        ],
+        "embed_text": "ชื่อ: กฤติมุก | ความหมาย: ปราชญ์ | เพศ: ไม่ระบุ"
+      }
+    },
+    {
+      "case": "Multi-sheet duplicate (merged distinct meanings)",
+      "chunk": {
+        "chunk_id": "NAME_0460",
+        "name": "ไรวินท์",
+        "meaning": "ได้ทรัพย์ มีทรัพย์; ผู้มีทรัพย์",
+        "pronunciation": "ไร-วิน",
+        "syllable_count": 2,
+        "pronunciation_source": "dataset",
+        "gender": "ไม่ระบุ",
+        "gender_source": "none",
+        "roman": null,
+        "numerology": null,
+        "soundex": "ร203000",
+        "soundex_engine": "udom83",
+        "sources": [
+          {
+            "sheet": "Sheet3",
+            "row": 165
+          },
+          {
+            "sheet": "Sheet4",
+            "row": 35
+          }
+        ],
+        "embed_text": "ชื่อ: ไรวินท์ | ความหมาย: ได้ทรัพย์ มีทรัพย์; ผู้มีทรัพย์ | เพศ: ไม่ระบุ"
+      }
+    },
+    {
+      "case": "Multi-sheet duplicate (deduplicated identical meanings)",
+      "chunk": {
+        "chunk_id": "NAME_0600",
+        "name": "ติณณา",
+        "meaning": "ผู้ข้ามพ้นความทุกข์",
+        "pronunciation": "ติน-นา",
+        "syllable_count": 2,
+        "pronunciation_source": "dataset",
+        "gender": "หญิง",
+        "gender_source": "sheet3_section_header",
+        "roman": null,
+        "numerology": null,
+        "soundex": "ต330000",
+        "soundex_engine": "udom83",
+        "sources": [
+          {
+            "sheet": "Sheet3",
+            "row": 324
+          },
+          {
+            "sheet": "Sheet3",
+            "row": 723
+          },
+          {
+            "sheet": "Sheet4",
+            "row": 10
+          }
+        ],
+        "embed_text": "ชื่อ: ติณณา | ความหมาย: ผู้ข้ามพ้นความทุกข์ | เพศ: หญิง"
+      }
+    }
+  ]
+}
