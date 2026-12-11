@@ -1,0 +1,415 @@
+"""Grounded Name Recommender & Morpheme Synthesizer (Step 2.2).
+
+Pipeline:
+1. Retrieve Top-20 candidates via HybridNameRetriever (BM25 + Gemini Embedding + RRF)
+   with Syllable Filter, 3-Layer Sound Clash Filter, and Tiered Gender Filter.
+2. Refusal Guardrail (Zero LLM Call): if max_raw_cosine < 0.65 (is_low_confidence=True),
+   immediately return a refusal response with llm_calls_used=0.
+3. Single-Call Structured Generation: call gemini-3.5-flash ONCE per query via google-genai
+   with Pydantic Structured JSON output to produce:
+     - top_existing recommendations anchored to Top-20 chunks
+     - 6 synthesized candidates grounded strictly in Top-20 morphemes
+4. Anti-Hallucination & Linguistic Validation (src/name_validator.py):
+   validates both existing recommendations and synthesized candidates, selecting up to
+   top_synthesized passing names while transparently logging rejected candidates.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+# Ensure PyThaiNLP has a writable data directory in restricted environments.
+if "PYTHAINLP_DATA_DIR" not in os.environ:
+    _default_pythainlp_dir = Path.home() / "pythainlp-data"
+    try:
+        _default_pythainlp_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        os.environ["PYTHAINLP_DATA_DIR"] = str(
+            Path(tempfile.gettempdir()) / "pythainlp-data"
+        )
+
+from dotenv import load_dotenv
+from google import genai
+from google.genai import errors as genai_errors
+from google.genai import types
+from pydantic import BaseModel, Field
+
+from src.linguistic_filter import estimate_name_profile
+from src.name_validator import (
+    _clean,
+    validate_existing_recommendations,
+    validate_synthesized_candidates,
+)
+from src.retriever import HybridNameRetriever
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LLM_MODEL_NAME = "gemini-3.5-flash"
+SYNTHESIS_CANDIDATE_POOL = 6
+RETRIEVAL_TOP_K = 20
+RETRIEVAL_POOL_SIZE = 80
+
+
+class ExistingRecommendationSchema(BaseModel):
+    chunk_id: str = Field(description="Exact chunk_id from the Top-20 retrieved list")
+    name: str = Field(description="Exact Thai name matching chunk_id")
+    reason: str = Field(
+        description="Concise Thai rationale grounded strictly in the chunk's meaning"
+    )
+
+
+class MorphemeBreakdownSchema(BaseModel):
+    morpheme: str = Field(description="Morpheme/root extracted from source_name")
+    meaning: str = Field(description="Meaning of this morpheme in Thai")
+    source_id: str = Field(description="Exact chunk_id from the Top-20 retrieved list")
+    source_name: str = Field(description="Exact name matching source_id")
+
+
+class SynthesizedCandidateSchema(BaseModel):
+    name: str = Field(description="Newly synthesized Thai name (pure Thai letters, no spaces)")
+    pronunciation: str = Field(
+        description="Hyphen-separated Thai pronunciation (e.g. 'กะ-มน-ภา')"
+    )
+    combined_meaning: str = Field(
+        description="Thai meaning combining the meanings of the chosen morphemes"
+    )
+    gender_fit: str = Field(
+        description="Target gender suitability: 'ชาย', 'หญิง', or 'ได้ทั้งชายและหญิง'"
+    )
+    morphological_rule: str = Field(
+        description="Thai word formation rule used, e.g. 'ประสมคำไทย', 'สมาส', 'สนธิ', or 'สมาส-สนธิ'"
+    )
+    morpheme_breakdown: list[MorphemeBreakdownSchema] = Field(
+        description="At least 2 morphemes grounded strictly in the Top-20 list"
+    )
+    rationale: str = Field(
+        description="Concise Thai explanation of why this synthesized name fits the query"
+    )
+
+
+class SynthesizerLLMResponseSchema(BaseModel):
+    existing_recommendations: list[ExistingRecommendationSchema]
+    synthesized_candidates: list[SynthesizedCandidateSchema]
+
+
+def _is_daily_quota_error(exc: Exception) -> bool:
+    """Detect daily quota exhaustion so we stop immediately instead of retrying."""
+    text = str(exc).lower()
+    daily_markers = (
+        "perday",
+        "per_day",
+        "requestsperday",
+        "generaterequestsperday",
+        "daily",
+    )
+    return any(marker in text for marker in daily_markers)
+
+
+def _is_rate_limit_429(exc: Exception) -> bool:
+    """Detect HTTP 429 / RESOURCE_EXHAUSTED rate-limit errors."""
+    if isinstance(exc, genai_errors.APIError) and getattr(exc, "code", None) == 429:
+        return True
+    text = str(exc).lower()
+    return "429" in text or "resource_exhausted" in text
+
+
+def _is_transient_503(exc: Exception) -> bool:
+    """Detect transient HTTP 503 / UNAVAILABLE server load errors."""
+    if isinstance(exc, genai_errors.APIError) and getattr(exc, "code", None) == 503:
+        return True
+    text = str(exc).lower()
+    return "503" in text or "unavailable" in text
+
+
+class NameSynthesizer:
+    """Grounded Thai character name recommender and morpheme synthesizer."""
+
+    def __init__(
+        self,
+        retriever: HybridNameRetriever | None = None,
+        api_key: str | None = None,
+        model_name: str = LLM_MODEL_NAME,
+    ) -> None:
+        load_dotenv(PROJECT_ROOT / ".env")
+        self.retriever = retriever if retriever is not None else HybridNameRetriever(api_key=api_key)
+        self.model_name = model_name
+        resolved_key = api_key or os.getenv("GEMINI_API_KEY")
+        self._client: genai.Client | None = (
+            genai.Client(api_key=resolved_key) if resolved_key else None
+        )
+        self._corpus_names: set[str] = {
+            _clean(c["name"]) for c in self.retriever.chunks if _clean(c.get("name"))
+        }
+
+    def _build_prompt(
+        self,
+        *,
+        query: str,
+        target_gender: str | None,
+        syllable_range: tuple[int, int],
+        existing_character_names: list[str] | None,
+        top_existing: int,
+        retrieved_chunks: list[dict[str, Any]],
+        enable_synthesis: bool,
+    ) -> str:
+        min_syl, max_syl = syllable_range
+        gender_text = target_gender if target_gender else "ไม่จำกัดเพศ"
+
+        chunks_payload = [
+            {
+                "id": c["chunk_id"],
+                "name": c["name"],
+                "pronunciation": c["pronunciation"],
+                "syllable_count": c["syllable_count"],
+                "meaning": c["meaning"],
+                "gender": c["gender"],
+                "gender_tier": c.get("gender_tier_label", ""),
+            }
+            for c in retrieved_chunks
+        ]
+
+        avoid_block = "ไม่มีตัวละครเดิมในเรื่อง"
+        if existing_character_names:
+            avoid_lines = []
+            for ex_name in existing_character_names:
+                prof = estimate_name_profile(
+                    ex_name, name_lookup=self.retriever.name_lookup
+                )
+                avoid_lines.append(
+                    f"- {prof['name']} (คำอ่าน: {prof['pronunciation']}, "
+                    f"ห้ามขึ้นต้นด้วยพยางค์ '{prof['first_syllable']}', "
+                    f"ห้ามลงท้ายด้วยพยางค์ '{prof['last_syllable']}', "
+                    f"soundex={prof['soundex']})"
+                )
+            avoid_block = "\n".join(avoid_lines)
+
+        synthesis_instructions = (
+            f"""2) **synthesized_candidates**: สร้างชื่อตัวละครใหม่จำนวน **{SYNTHESIS_CANDIDATE_POOL} ตัวเลือก** (สร้างเผื่อการคัดกรอง) โดยปฏิบัติตามกฎเหล่านี้อย่างเคร่งครัด:
+   - **Ground-Truth Morphemes เท่านั้น:** หน่วยคำ (morpheme) ทุกตัวต้องดึงมาจากชื่อในรายการ Top-{len(retrieved_chunks)} ด้านล่างนี้เท่านั้น และระบุ `source_id` + `source_name` ให้ตรงเป๊ะ ห้ามมโนรหัส ID เองเด็ดขาด
+   - **ต้องเป็นชื่อใหม่ (Novelty):** ห้ามซ้ำกับชื่อที่มีอยู่ในรายการ Top-{len(retrieved_chunks)} หรือชื่อที่มีใช้ทั่วไปอยู่แล้วในคลัง ให้เลือกหน่วยคำอย่างน้อย 2 หน่วยคำ (นิยมดึงจาก 2 ชื่อคนละ `source_id`) มาประสม/สมาส/สนธิกันอย่างไพเราะและมีความหมายลงตัว
+   - **อักขรวิธีและจำนวนพยางค์:** ต้องเป็นตัวอักษรไทยล้วน ไม่มีช่องว่างหรือเครื่องหมาย และมีจำนวนพยางค์อยู่ในช่วง **{min_syl}–{max_syl} พยางค์** เท่านั้น โดยระบุคำอ่าน `pronunciation` คั่นด้วยขีด `-` ให้จำนวนพยางค์ตรงกับ `{min_syl}–{max_syl}` พยางค์จริง
+   - **หลีกเลี่ยงเสียงชนและคำต้องห้าม:** ห้ามมีพยางค์แรกหรือพยางค์สุดท้ายซ้ำกับตัวละครเดิมในเรื่อง และหลีกเลี่ยงคำ/เสียงที่ไม่เป็นมงคล
+   - **ระบุรายละเอียดครบถ้วน:** `name`, `pronunciation`, `combined_meaning`, `gender_fit`, `morphological_rule` (เช่น ประสมคำไทย / สมาส / สนธิ), `morpheme_breakdown` (อย่างน้อย 2 หน่วยคำ พร้อม `morpheme`, `meaning`, `source_id`, `source_name`), และ `rationale`"""
+            if enable_synthesis
+            else "2) **synthesized_candidates**: ให้คืนค่าเป็นลิสต์ว่าง `[]` (ปิดโหมดสร้างชื่อใหม่)"
+        )
+
+        return f"""คุณคือผู้เชี่ยวชาญด้านภาษาไทย บาลี-สันสกฤต และการตั้งชื่อตัวละครนิยาย
+จงทำงานจากข้อมูล Top-{len(retrieved_chunks)} ชื่อที่ระบบ RAG ดึงมาให้ด้านล่างนี้เท่านั้น ห้ามสร้างข้อมูลหรืออ้างอิงชื่อนอกเหนือจากรายการนี้เด็ดขาด
+
+ข้อมูลคำขอของผู้ใช้:
+- ความหมาย / บุคลิกที่ต้องการ: "{query}"
+- เพศเป้าหมาย: {gender_text}
+- ช่วงจำนวนพยางค์ที่อนุญาตสำหรับชื่อใหม่: {min_syl}–{max_syl} พยางค์
+- ข้อจำกัดเสียงชนกับตัวละครเดิมในเรื่อง:
+{avoid_block}
+
+คลังชื่อ Top-{len(retrieved_chunks)} ที่ผ่านการคัดกรองเบื้องต้นแล้ว:
+{json.dumps(chunks_payload, ensure_ascii=False, indent=2)}
+
+คำสั่งงาน (ตอบเป็น JSON ตาม Schema ที่กำหนด):
+1) **existing_recommendations**: คัดเลือกชื่อจริงที่ดีที่สุดจากรายการด้านบนจำนวน **{top_existing} ชื่อ** (ให้ความสำคัญกับชื่อที่ตรงเพศเป้าหมายหรือ Tier 1 ก่อน) พร้อมระบุ `chunk_id`, `name` ให้ตรงกับคลังจริงทุกตัวอักษร และเขียน `reason` ภาษาไทยกระชับโดยอ้างอิงเฉพาะความหมายที่มีอยู่จริงในรายการด้านบน ห้ามแต่งความหมายเพิ่ม
+{synthesis_instructions}"""
+
+    def _call_llm_structured(self, prompt: str) -> SynthesizerLLMResponseSchema:
+        """Invoke the Gemini LLM once with Structured JSON output and safe 429 handling."""
+        if self._client is None:
+            raise RuntimeError(
+                "GEMINI_API_KEY is not configured. Set it in .env to run synthesis."
+            )
+
+        config = types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=SynthesizerLLMResponseSchema,
+            temperature=0.3,
+        )
+
+        last_exc: Exception | None = None
+        for attempt in range(2):  # at most 1 retry on non-daily 429
+            try:
+                response = self._client.models.generate_content(
+                    model=self.model_name,
+                    contents=prompt,
+                    config=config,
+                )
+                if getattr(response, "parsed", None) is not None:
+                    return response.parsed
+                if response.text:
+                    return SynthesizerLLMResponseSchema.model_validate_json(response.text)
+                raise ValueError("Empty response from Gemini structured generation.")
+            except Exception as exc:
+                last_exc = exc
+                if _is_daily_quota_error(exc):
+                    raise RuntimeError(
+                        f"Gemini daily quota exhausted ({self.model_name}): {exc}"
+                    ) from exc
+                if (_is_rate_limit_429(exc) or _is_transient_503(exc)) and attempt == 0:
+                    time.sleep(5.0)
+                    continue
+                raise
+
+        assert last_exc is not None
+        raise last_exc
+
+    def recommend_and_synthesize(
+        self,
+        query: str,
+        target_gender: str | None = None,
+        syllable_range: tuple[int, int] = (2, 4),
+        existing_character_names: list[str] | None = None,
+        top_existing: int = 5,
+        top_synthesized: int = 3,
+        enable_synthesis: bool = True,
+    ) -> dict[str, Any]:
+        """Retrieve Top-20 chunks, enforce Refusal Guardrail, call Gemini once, and validate outputs."""
+        min_syl, max_syl = int(syllable_range[0]), int(syllable_range[1])
+        if min_syl > max_syl:
+            raise ValueError(
+                f"Invalid syllable_range {syllable_range}: min > max."
+            )
+
+        # Step 1: Hybrid RAG + Syllable Filter + 3-Layer Sound Clash + Tiered Gender Filter
+        retrieval = self.retriever.search(
+            query,
+            mode="hybrid",
+            top_k=RETRIEVAL_TOP_K,
+            target_gender=target_gender,
+            existing_names=existing_character_names,
+            min_syllables=min_syl,
+            max_syllables=max_syl,
+            candidate_pool_size=RETRIEVAL_POOL_SIZE,
+        )
+
+        # Step 2: Refusal Guardrail (Zero LLM Call)
+        if retrieval.is_low_confidence:
+            return {
+                "query": query,
+                "target_gender": target_gender,
+                "syllable_range": [min_syl, max_syl],
+                "existing_character_names": list(existing_character_names or []),
+                "max_raw_cosine": retrieval.max_raw_cosine_score,
+                "min_cosine_threshold": retrieval.min_cosine_threshold,
+                "is_low_confidence": True,
+                "guardrail_message": retrieval.guardrail_message,
+                "llm_calls_used": 0,
+                "model_used": None,
+                "retrieved_top_k_count": 0,
+                "retrieved_chunk_ids": [],
+                "existing_recommendations": [],
+                "rejected_existing_recommendations": [],
+                "synthesized_names": [],
+                "rejected_synthesized": [],
+                "extra_valid_synthesized_count": 0,
+                "sound_clash_rejected_log": retrieval.sound_clash_rejected_log,
+                "syllable_rejected_log": retrieval.syllable_rejected_log,
+            }
+
+        retrieved_chunks = retrieval.results
+        allowed_chunk_ids = [c["chunk_id"] for c in retrieved_chunks]
+        allowed_chunks_by_id = {c["chunk_id"]: c for c in retrieved_chunks}
+
+        # Step 3: Single-Call Structured Generation via gemini-2.5-flash
+        prompt = self._build_prompt(
+            query=query,
+            target_gender=target_gender,
+            syllable_range=(min_syl, max_syl),
+            existing_character_names=existing_character_names,
+            top_existing=top_existing,
+            retrieved_chunks=retrieved_chunks,
+            enable_synthesis=enable_synthesis,
+        )
+        llm_output = self._call_llm_structured(prompt)
+        llm_calls_used = 1
+
+        # Step 4a: Validate existing recommendations against Top-20 ground truth
+        raw_existing = [item.model_dump() for item in llm_output.existing_recommendations]
+        existing_val = validate_existing_recommendations(
+            raw_existing,
+            allowed_chunks_by_id=allowed_chunks_by_id,
+            allowed_chunk_ids=allowed_chunk_ids,
+        )
+        valid_existing = existing_val["valid_recommendations"][:top_existing]
+
+        # Step 4b: Validate synthesized candidates against all 5 checks
+        if enable_synthesis:
+            raw_synth = [item.model_dump() for item in llm_output.synthesized_candidates]
+            valid_synth_all, rejected_synth = validate_synthesized_candidates(
+                raw_synth,
+                allowed_chunk_ids=allowed_chunk_ids,
+                allowed_chunks_by_id=allowed_chunks_by_id,
+                existing_character_names=existing_character_names,
+                syllable_range=(min_syl, max_syl),
+                corpus_names=self._corpus_names,
+                name_lookup=self.retriever.name_lookup,
+            )
+            selected_synth = valid_synth_all[:top_synthesized]
+            extra_valid_count = max(0, len(valid_synth_all) - len(selected_synth))
+        else:
+            selected_synth = []
+            rejected_synth = []
+            extra_valid_count = 0
+
+        return {
+            "query": query,
+            "target_gender": target_gender,
+            "syllable_range": [min_syl, max_syl],
+            "existing_character_names": list(existing_character_names or []),
+            "max_raw_cosine": retrieval.max_raw_cosine_score,
+            "min_cosine_threshold": retrieval.min_cosine_threshold,
+            "is_low_confidence": False,
+            "guardrail_message": None,
+            "llm_calls_used": llm_calls_used,
+            "model_used": self.model_name,
+            "retrieved_top_k_count": len(retrieved_chunks),
+            "retrieved_chunk_ids": allowed_chunk_ids,
+            "existing_recommendations": valid_existing,
+            "rejected_existing_recommendations": existing_val["rejected_recommendations"],
+            "synthesized_names": selected_synth,
+            "rejected_synthesized": rejected_synth,
+            "extra_valid_synthesized_count": extra_valid_count,
+            "sound_clash_rejected_log": retrieval.sound_clash_rejected_log,
+            "syllable_rejected_log": retrieval.syllable_rejected_log,
+        }
+
+
+_DEFAULT_SYNTHESIZER: NameSynthesizer | None = None
+
+
+def recommend_and_synthesize(
+    query: str,
+    target_gender: str | None = None,
+    syllable_range: tuple[int, int] = (2, 4),
+    existing_character_names: list[str] | None = None,
+    top_existing: int = 5,
+    top_synthesized: int = 3,
+    enable_synthesis: bool = True,
+    *,
+    synthesizer: NameSynthesizer | None = None,
+) -> dict[str, Any]:
+    """Module-level entrypoint matching Step 2.2 specification, reusing a cached NameSynthesizer."""
+    global _DEFAULT_SYNTHESIZER
+    if synthesizer is not None:
+        return synthesizer.recommend_and_synthesize(
+            query=query,
+            target_gender=target_gender,
+            syllable_range=syllable_range,
+            existing_character_names=existing_character_names,
+            top_existing=top_existing,
+            top_synthesized=top_synthesized,
+            enable_synthesis=enable_synthesis,
+        )
+    if _DEFAULT_SYNTHESIZER is None:
+        _DEFAULT_SYNTHESIZER = NameSynthesizer()
+    return _DEFAULT_SYNTHESIZER.recommend_and_synthesize(
+        query=query,
+        target_gender=target_gender,
+        syllable_range=syllable_range,
+        existing_character_names=existing_character_names,
+        top_existing=top_existing,
+        top_synthesized=top_synthesized,
+        enable_synthesis=enable_synthesis,
+    )

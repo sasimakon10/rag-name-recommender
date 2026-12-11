@@ -35,6 +35,68 @@ SYLLABLE_ENGINE = "dict"
 DASH_VARIANTS_PATTERN = re.compile(r"\s*[-–—−]+\s*")
 MULTI_SPACE_PATTERN = re.compile(r"\s+")
 
+# Taboo / inauspicious / vulgar Thai syllables and written roots for character naming.
+TABOO_SYLLABLES: frozenset[str] = frozenset(
+    {
+        "ตาย",
+        "ผี",
+        "ศพ",
+        "สบ",
+        "โศก",
+        "โสก",
+        "ทุกข์",
+        "ทุก",
+        "เศร้า",
+        "เส้า",
+        "แค้น",
+        "ซวย",
+        "บาป",
+        "เปรต",
+        "ทราม",
+        "ซาม",
+        "ชั่ว",
+        "เลว",
+        "โฉด",
+        "ขี้",
+        "ตด",
+        "เย็ด",
+        "หี",
+        "ควย",
+        "เหี้ย",
+        "สัส",
+        "มึง",
+        "กู",
+        "ห่า",
+        "บ้า",
+        "โง่",
+        "ถ่อย",
+        "ร่าน",
+        "แรด",
+    }
+)
+
+TABOO_SUBSTRINGS: tuple[str, ...] = (
+    "ตาย",
+    "ศพ",
+    "มรณ",
+    "พินาศ",
+    "วิบัติ",
+    "อัปมงคล",
+    "อาฆาต",
+    "นรก",
+    "เปรต",
+    "หายนะ",
+    "อัปยศ",
+    "มลทิน",
+    "ทราม",
+    "โฉด",
+    "เย็ด",
+    "ควย",
+    "เหี้ย",
+    "สถุน",
+    "ดอกทอง",
+)
+
 GENDER_ALIASES = {
     "ชาย": "ชาย",
     "male": "ชาย",
@@ -333,5 +395,74 @@ def filter_by_syllables(
             continue
 
         passed.append(dict(cand))
+
+    return passed, rejected_log
+
+
+def check_taboo_phonetics(
+    name: str,
+    pronunciation: str | None = None,
+) -> list[str]:
+    """Check a Thai name and its pronunciation for taboo, inauspicious, or awkward phonetic patterns.
+
+    Returns a list of violation descriptions (empty if clean).
+    """
+    cleaned_name = _clean_text(name)
+    cleaned_pron = _clean_text(pronunciation)
+    syllables = extract_syllables(cleaned_pron)
+    if not syllables and cleaned_name:
+        raw_syls = syllable_tokenize(
+            cleaned_name, engine=SYLLABLE_ENGINE, keep_whitespace=False
+        )
+        syllables = [_clean_text(s) for s in raw_syls if _clean_text(s)]
+
+    reasons: list[str] = []
+
+    matched_substrings = [sub for sub in TABOO_SUBSTRINGS if sub in cleaned_name]
+    if matched_substrings:
+        reasons.append(
+            f"Taboo Phonetic Filter: พบคำ/ความหมายไม่เป็นมงคลในชื่อ ({', '.join(matched_substrings)})"
+        )
+
+    matched_syls = [syl for syl in syllables if syl in TABOO_SYLLABLES]
+    if matched_syls:
+        reasons.append(
+            f"Taboo Phonetic Filter: พยางค์เสียงพ้องคำต้องห้าม ({', '.join(matched_syls)})"
+        )
+
+    # Reject 3+ identical consecutive syllables (stuttered / unnatural synthesis)
+    for idx in range(len(syllables) - 2):
+        if syllables[idx] == syllables[idx + 1] == syllables[idx + 2]:
+            reasons.append(
+                f"Taboo Phonetic Filter: เสียงพยางค์ซ้ำติดกันผิดธรรมชาติ ('{syllables[idx]}')"
+            )
+            break
+
+    return reasons
+
+
+def filter_taboo_phonetics(
+    candidates: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Filter candidate dicts through the Taboo Phonetic Filter."""
+    passed: list[dict[str, Any]] = []
+    rejected_log: list[dict[str, Any]] = []
+
+    for cand in candidates:
+        reasons = check_taboo_phonetics(
+            cand.get("name", ""),
+            pronunciation=cand.get("pronunciation"),
+        )
+        if reasons:
+            rejected_log.append(
+                {
+                    "chunk_id": cand.get("chunk_id"),
+                    "name": _clean_text(cand.get("name")),
+                    "pronunciation": _clean_text(cand.get("pronunciation")),
+                    "reason": " ; ".join(reasons),
+                }
+            )
+        else:
+            passed.append(dict(cand))
 
     return passed, rejected_log
