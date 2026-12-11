@@ -1,0 +1,7 @@
+pythainlp>=5.0.0
+rank-bm25>=0.2.2
+numpy>=2.0.0
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+openpyxl>=3.1.0
+pandas>=2.0.0
