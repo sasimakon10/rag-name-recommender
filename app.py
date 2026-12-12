@@ -196,15 +196,173 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
         }
         """
 
-    st.html(f"<style>\n{root_vars_css}\n{base_css}\n{intro_scoped_css}\n</style>")
+    parchment_and_sparkles_css = """
+    /* --- Warm Parchment / Vintage Paper Containers & Cards (Gold Border + High-Contrast Dark Ink) --- */
+    [data-testid="stExpander"],
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: rgba(245, 239, 230, 0.94) !important;
+        border: 1px solid rgba(201, 164, 92, 0.65) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 8px 24px rgba(15, 10, 6, 0.28), inset 0 0 0 1px rgba(201, 164, 92, 0.22) !important;
+        color: #2C1E16 !important;
+    }
+
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] summary * {
+        color: #5C3D1E !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stExpander"] p,
+    [data-testid="stExpander"] li,
+    [data-testid="stExpander"] label,
+    [data-testid="stExpander"] .stMarkdown,
+    [data-testid="stVerticalBlockBorderWrapper"] p,
+    [data-testid="stVerticalBlockBorderWrapper"] li,
+    [data-testid="stVerticalBlockBorderWrapper"] label,
+    [data-testid="stVerticalBlockBorderWrapper"] h1,
+    [data-testid="stVerticalBlockBorderWrapper"] h2,
+    [data-testid="stVerticalBlockBorderWrapper"] h3,
+    [data-testid="stVerticalBlockBorderWrapper"] h4,
+    [data-testid="stVerticalBlockBorderWrapper"] .da-heading,
+    [data-testid="stVerticalBlockBorderWrapper"] .da-muted {
+        color: #2C1E16 !important;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"] .da-muted,
+    [data-testid="stExpander"] .da-muted {
+        color: #5A4636 !important;
+    }
+
+    .da-library-header {
+        background: linear-gradient(135deg, rgba(245, 239, 230, 0.95) 0%, rgba(238, 229, 214, 0.94) 60%, rgba(245, 239, 230, 0.96) 100%) !important;
+        border: 1px solid rgba(201, 164, 92, 0.72) !important;
+        box-shadow: 0 10px 32px rgba(15, 10, 6, 0.32), inset 0 0 0 1px rgba(201, 164, 92, 0.24) !important;
+    }
+
+    .da-header-eyebrow {
+        color: #7A5421 !important;
+    }
+
+    .da-header-title {
+        color: #2C1E16 !important;
+    }
+
+    .da-header-title span.gold-hl {
+        color: #8A5A19 !important;
+    }
+
+    .da-header-subtitle {
+        color: #4A3728 !important;
+    }
+
+    .da-mode-banner {
+        background: rgba(245, 239, 230, 0.94) !important;
+        border: 1px solid rgba(201, 164, 92, 0.65) !important;
+        color: #2C1E16 !important;
+    }
+
+    .stMarkdown blockquote {
+        background: rgba(245, 239, 230, 0.92) !important;
+        border-left: 3px solid #B8863B !important;
+        color: #2C1E16 !important;
+    }
+
+    .da-guardrail-box {
+        background: linear-gradient(145deg, rgba(245, 239, 230, 0.96) 0%, rgba(239, 228, 210, 0.95) 100%) !important;
+        border: 1.5px solid #C9963B !important;
+        border-left: 5px solid #B87D24 !important;
+        color: #2C1E16 !important;
+        box-shadow: 0 8px 24px rgba(15, 10, 6, 0.25), 0 0 16px rgba(201, 164, 92, 0.20) !important;
+    }
+
+    .da-guardrail-title {
+        color: #7A4B12 !important;
+    }
+
+    .da-guardrail-msg,
+    .da-guardrail-meta,
+    .da-guardrail-meta strong {
+        color: #2C1E16 !important;
+    }
+
+    .da-badge-gold {
+        background-color: #EFE2C4 !important;
+        border: 1px solid #B8893A !important;
+        color: #3D2B1F !important;
+    }
+
+    /* --- Enhanced Twinkling Gold & Warm-White Sparkles (Non-blocking, GPU-composited) --- */
+    .stardust-mote {
+        box-shadow:
+            0 0 8px 2px rgba(255, 235, 165, 0.85),
+            0 0 16px 3px rgba(201, 164, 92, 0.48) !important;
+    }
+
+    .twinkle-star {
+        position: absolute;
+        pointer-events: none;
+        user-select: none;
+        color: #FFF6D6;
+        font-size: 14px;
+        line-height: 1;
+        opacity: 0;
+        text-shadow:
+            0 0 8px rgba(255, 240, 185, 0.95),
+            0 0 16px rgba(230, 190, 106, 0.85),
+            0 0 24px rgba(201, 164, 92, 0.55);
+        animation: twinkleStarAnim 4.2s ease-in-out infinite;
+        will-change: transform, opacity;
+    }
+
+    .twinkle-star.sm { font-size: 10px; color: #F7DF9C; }
+    .twinkle-star.lg { font-size: 20px; color: #FFFDF2; }
+
+    @keyframes twinkleStarAnim {
+        0%, 100% { opacity: 0.08; transform: scale(0.65) rotate(0deg); }
+        50%      { opacity: 0.95; transform: scale(1.2) rotate(18deg); }
+    }
+
+    .twinkle-star.ts-1  { top: 7%;  left: 6%;  animation-duration: 3.6s; animation-delay: -0.4s; }
+    .twinkle-star.ts-2  { top: 14%; left: 19%; animation-duration: 4.8s; animation-delay: -2.1s; }
+    .twinkle-star.ts-3  { top: 9%;  left: 36%; animation-duration: 3.9s; animation-delay: -1.3s; }
+    .twinkle-star.ts-4  { top: 18%; left: 54%; animation-duration: 5.1s; animation-delay: -3.2s; }
+    .twinkle-star.ts-5  { top: 8%;  left: 72%; animation-duration: 4.1s; animation-delay: -0.8s; }
+    .twinkle-star.ts-6  { top: 15%; left: 89%; animation-duration: 3.7s; animation-delay: -2.6s; }
+    .twinkle-star.ts-7  { top: 31%; left: 4%;  animation-duration: 4.5s; animation-delay: -1.7s; }
+    .twinkle-star.ts-8  { top: 38%; left: 93%; animation-duration: 4.3s; animation-delay: -0.5s; }
+    .twinkle-star.ts-9  { top: 52%; left: 8%;  animation-duration: 3.8s; animation-delay: -2.9s; }
+    .twinkle-star.ts-10 { top: 49%; left: 87%; animation-duration: 5.0s; animation-delay: -1.1s; }
+    .twinkle-star.ts-11 { top: 66%; left: 12%; animation-duration: 4.2s; animation-delay: -3.4s; }
+    .twinkle-star.ts-12 { top: 63%; left: 91%; animation-duration: 3.5s; animation-delay: -0.9s; }
+    .twinkle-star.ts-13 { top: 78%; left: 5%;  animation-duration: 4.7s; animation-delay: -2.2s; }
+    .twinkle-star.ts-14 { top: 82%; left: 24%; animation-duration: 3.9s; animation-delay: -1.5s; }
+    .twinkle-star.ts-15 { top: 85%; left: 47%; animation-duration: 4.6s; animation-delay: -3.0s; }
+    .twinkle-star.ts-16 { top: 79%; left: 68%; animation-duration: 3.8s; animation-delay: -0.7s; }
+    .twinkle-star.ts-17 { top: 84%; left: 84%; animation-duration: 4.9s; animation-delay: -2.4s; }
+    .twinkle-star.ts-18 { top: 26%; left: 28%; animation-duration: 4.4s; animation-delay: -1.9s; }
+    """
+
+    st.html(
+        f"<style>\n{root_vars_css}\n{base_css}\n{parchment_and_sparkles_css}\n{intro_scoped_css}\n</style>"
+    )
 
 
 def build_ambient_stardust_html() -> str:
-    """Build 22 subtle rising golden stardust particles along the bottom screen edge."""
+    """Build rising golden stardust particles and twinkling star sparkles."""
     motes = "".join(
         f'<span class="stardust-mote sd-{i}"></span>' for i in range(1, 23)
     )
-    return f'<div class="ambient-stardust-layer" aria-hidden="true">{motes}</div>'
+    star_glyphs = [
+        ("lg", "✦"), ("sm", "✧"), ("", "✦"), ("sm", "✧"), ("lg", "✦"), ("", "✧"),
+        ("sm", "✦"), ("lg", "✧"), ("", "✦"), ("sm", "✧"), ("", "✦"), ("lg", "✦"),
+        ("sm", "✧"), ("", "✦"), ("lg", "✧"), ("sm", "✦"), ("", "✧"), ("sm", "✦"),
+    ]
+    stars = "".join(
+        f'<span class="twinkle-star {size} ts-{idx}">{glyph}</span>'
+        for idx, (size, glyph) in enumerate(star_glyphs, start=1)
+    )
+    return f'<div class="ambient-stardust-layer" aria-hidden="true">{motes}{stars}</div>'
 
 
 def render_intro_screen(media_uris: dict[str, str]) -> None:
