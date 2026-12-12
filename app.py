@@ -1,29 +1,40 @@
-"""Streamlit Web Application for Thai Novel Character Naming RAG System (Step 4.1).
+"""Streamlit Web Application for Thai Novel Character Naming RAG System (Step 4.2).
 
-Wraps `src/pipeline.py` and read-only evaluation caches in `processed/step3_eval/`:
+Hogwarts Library Dark Academia Edition — wraps `src/pipeline.py` and read-only caches
+in `processed/step3_eval/` without modifying core pipeline logic or data artifacts:
+- Intro Screen: Fullscreen `intro_bg.mp4` loop with 5s golden portal light bloom & transition
 - Mode 1: Demo Cache (0 API calls) — loads cached evaluation results & `data/test_story.txt`
 - Mode 2: Live Mode — runs real Entity Resolution & Sequential Clash-Free Naming via Gemini API
-- Tab 1: Story Analysis & Character Naming (Entity Resolution, Checkboxes, Role Hints,
-         Excel-grounded names, Morpheme-synthesized names, Refusal Guardrail, Sound Clash Log)
-- Tab 2: Evaluation Evidence (Baseline vs No-Role vs Role-Specified, "บริสุทธิ์" Polysemy pair,
-         and Headline Metrics: Entity Resolution 100%, Zero-Clash 100%, Validator 100%, Refusal 80%)
+- Naming Ceremony & Parchment Reveal: `loading_oc.mp4` via `st.empty()` -> `reveal_frame.png`
+  with `#2C1E14` dark sepia ink, golden aura, shimmer sweep, and twinkling star sparkles
+- Tab 1: Story Analysis & Character Naming
+- Tab 2: Evaluation Evidence (Baseline vs No-Role vs Role-Specified)
 """
 
 from __future__ import annotations
 
+import base64
+import html
 import json
 import os
+import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, TypeVar
 
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
 from src.linguistic_filter import _clean_text
-from src.llm_client import DailyQuotaExhaustedError, sanitize_error_text
+from src.llm_client import (
+    DailyQuotaExhaustedError,
+    reset_global_api_stats,
+    sanitize_error_text,
+)
 from src.pipeline import StoryNamingPipeline, _select_top1_character_name
 from src.retriever import HybridNameRetriever
+
+T = TypeVar("T")
 
 # Relative paths only (compatible with local execution & Streamlit Community Cloud)
 ENV_PATH = Path(".env")
@@ -38,11 +49,21 @@ NAMING_NOROLE_PATH = EVAL_CACHE_DIR / "naming_results_norole.json"
 NAMING_ROLE_PATH = EVAL_CACHE_DIR / "naming_results_role.json"
 NAMING_BASELINE_PATH = EVAL_CACHE_DIR / "naming_results_baseline.json"
 
+STYLE_CSS_PATH = Path("assets/style.css")
+IMAGES_DIR = Path("assets/images")
+BG_LIBRARY_PATH = IMAGES_DIR / "bg_library.webp"
+INTRO_VIDEO_PATH = IMAGES_DIR / "intro_bg.mp4"
+LOADING_VIDEO_PATH = IMAGES_DIR / "loading_oc.mp4"
+REVEAL_FRAME_PATH = IMAGES_DIR / "reveal_frame.png"
+ICON_QUILL_PATH = IMAGES_DIR / "icon_quill.png"
+ICON_SEARCH_PATH = IMAGES_DIR / "icon_search.png"
+ICON_REFUSAL_PATH = IMAGES_DIR / "icon_refusal.png"
+
 GENERIC_PRONOUNS = frozenset({"เขา", "เธอ", "หล่อน", "หมอนั่น", "ฉัน", "ผม", "หนู"})
 
 
 # ---------------------------------------------------------------------------
-# Cached Read-Only Data & Resource Loaders (Zero writes to raw/ or processed/)
+# Cached Read-Only Data, Media Base64 Encoders & Resource Loaders
 # ---------------------------------------------------------------------------
 
 
@@ -64,6 +85,30 @@ def load_json_file(rel_path_str: str) -> dict[str, Any]:
 
 
 @st.cache_data(show_spinner=False)
+def load_asset_data_uri(rel_path_str: str, mime_type: str) -> str:
+    """Encode a local image/video asset as a base64 data URI for reliable cloud rendering."""
+    path = Path(rel_path_str)
+    if not path.exists():
+        return ""
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{mime_type};base64,{encoded}"
+
+
+@st.cache_data(show_spinner=False)
+def load_all_media_uris() -> dict[str, str]:
+    """Load and cache all 7 theme images/videos from assets/images/ as base64 data URIs."""
+    return {
+        "bg_library": load_asset_data_uri(str(BG_LIBRARY_PATH), "image/webp"),
+        "intro_bg": load_asset_data_uri(str(INTRO_VIDEO_PATH), "video/mp4"),
+        "loading_oc": load_asset_data_uri(str(LOADING_VIDEO_PATH), "video/mp4"),
+        "reveal_frame": load_asset_data_uri(str(REVEAL_FRAME_PATH), "image/png"),
+        "icon_quill": load_asset_data_uri(str(ICON_QUILL_PATH), "image/png"),
+        "icon_search": load_asset_data_uri(str(ICON_SEARCH_PATH), "image/png"),
+        "icon_refusal": load_asset_data_uri(str(ICON_REFUSAL_PATH), "image/png"),
+    }
+
+
+@st.cache_data(show_spinner=False)
 def load_chunks_lookup(rel_path_str: str = str(CHUNKS_PATH)) -> dict[str, dict[str, Any]]:
     """Map chunk_id -> full chunk record (including Excel sheet/row sources)."""
     path = Path(rel_path_str)
@@ -74,7 +119,7 @@ def load_chunks_lookup(rel_path_str: str = str(CHUNKS_PATH)) -> dict[str, dict[s
     return {item["chunk_id"]: item for item in chunks_list if "chunk_id" in item}
 
 
-@st.cache_resource(show_spinner="กำลังโหลดดัชนีคลังชื่อไทย (BM25 + Embeddings)...")
+@st.cache_resource(show_spinner="กำลังเปิดหอสมุดคลังชื่อไทย (BM25 + Embeddings)...")
 def get_shared_retriever() -> HybridNameRetriever:
     """Load local read-only corpus & numpy embeddings once across sessions."""
     return HybridNameRetriever(
@@ -92,30 +137,382 @@ def build_live_pipeline(api_key: str) -> StoryNamingPipeline:
 
 
 # ---------------------------------------------------------------------------
+# Theme CSS Injection & Reusable HTML Builders
+# ---------------------------------------------------------------------------
+
+
+def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) -> None:
+    """Inject assets/style.css along with base64 CSS custom properties for backgrounds."""
+    base_css = (
+        STYLE_CSS_PATH.read_text(encoding="utf-8") if STYLE_CSS_PATH.exists() else ""
+    )
+    bg_uri = media_uris.get("bg_library", "")
+    reveal_uri = media_uris.get("reveal_frame", "")
+
+    root_vars_css = (
+        f':root {{\n'
+        f'  --bg-library-uri: url("{bg_uri}");\n'
+        f'  --reveal-frame-uri: url("{reveal_uri}");\n'
+        f'}}\n'
+    )
+
+    intro_scoped_css = ""
+    if is_intro_screen:
+        intro_scoped_css = """
+        section[data-testid="stSidebar"],
+        [data-testid="collapsedControl"],
+        [data-testid="stExpandSidebarButton"],
+        [data-testid="stSidebarCollapsedControl"],
+        header[data-testid="stHeader"] {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        .block-container {
+            position: relative;
+            z-index: 10;
+            padding-top: 1.5rem !important;
+            padding-bottom: 2rem !important;
+            max-width: 760px !important;
+        }
+        /* Hide "เปิดตำรา (Tap to Open)" button during 0–4.8s, fade in 4.8–5.8s and hold */
+        .st-key-open_grimoire_btn,
+        [data-testid="stButton"] {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(18px) scale(0.98);
+            animation: introUiFadeInStay 1.0s cubic-bezier(0.22, 1, 0.36, 1) 4.8s forwards;
+        }
+        .stButton > button[kind="primary"],
+        button[data-testid="stBaseButton-primary"] {
+            font-size: 1.12rem !important;
+            padding: 0.82rem 2.1rem !important;
+            border-radius: 999px !important;
+            letter-spacing: 0.05em !important;
+            box-shadow:
+                0 0 28px rgba(230, 190, 106, 0.55),
+                0 10px 28px rgba(0, 0, 0, 0.72),
+                inset 0 1px 0 rgba(255, 250, 230, 0.75) !important;
+        }
+        """
+
+    st.html(f"<style>\n{root_vars_css}\n{base_css}\n{intro_scoped_css}\n</style>")
+
+
+def build_ambient_stardust_html() -> str:
+    """Build 22 subtle rising golden stardust particles along the bottom screen edge."""
+    motes = "".join(
+        f'<span class="stardust-mote sd-{i}"></span>' for i in range(1, 23)
+    )
+    return f'<div class="ambient-stardust-layer" aria-hidden="true">{motes}</div>'
+
+
+def render_intro_screen(media_uris: dict[str, str]) -> None:
+    """Render single-play Hogwarts Library portal intro (`intro_bg.mp4` -> `bg_library.webp`)."""
+    intro_video_uri = media_uris.get("intro_bg", "")
+    quill_uri = media_uris.get("icon_quill", "")
+    stardust_html = build_ambient_stardust_html()
+
+    st.html(
+        f"""
+        <div class="intro-fullscreen-stage">
+            <div class="intro-library-underlay"></div>
+            {stardust_html}
+            <video class="intro-bg-video" autoplay muted playsinline>
+                <source src="{intro_video_uri}" type="video/mp4">
+            </video>
+            <div class="intro-dark-vignette"></div>
+            <div class="intro-portal-bloom"></div>
+        </div>
+
+        <div class="intro-overlay-plaque">
+            <div class="intro-crest-wrap">
+                <img class="da-icon da-icon-hero" src="{quill_uri}" alt="Quill Crest">
+            </div>
+            <h1 class="intro-main-title">ตำราตั้งชื่อตัวละครนิยายไทย</h1>
+        </div>
+        """
+    )
+
+    btn_cols = st.columns([1.1, 1.6, 1.1])
+    with btn_cols[1]:
+        if st.button(
+            "✨ เปิดตำรา (Tap to Open)",
+            key="open_grimoire_btn",
+            type="primary",
+            use_container_width=True,
+        ):
+            st.session_state["entered"] = True
+            st.session_state["just_entered_portal"] = True
+            st.rerun()
+
+
+def build_loading_video_html(loading_video_uri: str) -> str:
+    """Build the continuous `<video autoplay muted loop playsinline>` chamber top card."""
+    return f"""
+    <div class="da-loading-chamber" style="margin-bottom: 0.5rem; padding-bottom: 1rem;">
+        <div class="da-loading-video-wrap">
+            <video autoplay muted loop playsinline>
+                <source src="{loading_video_uri}" type="video/mp4">
+            </video>
+        </div>
+        <div class="da-loading-title">✦ กำลังประกอบพิธีคัดเลือกและเจียระไนชื่อตัวละคร ✦</div>
+    </div>
+    """
+
+
+def build_loading_status_html(
+    step_message: str,
+    progress_pct: int,
+) -> str:
+    """Build the clean status message & golden progress bar beneath `loading_oc.mp4`."""
+    safe_msg = html.escape(step_message)
+
+    return f"""
+    <div class="da-loading-chamber" style="margin-top: 0; padding-top: 0.95rem; padding-bottom: 1.15rem;">
+        <div class="da-loading-step-text">{safe_msg}</div>
+        <div class="da-gold-progress-track">
+            <div class="da-gold-progress-bar" style="width: {progress_pct}%;"></div>
+        </div>
+    </div>
+    """
+
+
+def build_reveal_scroll_html(
+    selected_entries: list[dict[str, Any]],
+    *,
+    min_syllables: int,
+    max_syllables: int,
+) -> str:
+    """Build the `reveal_frame.png` ancient scroll reveal with `#2C1E14` ink & golden sparkles."""
+    rows_html_parts: list[str] = []
+
+    for entry in selected_entries:
+        char_profile = entry.get("character_profile") or {}
+        naming_res = entry.get("naming_result") or {}
+        label = str(
+            entry.get("placeholder_label")
+            or char_profile.get("placeholder_label")
+            or "ตัวละคร"
+        )
+        step_idx = entry.get("step_index", "?")
+        is_refused = bool(naming_res.get("is_low_confidence"))
+
+        safe_label = html.escape(f"{step_idx}. {label}")
+
+        if is_refused:
+            rows_html_parts.append(
+                f'<div class="reveal-name-row">'
+                f'  <span class="reveal-char-role">{safe_label}</span>'
+                f'  <span class="reveal-refused-tag">ปฏิเสธตั้งชื่อมงคล (Refusal Guardrail)</span>'
+                f'</div>'
+            )
+            continue
+
+        existing_recs = [
+            r
+            for r in (naming_res.get("existing_recommendations") or [])
+            if min_syllables <= int(r.get("syllable_count", 0)) <= max_syllables
+        ]
+        synth_recs = [
+            s
+            for s in (naming_res.get("synthesized_names") or [])
+            if min_syllables <= int(s.get("syllable_count", 0)) <= max_syllables
+        ]
+
+        primary_name = ""
+        primary_pron = ""
+        if existing_recs:
+            primary_name = str(existing_recs[0].get("name", ""))
+            primary_pron = str(existing_recs[0].get("pronunciation", ""))
+        elif entry.get("selected_top1_name"):
+            primary_name = str(entry.get("selected_top1_name"))
+            det = entry.get("selected_top1_detail") or {}
+            primary_pron = str(det.get("pronunciation", ""))
+        elif synth_recs:
+            primary_name = str(synth_recs[0].get("name", ""))
+            primary_pron = str(synth_recs[0].get("pronunciation", ""))
+        else:
+            primary_name = "ไม่พบชื่อในช่วงพยางค์นี้"
+
+        synth_tag_html = ""
+        if synth_recs and synth_recs[0].get("name") and synth_recs[0].get("name") != primary_name:
+            safe_syn = html.escape(str(synth_recs[0].get("name")))
+            synth_tag_html = f'<span class="reveal-synth-sub">· ผสมใหม่: {safe_syn}</span>'
+
+        safe_name = html.escape(primary_name)
+        pron_html = (
+            f'<span class="reveal-awarded-pron">({html.escape(primary_pron)})</span>'
+            if primary_pron
+            else ""
+        )
+
+        rows_html_parts.append(
+            f'<div class="reveal-name-row">'
+            f'  <span class="reveal-char-role">{safe_label}</span>'
+            f'  <span>'
+            f'    <span class="reveal-awarded-name">{safe_name}</span>'
+            f'    {pron_html}'
+            f'    {synth_tag_html}'
+            f'  </span>'
+            f'</div>'
+        )
+
+    rows_joined = "\n".join(rows_html_parts)
+
+    return f"""
+    <div class="reveal-scroll-stage">
+        <div class="reveal-golden-aura"></div>
+
+        <span class="reveal-sparkle lg sp-1">✦</span>
+        <span class="reveal-sparkle sp-2">✧</span>
+        <span class="reveal-sparkle sm sp-3">✦</span>
+        <span class="reveal-sparkle lg sp-4">✦</span>
+        <span class="reveal-sparkle sp-5">✧</span>
+        <span class="reveal-sparkle sm sp-6">✦</span>
+        <span class="reveal-sparkle sm sp-7">✧</span>
+        <span class="reveal-sparkle sp-8">✦</span>
+
+        <span class="reveal-dust-mote dm-1"></span>
+        <span class="reveal-dust-mote dm-2"></span>
+        <span class="reveal-dust-mote dm-3"></span>
+        <span class="reveal-dust-mote dm-4"></span>
+        <span class="reveal-dust-mote dm-5"></span>
+        <span class="reveal-dust-mote dm-6"></span>
+
+        <div class="reveal-parchment-scroll">
+            <div class="reveal-shimmer-sweep"></div>
+            <div class="reveal-ink-content">
+                <div class="reveal-ink-eyebrow">✦ Lexicon Grimoire Decree ✦</div>
+                <h3 class="reveal-ink-heading">ชื่อที่คุณได้รับ...</h3>
+                <div class="reveal-ink-divider"></div>
+                <div class="reveal-names-list">
+                    {rows_joined}
+                </div>
+            </div>
+        </div>
+    </div>
+    """
+
+
+def run_demo_loading_ceremony(
+    video_slot: Any,
+    status_slot: Any,
+    *,
+    loading_video_uri: str,
+) -> None:
+    """Play `loading_oc.mp4` smoothly for ~2.5s while updating natural Thai status messages."""
+    video_slot.html(build_loading_video_html(loading_video_uri))
+
+    demo_steps = [
+        ("กำลังค้นหาชื่อที่เข้ากับบุคลิก...", 34, 0.85),
+        ("กำลังคัดกรองชื่อไม่ให้ซ้ำซ้อน...", 68, 0.85),
+        ("กำลังเรียบเรียงชื่อที่เหมาะสมที่สุด...", 96, 0.80),
+    ]
+    for msg, pct, pause_sec in demo_steps:
+        status_slot.html(build_loading_status_html(msg, pct))
+        time.sleep(pause_sec)
+
+    status_slot.empty()
+
+
+# ---------------------------------------------------------------------------
 # API Key & Helper Utilities
 # ---------------------------------------------------------------------------
 
 
-def resolve_gemini_api_key(sidebar_key_input: str) -> tuple[str | None, str]:
-    """Resolve Gemini API Key: Sidebar input -> st.secrets -> .env / OS environment."""
-    typed = (sidebar_key_input or "").strip()
-    if typed:
-        return typed, "ช่องกรอก Sidebar"
-
+def _read_secret_or_env(var_name: str) -> tuple[str | None, str | None]:
+    """Read a key from st.secrets first, then .env / OS environment."""
     try:
-        secret_val = st.secrets.get("GEMINI_API_KEY", "")
+        secret_val = st.secrets.get(var_name, "")
         if isinstance(secret_val, str) and secret_val.strip():
-            return secret_val.strip(), "st.secrets"
+            return secret_val.strip(), f"st.secrets ({var_name})"
     except Exception:
         pass
 
     if ENV_PATH.exists():
         load_dotenv(ENV_PATH, override=False)
-    env_val = (os.getenv("GEMINI_API_KEY") or "").strip()
+    env_val = (os.getenv(var_name) or "").strip()
     if env_val:
-        return env_val, "ไฟล์ .env / Environment"
+        return env_val, f".env ({var_name})"
+    return None, None
 
+
+def resolve_gemini_api_key_candidates(sidebar_backup_key: str) -> list[tuple[str, str]]:
+    """Build ordered list of (api_key, source_label):
+    1) Manual backup key typed in Sidebar expander (overrides primary if provided)
+    2) Primary GEMINI_API_KEY from st.secrets / .env
+    3) Automatic backup GEMINI_API_KEY_BACKUP from st.secrets / .env
+    """
+    candidates: list[tuple[str, str]] = []
+    seen_keys: set[str] = set()
+
+    typed = (sidebar_backup_key or "").strip()
+    if typed:
+        candidates.append((typed, "คีย์สำรองจากช่องตั้งค่าขั้นสูง"))
+        seen_keys.add(typed)
+
+    primary_val, primary_src = _read_secret_or_env("GEMINI_API_KEY")
+    if primary_val and primary_val not in seen_keys:
+        candidates.append((primary_val, f"คีย์หลัก ({primary_src})"))
+        seen_keys.add(primary_val)
+
+    backup_val, backup_src = _read_secret_or_env("GEMINI_API_KEY_BACKUP")
+    if backup_val and backup_val not in seen_keys:
+        candidates.append((backup_val, f"คีย์สำรองอัตโนมัติ ({backup_src})"))
+        seen_keys.add(backup_val)
+
+    return candidates
+
+
+def resolve_gemini_api_key(sidebar_key_input: str) -> tuple[str | None, str]:
+    """Return the active first-choice Gemini API key and its source description."""
+    candidates = resolve_gemini_api_key_candidates(sidebar_key_input)
+    if candidates:
+        return candidates[0]
     return None, "ไม่พบ API Key"
+
+
+def is_quota_or_rate_limit_error(exc: Exception) -> bool:
+    """Detect daily quota exhaustion or HTTP 429 rate/quota limit errors."""
+    if isinstance(exc, DailyQuotaExhaustedError):
+        return True
+    msg_lower = str(exc).lower()
+    return any(
+        token in msg_lower
+        for token in ("429", "resource_exhausted", "quota", "rate limit", "too many requests")
+    )
+
+
+def sanitize_with_all_keys(message: str, key_candidates: list[tuple[str, str]]) -> str:
+    """Redact all configured primary/backup API keys from any error string."""
+    safe = sanitize_error_text(message)
+    for key_val, _ in key_candidates:
+        safe = sanitize_error_text(safe, key_val)
+    return safe
+
+
+def execute_with_key_fallback(
+    key_candidates: list[tuple[str, str]],
+    operation: Callable[[StoryNamingPipeline], T],
+) -> tuple[T, str, bool]:
+    """Run a Live Mode pipeline operation, auto-switching to backup key if primary hits quota."""
+    last_exc: Exception | None = None
+    for idx, (candidate_key, source_label) in enumerate(key_candidates):
+        try:
+            if idx > 0:
+                reset_global_api_stats()
+            pipeline = build_live_pipeline(candidate_key)
+            result = operation(pipeline)
+            return result, source_label, (idx > 0)
+        except Exception as exc:
+            last_exc = exc
+            has_next_key = idx + 1 < len(key_candidates)
+            if has_next_key and is_quota_or_rate_limit_error(exc):
+                continue
+            raise
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("ไม่พบ Gemini API Key ที่พร้อมใช้งาน")
 
 
 def format_excel_reference(chunk_id: str, chunk_lookup: dict[str, dict[str, Any]]) -> str:
@@ -203,7 +600,7 @@ def characters_share_identity(char_a: dict[str, Any], char_b: dict[str, Any]) ->
 
 def render_named_characters_section(named_characters: list[dict[str, Any]]) -> None:
     """Render minor/existing named characters with explicit Sound Clash Filter badges."""
-    st.subheader("1) ตัวละครที่มีชื่อจริงแล้วในเรื่อง (`named_characters`)")
+    st.subheader("1) ตัวละครที่มีชื่อจริงแล้วในเรื่อง (Named Characters)")
     if not named_characters:
         st.info("ไม่พบตัวละครที่มีชื่อจริงปรากฏอยู่ในเนื้อเรื่อง")
         return
@@ -221,7 +618,11 @@ def render_named_characters_section(named_characters: list[dict[str, Any]]) -> N
                 role = nc.get("role", "-")
                 aliases = nc.get("aliases") or []
                 st.markdown(f"#### 🏷️ {name}")
-                st.badge("ส่งเข้าตัวกรองเสียงชนอัตโนมัติ", icon="🛡️", color="green")
+                st.html(
+                    '<span class="da-badge da-badge-gold">'
+                    '🛡️ ส่งเข้าตัวกรองเสียงชนอัตโนมัติ'
+                    '</span>'
+                )
                 st.markdown(f"**บทบาท:** {role}")
                 st.caption(f"**คำเรียกในเรื่อง:** {', '.join(aliases) if aliases else '-'}")
 
@@ -232,6 +633,7 @@ def render_character_naming_result(
     min_syllables: int,
     max_syllables: int,
     chunk_lookup: dict[str, dict[str, Any]],
+    media_uris: dict[str, str],
     is_demo_mode: bool,
 ) -> None:
     """Render naming results for one character: Refusal Guardrail OR (a) Excel + (b) Synthesized + Clash Log."""
@@ -249,19 +651,29 @@ def render_character_naming_result(
     cos_thresh = naming_res.get("min_cosine_threshold", 0.65)
     is_refused = bool(naming_res.get("is_low_confidence"))
 
+    icon_search_uri = media_uris.get("icon_search", "")
+    icon_quill_uri = media_uris.get("icon_quill", "")
+    icon_refusal_uri = media_uris.get("icon_refusal", "")
+
     with st.container(border=True):
         header_cols = st.columns([3, 2])
         with header_cols[0]:
-            st.markdown(f"### 🎭 ลำดับที่ {step_idx}: {label}")
+            st.markdown(f"### ✦ ลำดับที่ {step_idx}: {label}")
             st.markdown(f"**คำค้นความหมาย RAG (`rag_search_query`):** `{query_used}`")
         with header_cols[1]:
             if is_refused:
-                st.badge("Refusal Guardrail ทำงาน (0 LLM Calls)", icon="🛑", color="red")
+                st.html(
+                    f'<span class="da-badge" style="background:#3D2B1F;border:1px solid #E09F3E;color:#F2BE68;">'
+                    f'<img class="da-icon da-icon-badge" src="{icon_refusal_uri}" alt="Refusal">'
+                    f'Refusal Guardrail ทำงาน (0 LLM Calls)'
+                    f'</span>'
+                )
             elif selected_top1:
-                st.badge(
-                    f"ชื่ออันดับ #1 ที่ล็อกเข้าคลังกันเสียงชน: {selected_top1}",
-                    icon="✅",
-                    color="blue",
+                safe_sel = html.escape(str(selected_top1))
+                st.html(
+                    f'<span class="da-badge da-badge-gold">'
+                    f'✦ ชื่ออันดับ #1 ที่ล็อกกันเสียงชน: <strong>{safe_sel}</strong>'
+                    f'</span>'
                 )
             if max_cos is not None:
                 st.caption(
@@ -274,18 +686,32 @@ def render_character_naming_result(
             + (", ".join(f"`{n}`" for n in existing_before) if existing_before else "*(ไม่มี)*")
         )
 
-        # Refusal Guardrail Alert Box
+        # Refusal Guardrail Alert Box (#3D2B1F background, #E09F3E border, icon_refusal.png)
         if is_refused:
             guardrail_msg = naming_res.get("guardrail_message") or (
                 "ไม่พบชื่อที่มีความหมายสอดคล้องเพียงพอในคลังชื่อมงคล"
             )
-            st.error(
-                f"**🛡️ Refusal Guardrail แจ้งเตือน (ปฏิเสธการตั้งชื่ออัตโนมัติ)**\n\n"
-                f"{guardrail_msg}\n\n"
-                f"- **คำค้นที่สกัดได้ตามจริง (Anti-Whitewashing):** `{query_used}`\n"
-                f"- **ค่าความคล้ายสูงสุด (`max_raw_cosine`):** `{max_cos:.4f}` < เกณฑ์ `{cos_thresh:.2f}`\n"
-                f"- **จำนวนการเรียก LLM ในขั้นตั้งชื่อ:** `{naming_res.get('llm_calls_used', 0)}` ครั้ง "
-                f"(ประหยัดโควตาและป้องกันการฝืนตั้งชื่อมงคลให้ตัวละครด้านลบ/นอกขอบเขตคลัง)"
+            cos_str = f"{max_cos:.4f}" if isinstance(max_cos, (int, float)) else "-"
+            thresh_str = f"{cos_thresh:.2f}" if isinstance(cos_thresh, (int, float)) else "0.65"
+            llm_used = naming_res.get("llm_calls_used", 0)
+
+            st.html(
+                f"""
+                <div class="da-guardrail-box">
+                    <div class="da-guardrail-header">
+                        <img class="da-icon da-icon-guardrail" src="{icon_refusal_uri}" alt="Refusal Guardrail">
+                        <h4 class="da-guardrail-title">
+                            Refusal Guardrail แจ้งเตือน — ปฏิเสธการตั้งชื่อมงคลอัตโนมัติ
+                        </h4>
+                    </div>
+                    <p class="da-guardrail-msg">{html.escape(str(guardrail_msg))}</p>
+                    <ul class="da-guardrail-meta">
+                        <li><strong>คำค้นที่สกัดได้ตามจริง (Anti-Whitewashing):</strong> <code>{html.escape(str(query_used))}</code></li>
+                        <li><strong>ค่าความคล้ายสูงสุด (max_raw_cosine):</strong> <code>{cos_str}</code> &lt; เกณฑ์ขั้นต่ำ <code>{thresh_str}</code></li>
+                        <li><strong>จำนวนการเรียก LLM ในขั้นตั้งชื่อ:</strong> <code>{llm_used}</code> ครั้ง (ประหยัดโควตาและป้องกันการฝืนตั้งชื่อมงคลให้ตัวละครด้านลบ/นอกขอบเขตคลัง)</li>
+                    </ul>
+                </div>
+                """
             )
         else:
             all_existing_recs = naming_res.get("existing_recommendations") or []
@@ -314,9 +740,22 @@ def render_character_naming_result(
 
             col_a, col_b = st.columns(2)
 
-            # Group (a): Direct names from Excel corpus
+            # Group (a): Direct names from Excel corpus (#1E4D3B emerald badge + icon_search.png)
             with col_a:
-                st.markdown("#### 📚 (a) ชื่อตรงจากคลัง Excel (`existing_recommendations`)")
+                st.html(
+                    f"""
+                    <div class="da-col-heading">
+                        <span class="da-col-heading-left">
+                            <img class="da-icon da-icon-section" src="{icon_search_uri}" alt="Search Corpus">
+                            <span>(a) ชื่อตรงจากคลัง Excel</span>
+                        </span>
+                        <span class="da-badge da-badge-excel">
+                            <img class="da-icon da-icon-badge" src="{icon_search_uri}" alt="Excel">
+                            ชื่อตรงจากคลัง Excel
+                        </span>
+                    </div>
+                    """
+                )
                 if not filtered_existing:
                     st.warning(
                         f"ไม่มีชื่อจากคลังในช่วง {min_syllables}–{max_syllables} พยางค์สำหรับผลลัพธ์ชุดนี้"
@@ -325,9 +764,19 @@ def render_character_naming_result(
                     cid = rec.get("chunk_id", "-")
                     excel_ref = format_excel_reference(cid, chunk_lookup)
                     with st.container(border=True):
+                        st.html(
+                            f'<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.25rem;">'
+                            f'  <span style="font-family:var(--font-heading);font-size:1.12rem;font-weight:700;color:#EBE3D5;">'
+                            f'    #{rank_i} {html.escape(str(rec.get("name", "-")))}'
+                            f'  </span>'
+                            f'  <span class="da-badge da-badge-excel">'
+                            f'    <img class="da-icon da-icon-badge" src="{icon_search_uri}" alt="Excel">'
+                            f'    ชื่อตรงจากคลัง Excel'
+                            f'  </span>'
+                            f'</div>'
+                        )
                         st.markdown(
-                            f"**#{rank_i} {rec.get('name', '-')}** "
-                            f"(`{rec.get('pronunciation', '-')}` · {rec.get('syllable_count', '-')} พยางค์)"
+                            f"คำอ่าน: `{rec.get('pronunciation', '-')}` · **{rec.get('syllable_count', '-')} พยางค์**"
                         )
                         st.markdown(f"- **ความหมาย:** {rec.get('meaning', '-')}")
                         st.markdown(
@@ -338,9 +787,22 @@ def render_character_naming_result(
                             f"เหตุผล: {rec.get('reason', '-')}"
                         )
 
-            # Group (b): Newly synthesized morpheme names
+            # Group (b): Newly synthesized morpheme names (#5C1A1B wax-red badge + icon_quill.png)
             with col_b:
-                st.markdown("#### 🧪 (b) ชื่อผสมหน่วยคำใหม่ (`synthesized_names`)")
+                st.html(
+                    f"""
+                    <div class="da-col-heading">
+                        <span class="da-col-heading-left">
+                            <img class="da-icon da-icon-section" src="{icon_quill_uri}" alt="Quill Synthesis">
+                            <span>(b) ชื่อผสมหน่วยคำใหม่</span>
+                        </span>
+                        <span class="da-badge da-badge-synth">
+                            <img class="da-icon da-icon-badge" src="{icon_quill_uri}" alt="Synthesized">
+                            ชื่อผสมหน่วยคำใหม่
+                        </span>
+                    </div>
+                    """
+                )
                 if not filtered_synth:
                     st.warning(
                         f"ไม่มีชื่อผสมหน่วยคำใหม่ในช่วง {min_syllables}–{max_syllables} พยางค์สำหรับผลลัพธ์ชุดนี้"
@@ -354,9 +816,19 @@ def render_character_naming_result(
                     equation_str = " + ".join(eq_parts) + f"  →  {syn.get('name', '-')}"
 
                     with st.container(border=True):
+                        st.html(
+                            f'<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.25rem;">'
+                            f'  <span style="font-family:var(--font-heading);font-size:1.12rem;font-weight:700;color:#EBE3D5;">'
+                            f'    #{rank_i} {html.escape(str(syn.get("name", "-")))}'
+                            f'  </span>'
+                            f'  <span class="da-badge da-badge-synth">'
+                            f'    <img class="da-icon da-icon-badge" src="{icon_quill_uri}" alt="Synthesized">'
+                            f'    ชื่อผสมหน่วยคำใหม่'
+                            f'  </span>'
+                            f'</div>'
+                        )
                         st.markdown(
-                            f"**#{rank_i} {syn.get('name', '-')}** "
-                            f"(`{syn.get('pronunciation', '-')}` · {syn.get('syllable_count', '-')} พยางค์)"
+                            f"คำอ่าน: `{syn.get('pronunciation', '-')}` · **{syn.get('syllable_count', '-')} พยางค์**"
                         )
                         st.markdown(f"**สมการหน่วยคำต้นทาง:**\n`{equation_str}`")
                         st.markdown(f"- **ความหมายรวม:** {syn.get('combined_meaning', '-')}")
@@ -381,7 +853,10 @@ def render_character_naming_result(
         synth_clashes = [
             item
             for item in rejected_synth
-            if any("Sound Clash" in r or "พยางค์" in r or "soundex" in r for r in item.get("rejection_reasons", []))
+            if any(
+                "Sound Clash" in r or "พยางค์" in r or "soundex" in r
+                for r in item.get("rejection_reasons", [])
+            )
         ]
         total_clashes = len(retrieval_clashes) + len(synth_clashes)
 
@@ -415,7 +890,9 @@ def render_character_naming_result(
                         {
                             "ชื่อผสมที่ถูกตัดออก": item.get("name", "-"),
                             "คำอ่าน": item.get("pronunciation", "-"),
-                            "เหตุผลที่ไม่ผ่านเกณฑ์": " ; ".join(item.get("rejection_reasons") or []),
+                            "เหตุผลที่ไม่ผ่านเกณฑ์": " ; ".join(
+                                item.get("rejection_reasons") or []
+                            ),
                         }
                         for item in synth_clashes
                     ]
@@ -433,19 +910,13 @@ def render_tab1_story_and_naming(
     naming_mode: str,
     min_syllables: int,
     max_syllables: int,
-    resolved_api_key: str | None,
+    api_key_candidates: list[tuple[str, str]],
     chunk_lookup: dict[str, dict[str, Any]],
+    media_uris: dict[str, str],
 ) -> None:
     is_role_mode = naming_mode == "role_specified"
-    mode_badge_text = (
-        "โหมดระบุบทบาท (Role-Specified)" if is_role_mode else "โหมดไม่ระบุบทบาท (No-Role)"
-    )
 
     if is_demo_mode:
-        st.info(
-            f"🟢 **โหมดเดโม (Demo Cache — 0 API calls)** | กำลังแสดงผลลัพธ์จากแคช "
-            f"`processed/step3_eval/` ในรูปแบบ **{mode_badge_text}** โดยไม่เรียกใช้ Gemini API"
-        )
         demo_story_text = load_text_file(str(TEST_STORY_PATH))
         analysis_data = load_json_file(
             str(ANALYSIS_ROLE_PATH if is_role_mode else ANALYSIS_NOROLE_PATH)
@@ -454,11 +925,11 @@ def render_tab1_story_and_naming(
             str(NAMING_ROLE_PATH if is_role_mode else NAMING_NOROLE_PATH)
         )
 
-        st.subheader("เนื้อเรื่องนิยายต้นฉบับ (`data/test_story.txt`)")
+        st.subheader("เนื้อเรื่องนิยายตัวอย่าง (`data/test_story.txt`)")
         st.text_area(
-            "เนื้อเรื่องนิยาย (โหลดอัตโนมัติในโหมดเดโม — สลับเป็น Live Mode ที่แถบซ้ายเพื่อวางนิยายเรื่องใหม่)",
+            "เนื้อเรื่องนิยาย (โหลดอัตโนมัติในโหมดพื้นฐาน — สลับเป็นโหมดขั้นสูงที่แถบซ้ายเพื่อวางนิยายเรื่องใหม่)",
             value=demo_story_text,
-            height=220,
+            height=210,
             disabled=True,
         )
 
@@ -473,9 +944,9 @@ def render_tab1_story_and_naming(
         render_named_characters_section(named_chars)
 
         st.divider()
-        st.subheader("2) ตัวละครหลักที่ยังไม่มีชื่อ (`unnamed_characters`) — เลือกตัวละครที่ต้องการตั้งชื่อ")
+        st.subheader("2) ตัวละครหลักที่ยังไม่มีชื่อ — เลือกตัวละครที่ต้องการตั้งชื่อ")
         st.caption(
-            "ติ๊ก Checkbox เพื่อเลือกแสดงผลลัพธ์การตั้งชื่อของแต่ละตัวละคร พร้อมตรวจสอบจุดเด่น, aliases, และคำพูดอ้างอิงจากเนื้อเรื่อง"
+            "ติ๊ก Checkbox เพื่อเลือกตัวละครที่ต้องการอัญเชิญชื่อ พร้อมตรวจสอบจุดเด่น, aliases, และคำพูดอ้างอิงจากเนื้อเรื่อง"
         )
 
         selected_labels: set[str] = set()
@@ -497,9 +968,17 @@ def render_tab1_story_and_naming(
                     )
                 with top_cols[1]:
                     if is_neg:
-                        st.badge("บุคลิกด้านลบ (Anti-Whitewashing)", icon="⚠️", color="orange")
+                        st.html(
+                            '<span class="da-badge" style="background:#3D2B1F;border:1px solid #E09F3E;color:#F2BE68;">'
+                            '⚠️ บุคลิกด้านลบ (Anti-Whitewashing)'
+                            '</span>'
+                        )
                     else:
-                        st.badge(f"เพศ: {gender}", icon="👤", color="violet")
+                        st.html(
+                            f'<span class="da-badge da-badge-gold">'
+                            f'👤 เพศ: {html.escape(str(gender))}'
+                            f'</span>'
+                        )
 
                 if checked:
                     selected_labels.add(label)
@@ -523,7 +1002,7 @@ def render_tab1_story_and_naming(
                 if is_role_mode:
                     matched_hint = match_role_hint_for_character(uc, role_hints_used)
                     st.text_input(
-                        f"Role Hint ของผู้เขียนสำหรับ '{label}' (ในโหมดเดโมแสดงค่าจากแคช — สลับเป็น Live Mode เพื่อแก้และรันใหม่)",
+                        f"Role Hint ของผู้เขียนสำหรับ '{label}' (ในโหมดพื้นฐานแสดงค่าจากตัวอย่าง — สลับเป็นโหมดขั้นสูงเพื่อแก้และรันใหม่)",
                         value=matched_hint,
                         key=f"demo_role_hint_{idx}",
                     )
@@ -531,47 +1010,91 @@ def render_tab1_story_and_naming(
                 st.caption(f"**RAG Search Query ที่สกัดได้:** `{uc.get('rag_search_query', '-')}`")
 
         st.divider()
-        st.subheader("3) ผลลัพธ์การตั้งชื่อตัวละครตามลำดับ (Sequential Clash-Free Naming)")
-        shown_count = 0
-        for step_entry in char_results:
-            step_label = step_entry.get("placeholder_label") or (
-                step_entry.get("character_profile") or {}
-            ).get("placeholder_label")
-            if step_label not in selected_labels:
-                continue
-            shown_count += 1
+        st.subheader("3) พิธีคัดเลือกและเฉลยชื่อตัวละคร (Sequential Clash-Free Naming)")
+
+        selected_entries = [
+            step_entry
+            for step_entry in char_results
+            if (
+                step_entry.get("placeholder_label")
+                or (step_entry.get("character_profile") or {}).get("placeholder_label")
+            )
+            in selected_labels
+        ]
+
+        if not selected_entries:
+            st.warning("กรุณาติ๊กเลือกตัวละครอย่างน้อย 1 ตัวละครด้านบนเพื่อดูผลลัพธ์การตั้งชื่อ")
+            return
+
+        reveal_state_key = f"demo_revealed_{naming_mode}"
+        already_revealed = bool(st.session_state.get(reveal_state_key, False))
+
+        btn_label = (
+            "✨ คัดเลือกชื่อและเปิดผนึกม้วนกระดาษอีกครั้ง (เล่นฉากค้นคลัง → เฉลยผล)"
+            if already_revealed
+            else f"✨ เริ่มคัดเลือกชื่อและเปิดผนึกม้วนกระดาษ ({len(selected_entries)} ตัวละคร)"
+        )
+        summon_clicked = st.button(
+            btn_label,
+            key=f"demo_summon_btn_{naming_mode}",
+            type="primary",
+            use_container_width=True,
+        )
+
+        # Dual st.empty() slots keep loading_oc.mp4 playing smoothly for ~2.5s without remount stutter
+        ceremony_video_slot = st.empty()
+        ceremony_status_slot = st.empty()
+
+        if summon_clicked:
+            run_demo_loading_ceremony(
+                ceremony_video_slot,
+                ceremony_status_slot,
+                loading_video_uri=media_uris.get("loading_oc", ""),
+            )
+            st.session_state[reveal_state_key] = True
+            already_revealed = True
+
+        if not already_revealed:
+            st.caption(
+                "กดปุ่มสีทองด้านบนเพื่อเริ่มพิธีคัดเลือกชื่อจากคลัง 1,125 ชื่อ และเปิดม้วนกระดาษเฉลยผลลัพธ์"
+            )
+            return
+
+        # Fade into Ancient Parchment Scroll Reveal ("ชื่อที่คุณได้รับ...")
+        ceremony_video_slot.html(
+            build_reveal_scroll_html(
+                selected_entries,
+                min_syllables=min_syllables,
+                max_syllables=max_syllables,
+            )
+        )
+
+        for step_entry in selected_entries:
             render_character_naming_result(
                 step_entry,
                 min_syllables=min_syllables,
                 max_syllables=max_syllables,
                 chunk_lookup=chunk_lookup,
+                media_uris=media_uris,
                 is_demo_mode=True,
             )
-
-        if shown_count == 0:
-            st.warning("กรุณาติ๊กเลือกตัวละครอย่างน้อย 1 ตัวละครด้านบนเพื่อดูผลลัพธ์การตั้งชื่อ")
         return
 
     # -----------------------------------------------------------------------
-    # Live Mode (Calls src/pipeline.py with user's story text)
+    # Advanced Mode (Calls src/pipeline.py with user's own story text)
     # -----------------------------------------------------------------------
-    st.warning(
-        f"⚡ **โหมดรันนิยายจริง (Live Mode)** | โหมดการตั้งชื่อปัจจุบัน: **{mode_badge_text}** "
-        f"| ช่วงพยางค์: **{min_syllables}–{max_syllables} พยางค์**"
-    )
-
     if "live_story_text" not in st.session_state:
         st.session_state["live_story_text"] = ""
 
-    btn_cols = st.columns([1, 1, 3])
+    btn_cols = st.columns([1.3, 1.1, 2.6])
     with btn_cols[0]:
-        if st.button("📄 โหลดตัวอย่าง test_story.txt"):
+        if st.button("โหลดเรื่องตัวอย่าง", use_container_width=True):
             st.session_state["live_story_text"] = load_text_file(str(TEST_STORY_PATH))
             st.session_state.pop("live_analysis", None)
             st.session_state.pop("live_naming_payload", None)
             st.rerun()
     with btn_cols[1]:
-        if st.button("🗑️ ล้างเนื้อเรื่อง"):
+        if st.button("🗑️ ล้างเนื้อเรื่อง", use_container_width=True):
             st.session_state["live_story_text"] = ""
             st.session_state.pop("live_analysis", None)
             st.session_state.pop("live_naming_payload", None)
@@ -586,7 +1109,9 @@ def render_tab1_story_and_naming(
 
     initial_hints_raw = ""
     if is_role_mode:
-        with st.expander("📝 ระบุ Role Hints เบื้องต้นก่อนสกัดตัวละคร (ไม่บังคับ — สามารถกรอกหรือแก้รายตัวละครด้านล่างหลังขั้นที่ 1 ได้)"):
+        with st.expander(
+            "📝 ระบุ Role Hints เบื้องต้นก่อนสกัดตัวละคร (ไม่บังคับ — สามารถกรอกหรือแก้รายตัวละครด้านล่างหลังขั้นที่ 1 ได้)"
+        ):
             initial_hints_raw = st.text_area(
                 "ระบุในรูปแบบ 'คำเรียกตัวละคร: บทบาทและโทนที่ต้องการ' (บรรทัดละ 1 ตัวละคร)",
                 height=110,
@@ -595,24 +1120,30 @@ def render_tab1_story_and_naming(
             )
 
     if st.button("🔍 ขั้นที่ 1: วิเคราะห์เนื้อเรื่องและสกัดตัวละคร (Entity Resolution)", type="primary"):
-        if not resolved_api_key:
-            st.error("กรุณากรอก Gemini API Key ที่แถบด้านซ้าย (หรือตั้งค่าใน .env / st.secrets) ก่อนรันโหมด Live")
+        if not api_key_candidates:
+            st.error(
+                "ไม่พบ Gemini API Key กรุณาตั้งค่าใน .env / st.secrets หรือกรอกในเมนู '⚙️ ตั้งค่าขั้นสูง (API Key สำรอง)' ที่แถบซ้าย"
+            )
         elif not (story_input or "").strip():
             st.error("กรุณาวางเนื้อเรื่องนิยายก่อนกดวิเคราะห์")
         else:
             try:
-                pipeline = build_live_pipeline(resolved_api_key)
                 parsed_hints = parse_initial_role_hints(initial_hints_raw) if is_role_mode else None
                 effective_first_mode = (
                     "role_specified" if (is_role_mode and parsed_hints) else "no_role"
                 )
-                with st.spinner("กำลังวิเคราะห์เนื้อเรื่องและทำ Entity Resolution ด้วย Gemini..."):
-                    analysis_res = pipeline.analyzer.analyze_text(
-                        story_input,
-                        mode=effective_first_mode,
-                        role_hints=parsed_hints,
-                        story_path_label="live_user_input",
+                with st.spinner("กำลังวิเคราะห์เนื้อเรื่องและสกัดตัวละคร..."):
+                    analysis_res, used_source, switched_backup = execute_with_key_fallback(
+                        api_key_candidates,
+                        lambda pipe: pipe.analyzer.analyze_text(
+                            story_input,
+                            mode=effective_first_mode,
+                            role_hints=parsed_hints,
+                            story_path_label="live_user_input",
+                        ),
                     )
+                if switched_backup:
+                    st.info(f"🔄 โควตาคีย์หลักเต็ม ระบบสลับไปใช้ {used_source} ให้อัตโนมัติแล้ว")
                 st.session_state["live_analysis"] = analysis_res
                 st.session_state["live_analyzed_story_snapshot"] = story_input
                 st.session_state["live_applied_role_hints"] = (
@@ -624,9 +1155,14 @@ def render_tab1_story_and_naming(
                     f"และตัวละครที่ยังไม่มีชื่อ {len(analysis_res.get('unnamed_characters', []))} ตัว"
                 )
             except DailyQuotaExhaustedError as exc:
-                st.error(f"โควตารายวันของ Gemini API เต็ม: {sanitize_error_text(str(exc), resolved_api_key)}")
+                st.error(
+                    f"โควตารายวันของ Gemini API เต็ม (สามารถกรอกคีย์สำรองได้ที่เมนู '⚙️ ตั้งค่าขั้นสูง' ทางแถบซ้าย): "
+                    f"{sanitize_with_all_keys(str(exc), api_key_candidates)}"
+                )
             except Exception as exc:
-                st.error(f"เกิดข้อผิดพลาดระหว่างวิเคราะห์นิยาย: {sanitize_error_text(str(exc), resolved_api_key)}")
+                st.error(
+                    f"เกิดข้อผิดพลาดระหว่างวิเคราะห์นิยาย: {sanitize_with_all_keys(str(exc), api_key_candidates)}"
+                )
 
     live_analysis: dict[str, Any] | None = st.session_state.get("live_analysis")
     if not live_analysis:
@@ -636,7 +1172,7 @@ def render_tab1_story_and_naming(
     render_named_characters_section(live_analysis.get("named_characters", []))
 
     st.divider()
-    st.subheader("2) ตัวละครหลักที่ยังไม่มีชื่อ (`unnamed_characters`) — เลือกตัวละครและปรับ Role Hint")
+    st.subheader("2) ตัวละครหลักที่ยังไม่มีชื่อ — เลือกตัวละครและปรับ Role Hint")
 
     unnamed_list: list[dict[str, Any]] = live_analysis.get("unnamed_characters", [])
     if not unnamed_list:
@@ -664,9 +1200,17 @@ def render_tab1_story_and_naming(
                 )
             with top_cols[1]:
                 if is_neg:
-                    st.badge("บุคลิกด้านลบ (Anti-Whitewashing)", icon="⚠️", color="orange")
+                    st.html(
+                        '<span class="da-badge" style="background:#3D2B1F;border:1px solid #E09F3E;color:#F2BE68;">'
+                        '⚠️ บุคลิกด้านลบ (Anti-Whitewashing)'
+                        '</span>'
+                    )
                 else:
-                    st.badge(f"เพศ: {gender}", icon="👤", color="violet")
+                    st.html(
+                        f'<span class="da-badge da-badge-gold">'
+                        f'👤 เพศ: {html.escape(str(gender))}'
+                        f'</span>'
+                    )
 
             if is_checked:
                 checked_indices.append(idx)
@@ -713,49 +1257,60 @@ def render_tab1_story_and_naming(
     generate_col = action_cols[1] if is_role_mode else action_cols[0]
     with generate_col:
         generate_clicked = st.button(
-            f"✨ ขั้นที่ 2: ตั้งชื่อตัวละครที่เลือก ({len(checked_indices)} ตัวละคร)",
+            f"✨ ขั้นที่ 2: ตั้งชื่อและเปิดผนึกม้วนกระดาษ ({len(checked_indices)} ตัวละคร)",
             type="primary",
             disabled=(len(checked_indices) == 0),
         )
 
     if reanalyze_clicked:
-        if not resolved_api_key:
-            st.error("กรุณากรอก Gemini API Key ที่แถบด้านซ้ายก่อน")
+        if not api_key_candidates:
+            st.error("ไม่พบ Gemini API Key กรุณาตั้งค่าใน .env / st.secrets หรือกรอกคีย์สำรองที่แถบซ้าย")
         elif not edited_role_hints:
             st.warning("กรุณากรอก Role Hint อย่างน้อย 1 ตัวละครก่อนกดอัปเดต")
         else:
             try:
-                pipeline = build_live_pipeline(resolved_api_key)
                 story_for_analysis = (
                     (story_input or "").strip()
                     or st.session_state.get("live_analyzed_story_snapshot", "")
                 )
                 with st.spinner("กำลังวิเคราะห์ตัวละครและคำค้น RAG ใหม่พร้อม Role Hints..."):
-                    updated_analysis = pipeline.analyzer.analyze_text(
-                        story_for_analysis,
-                        mode="role_specified",
-                        role_hints=edited_role_hints,
-                        story_path_label="live_user_input",
+                    updated_analysis, used_source, switched_backup = execute_with_key_fallback(
+                        api_key_candidates,
+                        lambda pipe: pipe.analyzer.analyze_text(
+                            story_for_analysis,
+                            mode="role_specified",
+                            role_hints=edited_role_hints,
+                            story_path_label="live_user_input",
+                        ),
                     )
+                if switched_backup:
+                    st.info(f"🔄 โควตาคีย์หลักเต็ม ระบบสลับไปใช้ {used_source} ให้อัตโนมัติแล้ว")
                 st.session_state["live_analysis"] = updated_analysis
                 st.session_state["live_applied_role_hints"] = dict(edited_role_hints)
                 st.session_state.pop("live_naming_payload", None)
                 st.rerun()
             except DailyQuotaExhaustedError as exc:
-                st.error(f"โควตารายวันของ Gemini API เต็ม: {sanitize_error_text(str(exc), resolved_api_key)}")
+                st.error(
+                    f"โควตารายวันของ Gemini API เต็ม: {sanitize_with_all_keys(str(exc), api_key_candidates)}"
+                )
             except Exception as exc:
-                st.error(f"เกิดข้อผิดพลาดระหว่างอัปเดต Role Hints: {sanitize_error_text(str(exc), resolved_api_key)}")
+                st.error(
+                    f"เกิดข้อผิดพลาดระหว่างอัปเดต Role Hints: {sanitize_with_all_keys(str(exc), api_key_candidates)}"
+                )
+
+    live_video_slot = st.empty()
+    live_status_slot = st.empty()
 
     if generate_clicked:
-        if not resolved_api_key:
-            st.error("กรุณากรอก Gemini API Key ที่แถบด้านซ้ายก่อนรันตั้งชื่อ")
+        if not api_key_candidates:
+            st.error("ไม่พบ Gemini API Key กรุณาตั้งค่าใน .env / st.secrets หรือกรอกคีย์สำรองที่แถบซ้าย")
         else:
             try:
-                pipeline = build_live_pipeline(resolved_api_key)
                 active_analysis = live_analysis
                 previously_selected_chars = [unnamed_list[i] for i in checked_indices]
+                switched_any_backup = False
+                backup_label_used = ""
 
-                # If Role-Specified mode is selected with new/unapplied Role Hints, re-analyze first
                 applied_hints = st.session_state.get("live_applied_role_hints") or {}
                 if is_role_mode:
                     if not edited_role_hints:
@@ -773,12 +1328,18 @@ def render_tab1_story_and_naming(
                             or st.session_state.get("live_analyzed_story_snapshot", "")
                         )
                         with st.spinner("กำลังนำ Role Hints ไปปรับคำค้นความหมาย RAG..."):
-                            active_analysis = pipeline.analyzer.analyze_text(
-                                story_for_analysis,
-                                mode="role_specified",
-                                role_hints=edited_role_hints,
-                                story_path_label="live_user_input",
+                            active_analysis, used_src, sw = execute_with_key_fallback(
+                                api_key_candidates,
+                                lambda pipe: pipe.analyzer.analyze_text(
+                                    story_for_analysis,
+                                    mode="role_specified",
+                                    role_hints=edited_role_hints,
+                                    story_path_label="live_user_input",
+                                ),
                             )
+                            if sw:
+                                switched_any_backup = True
+                                backup_label_used = used_src
                         st.session_state["live_analysis"] = active_analysis
                         st.session_state["live_applied_role_hints"] = dict(edited_role_hints)
 
@@ -788,14 +1349,19 @@ def render_tab1_story_and_naming(
                         or st.session_state.get("live_analyzed_story_snapshot", "")
                     )
                     with st.spinner("กำลังวิเคราะห์คำค้น RAG ในโหมดไม่ระบุบทบาท (No-Role)..."):
-                        active_analysis = pipeline.analyzer.analyze_text(
-                            story_for_analysis,
-                            mode="no_role",
-                            story_path_label="live_user_input",
+                        active_analysis, used_src, sw = execute_with_key_fallback(
+                            api_key_candidates,
+                            lambda pipe: pipe.analyzer.analyze_text(
+                                story_for_analysis,
+                                mode="no_role",
+                                story_path_label="live_user_input",
+                            ),
                         )
+                        if sw:
+                            switched_any_backup = True
+                            backup_label_used = used_src
                     st.session_state["live_analysis"] = active_analysis
 
-                # Match user's checked characters against active_analysis["unnamed_characters"]
                 current_unnamed = active_analysis.get("unnamed_characters", [])
                 target_chars: list[dict[str, Any]] = []
                 for cand_uc in current_unnamed:
@@ -811,7 +1377,6 @@ def render_tab1_story_and_naming(
                         if i < len(current_unnamed)
                     ]
 
-                # Seed existing_character_names from all named_characters automatically
                 seed_existing_names: list[str] = []
                 for nc in active_analysis.get("named_characters", []):
                     nm = _clean_text(nc.get("name"))
@@ -820,24 +1385,39 @@ def render_tab1_story_and_naming(
 
                 running_existing = list(seed_existing_names)
                 completed_results: list[dict[str, Any]] = []
-                progress_bar = st.progress(0.0, text="เริ่มต้นตั้งชื่อตัวละครตามลำดับ...")
 
+                live_video_slot.html(
+                    build_loading_video_html(media_uris.get("loading_oc", ""))
+                )
+
+                total_targets = max(len(target_chars), 1)
                 for step_num, char_info in enumerate(target_chars, start=1):
                     c_label = char_info.get("placeholder_label", f"ตัวละคร #{step_num}")
-                    progress_bar.progress(
-                        (step_num - 1) / max(len(target_chars), 1),
-                        text=f"กำลังตั้งชื่อตัวละคร {step_num}/{len(target_chars)}: {c_label}...",
+                    pct = int(((step_num - 0.35) / total_targets) * 100)
+                    live_status_slot.html(
+                        build_loading_status_html(
+                            f"กำลังเปิดตำราคัดเลือกชื่อให้ {c_label} ({step_num}/{total_targets})...",
+                            max(18, min(95, pct)),
+                        )
                     )
+
                     existing_before = list(running_existing)
-                    naming_res = pipeline.synthesizer.recommend_and_synthesize(
-                        query=_clean_text(char_info.get("rag_search_query")),
-                        target_gender=char_info.get("gender"),
-                        syllable_range=(min_syllables, max_syllables),
-                        existing_character_names=existing_before,
-                        top_existing=5,
-                        top_synthesized=3,
-                        enable_synthesis=True,
+                    naming_res, used_src, sw = execute_with_key_fallback(
+                        api_key_candidates,
+                        lambda pipe: pipe.synthesizer.recommend_and_synthesize(
+                            query=_clean_text(char_info.get("rag_search_query")),
+                            target_gender=char_info.get("gender"),
+                            syllable_range=(min_syllables, max_syllables),
+                            existing_character_names=existing_before,
+                            top_existing=5,
+                            top_synthesized=3,
+                            enable_synthesis=True,
+                        ),
                     )
+                    if sw:
+                        switched_any_backup = True
+                        backup_label_used = used_src
+
                     sel_name, sel_source, sel_detail = _select_top1_character_name(
                         naming_res, strategy="existing_top1"
                     )
@@ -858,8 +1438,11 @@ def render_tab1_story_and_naming(
                         }
                     )
 
-                progress_bar.progress(1.0, text="ตั้งชื่อตัวละครครบทุกตัวเรียบร้อยแล้ว!")
-                st.session_state["live_naming_payload"] = pipeline._build_pipeline_payload(
+                live_status_slot.empty()
+                if switched_any_backup:
+                    st.info(f"🔄 โควตาคีย์หลักเต็ม ระบบสลับไปใช้ {backup_label_used} ให้อัตโนมัติแล้ว")
+                final_pipe = build_live_pipeline(api_key_candidates[0][0])
+                st.session_state["live_naming_payload"] = final_pipe._build_pipeline_payload(
                     analysis=active_analysis,
                     mode=naming_mode,
                     selection_strategy="existing_top1",
@@ -870,20 +1453,38 @@ def render_tab1_story_and_naming(
                     loaded_from_cache=False,
                 )
             except DailyQuotaExhaustedError as exc:
-                st.error(f"โควตารายวันของ Gemini API เต็ม: {sanitize_error_text(str(exc), resolved_api_key)}")
+                live_video_slot.empty()
+                live_status_slot.empty()
+                st.error(
+                    f"โควตารายวันของ Gemini API เต็ม (สามารถกรอกคีย์สำรองได้ที่เมนู '⚙️ ตั้งค่าขั้นสูง' ทางแถบซ้าย): "
+                    f"{sanitize_with_all_keys(str(exc), api_key_candidates)}"
+                )
             except Exception as exc:
-                st.error(f"เกิดข้อผิดพลาดระหว่างตั้งชื่อตัวละคร: {sanitize_error_text(str(exc), resolved_api_key)}")
+                live_video_slot.empty()
+                live_status_slot.empty()
+                st.error(
+                    f"เกิดข้อผิดพลาดระหว่างตั้งชื่อตัวละคร: {sanitize_with_all_keys(str(exc), api_key_candidates)}"
+                )
 
     live_payload: dict[str, Any] | None = st.session_state.get("live_naming_payload")
     if live_payload:
         st.divider()
         st.subheader("3) ผลลัพธ์การตั้งชื่อตัวละครตามลำดับ (Live Sequential Naming)")
-        for step_entry in live_payload.get("character_results", []):
+        live_entries = live_payload.get("character_results", [])
+        live_video_slot.html(
+            build_reveal_scroll_html(
+                live_entries,
+                min_syllables=min_syllables,
+                max_syllables=max_syllables,
+            )
+        )
+        for step_entry in live_entries:
             render_character_naming_result(
                 step_entry,
                 min_syllables=min_syllables,
                 max_syllables=max_syllables,
                 chunk_lookup=chunk_lookup,
+                media_uris=media_uris,
                 is_demo_mode=False,
             )
 
@@ -893,7 +1494,7 @@ def render_tab1_story_and_naming(
 # ---------------------------------------------------------------------------
 
 
-def render_tab2_evaluation_evidence() -> None:
+def render_tab2_evaluation_evidence(media_uris: dict[str, str]) -> None:
     summary = load_json_file(str(SUMMARY_CACHE_PATH))
     if not summary:
         st.error(f"ไม่พบไฟล์สรุปผลการทดลองที่ `{SUMMARY_CACHE_PATH}`")
@@ -905,15 +1506,25 @@ def render_tab2_evaluation_evidence() -> None:
     overall_5gate = summary.get("overall_all_requests_5gate") or {}
     poly = summary.get("polysemy_disambiguation_comparison") or {}
 
-    st.subheader(
-        f"📊 สรุปหลักฐานการประเมินผลระบบ — เรื่อง \"{summary.get('story_title', '-')}\""
+    icon_search_uri = media_uris.get("icon_search", "")
+    story_title = html.escape(str(summary.get("story_title", "-")))
+
+    st.html(
+        f"""
+        <div style="display:flex;align-items:center;gap:0.75rem;margin:0.35rem 0 0.25rem 0;">
+            <img class="da-icon da-icon-header" src="{icon_search_uri}" alt="Evaluation Comparison">
+            <h2 style="margin:0;font-family:var(--font-heading);color:var(--gold-antique);font-size:1.5rem;">
+                หลักฐานการประเมินผลและเปรียบเทียบระบบ — เรื่อง &ldquo;{story_title}&rdquo;
+            </h2>
+        </div>
+        """
     )
     st.caption(
         "ข้อมูลดึงตรงจากไฟล์ผลการทดลอง `processed/step3_eval/step3_eval_summary.json` "
         "เปรียบเทียบ 3 เงื่อนไข: **Baseline (คำค้นเดี่ยว)** vs **No-Role** vs **Role-Specified**"
     )
 
-    # 1. Headline Metrics Row (Slide-ready!)
+    # 1. Headline Metrics Row
     er_f1_pct = role_spec.get("entity_resolution_unnamed", {}).get("f1_pct", 100.0)
     zero_clash_ok = (
         no_role.get("validation_and_clashes", {})
@@ -953,8 +1564,15 @@ def render_tab2_evaluation_evidence() -> None:
 
     # 2. Polysemy Disambiguation Comparison ("บริสุทธิ์": หัวหน้าทีม vs น้องใหม่)
     poly_kw = poly.get("polysemy_keyword", "บริสุทธิ์")
-    st.subheader(
-        f"🔍 การแยกแยะคู่คำกำกวม (Polysemy Disambiguation): คำว่า \"{poly_kw}\" (หัวหน้าทีม vs น้องใหม่)"
+    st.html(
+        f"""
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.35rem;">
+            <img class="da-icon da-icon-section" src="{icon_search_uri}" alt="Polysemy Search">
+            <h3 style="margin:0;font-family:var(--font-heading);color:var(--gold-antique);font-size:1.25rem;">
+                การแยกแยะคู่คำกำกวม (Polysemy Disambiguation): คำว่า &ldquo;{html.escape(str(poly_kw))}&rdquo; (หัวหน้าทีม vs น้องใหม่)
+            </h3>
+        </div>
+        """
     )
     st.markdown(
         "ในเนื้อเรื่องมีตัวละครหญิง 2 ตัวที่ถูกบรรยายด้วยคำว่า **\"บริสุทธิ์\"** คนละมิติความหมาย ได้แก่ "
@@ -1166,50 +1784,55 @@ def render_tab2_evaluation_evidence() -> None:
 
 
 def main() -> None:
+    if "entered" not in st.session_state:
+        st.session_state["entered"] = False
+
+    is_entered = bool(st.session_state["entered"])
+
     st.set_page_config(
-        page_title="ระบบตั้งชื่อตัวละครนิยายไทยด้วย Hybrid RAG",
-        page_icon="📖",
+        page_title="ตำราตั้งชื่อตัวละครนิยายไทย — Hybrid RAG",
+        page_icon="📜",
         layout="wide",
+        initial_sidebar_state="expanded" if is_entered else "collapsed",
     )
 
-    st.title("📖 ระบบวิเคราะห์นิยายและตั้งชื่อตัวละครไทยด้วย Hybrid RAG & Morpheme Synthesis")
-    st.caption(
-        "สกัดตัวละครอัตโนมัติ (Entity Resolution) · คัดกรองเสียงชน 3 ชั้น · "
-        "อ้างอิงคลังชื่อจริงจาก Excel พร้อมสังเคราะห์ชื่อผสมหน่วยคำใหม่ผ่าน 5-Gate Validator"
-    )
+    media_uris = load_all_media_uris()
+    inject_global_theme(media_uris, is_intro_screen=not is_entered)
+
+    # ---------------- Intro Portal Screen (before entering main library) ----------------
+    if not is_entered:
+        render_intro_screen(media_uris)
+        return
+
+    # Golden portal fade-in flash upon crossing from Intro Screen into the Main Hall
+    if st.session_state.pop("just_entered_portal", False):
+        st.html('<div class="golden-portal-entry-flash"></div>')
 
     # ---------------- Sidebar Controls ----------------
     with st.sidebar:
-        st.header("⚙️ แผงควบคุม (Control Panel)")
+        st.header("⚙️ หอควบคุมตำรา (Control Panel)")
+        if st.button(
+            "🚪 ย้อนกลับหน้าปกตำรา (Intro)",
+            key="back_to_intro_btn",
+            use_container_width=True,
+        ):
+            st.session_state["entered"] = False
+            st.rerun()
 
+        st.divider()
         app_mode_label = st.radio(
             "1. โหมดการทำงานของระบบ",
             options=[
-                "โหมดเดโม (Demo Cache — 0 API calls)",
-                "โหมดรันนิยายจริง (Live Mode)",
+                "โหมดพื้นฐาน (ตัวอย่างพร้อมใช้งาน)",
+                "โหมดขั้นสูง (วางนิยายของคุณเอง)",
             ],
             index=0,
         )
-        is_demo_mode = app_mode_label.startswith("โหมดเดโม")
-
-        st.divider()
-        sidebar_api_key = st.text_input(
-            "2. Gemini API Key (สำหรับ Live Mode)",
-            type="password",
-            placeholder="กรอก API Key หรือใช้ค่าสำรองจาก .env / st.secrets",
-            help="ระบบไม่บันทึก API Key ลงไฟล์ใดๆ หากเว้นว่างจะตรวจหาค่าสำรองจาก st.secrets และ .env ตามลำดับ",
-        )
-        resolved_api_key, key_source = resolve_gemini_api_key(sidebar_api_key)
-        if is_demo_mode:
-            st.caption("🟢 โหมดเดโมทำงานจากไฟล์แคช `processed/step3_eval/` (0 API Calls)")
-        elif resolved_api_key:
-            st.caption(f"🔑 พร้อมใช้งาน API Key (แหล่งที่มา: {key_source})")
-        else:
-            st.caption("⚠️ ยังไม่พบ API Key — กรุณากรอกด้านบนก่อนรันโหมด Live")
+        is_demo_mode = app_mode_label.startswith("โหมดพื้นฐาน")
 
         st.divider()
         naming_mode_label = st.radio(
-            "3. โหมดตั้งชื่อตัวละคร",
+            "2. โหมดตั้งชื่อตัวละคร",
             options=[
                 "ไม่ระบุบทบาท (No-Role)",
                 "ระบุบทบาท (Role-Specified)",
@@ -1222,7 +1845,7 @@ def main() -> None:
 
         st.divider()
         min_syl, max_syl = st.slider(
-            "4. ช่วงจำนวนพยางค์ (min_syllables – max_syllables)",
+            "3. ช่วงจำนวนพยางค์ (min_syllables – max_syllables)",
             min_value=1,
             max_value=6,
             value=(2, 4),
@@ -1230,13 +1853,63 @@ def main() -> None:
         )
         st.caption(f"กำหนดช่วงพยางค์ปัจจุบัน: `min_syllables = {min_syl}`, `max_syllables = {max_syl}`")
 
+        st.divider()
+        with st.expander("⚙️ ตั้งค่าขั้นสูง (API Key สำรอง)", expanded=False):
+            sidebar_backup_key = st.text_input(
+                "Gemini API Key สำรอง (ไม่บังคับ)",
+                type="password",
+                placeholder="กรอกเฉพาะกรณีคีย์หลักโควตาเต็ม",
+                help="หากเว้นว่าง ระบบจะใช้คีย์หลักจาก .env / st.secrets อัตโนมัติ และสลับไปใช้ GEMINI_API_KEY_BACKUP เมื่อคีย์หลักติดลิมิต",
+            )
+            api_key_candidates = resolve_gemini_api_key_candidates(sidebar_backup_key)
+            if sidebar_backup_key.strip():
+                st.caption("🔑 กำลังใช้ API Key สำรองที่กรอกในช่องนี้เป็นลำดับแรก")
+            elif len(api_key_candidates) >= 2:
+                st.caption("🔑 พบทั้งคีย์หลักและคีย์สำรองอัตโนมัติ (พร้อมสลับเมื่อติดลิมิต)")
+            elif len(api_key_candidates) == 1:
+                st.caption(f"🔑 พร้อมใช้งาน {api_key_candidates[0][1]}")
+            else:
+                st.caption("⚠️ ยังไม่พบ API Key ในระบบ — กรุณากรอกคีย์ด้านบนสำหรับโหมดขั้นสูง")
+
+    # ---------------- Main Hogwarts Library Header + Mode Description Banner ----------------
+    quill_uri = media_uris.get("icon_quill", "")
+    stardust_html = build_ambient_stardust_html()
+    mode_banner_html = (
+        '<div class="da-mode-banner">'
+        '📖 <strong>โหมดพื้นฐาน:</strong> ทดลองดูผลการวิเคราะห์ตัวละครและการตั้งชื่อจากเรื่องสั้นตัวอย่างในคลังได้ทันที โหลดไว ไม่ต้องรอประมวลผล'
+        '</div>'
+        if is_demo_mode
+        else '<div class="da-mode-banner" style="border-left-color:#E09F3E;">'
+        '✨ <strong>โหมดขั้นสูง:</strong> พิมพ์หรือวางเนื้อเรื่องนิยายของคุณเอง เพื่อให้ระบบวิเคราะห์ตัวละครและคัดสรรชื่อจากคลัง 1,125 ชื่อแบบเรียลไทม์'
+        '</div>'
+    )
+    st.html(
+        f"""
+        {stardust_html}
+        <div class="da-library-header">
+            <div class="da-header-eyebrow">Hogwarts Library · Lexicon Scriptorium</div>
+            <div class="da-header-title-row">
+                <img class="da-icon da-icon-header" src="{quill_uri}" alt="Quill">
+                <h1 class="da-header-title">
+                    ระบบวิเคราะห์นิยายและตั้งชื่อตัวละครไทยด้วย <span class="gold-hl">Hybrid RAG &amp; Morpheme Synthesis</span>
+                </h1>
+            </div>
+            <p class="da-header-subtitle">
+                สกัดตัวละครอัตโนมัติ (Entity Resolution) · คัดกรองเสียงชน 3 ชั้น ·
+                อ้างอิงคลังชื่อจริงจากตำรา Excel 1,125 ชื่อ พร้อมเจียระไนชื่อผสมหน่วยคำใหม่ผ่าน 5-Gate Validator
+            </p>
+        </div>
+        {mode_banner_html}
+        """
+    )
+
     chunk_lookup = load_chunks_lookup()
 
     # ---------------- Main Tabs ----------------
     tab1, tab2 = st.tabs(
         [
-            "📝 วิเคราะห์นิยายและตั้งชื่อตัวละคร",
-            "📊 หลักฐานเปรียบเทียบ (Baseline vs No-Role vs Role-Specified)",
+            "✒️ วิเคราะห์นิยายและตั้งชื่อตัวละคร",
+            "🔎 หลักฐานเปรียบเทียบ (Baseline vs No-Role vs Role-Specified)",
         ]
     )
 
@@ -1246,12 +1919,13 @@ def main() -> None:
             naming_mode=naming_mode,
             min_syllables=min_syl,
             max_syllables=max_syl,
-            resolved_api_key=resolved_api_key,
+            api_key_candidates=api_key_candidates,
             chunk_lookup=chunk_lookup,
+            media_uris=media_uris,
         )
 
     with tab2:
-        render_tab2_evaluation_evidence()
+        render_tab2_evaluation_evidence(media_uris)
 
 
 if __name__ == "__main__":
