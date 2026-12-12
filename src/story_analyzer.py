@@ -23,6 +23,8 @@ import re
 from pathlib import Path
 from typing import Any, Literal
 
+from src.pronoun_analyzer import analyze_story_register
+
 from pydantic import BaseModel, Field
 
 from src.linguistic_filter import _clean_text, normalize_target_gender
@@ -209,6 +211,7 @@ class StoryAnalyzer:
         story_text: str,
         mode: AnalysisMode,
         role_hints: dict[str, str] | list[str] | str | None = None,
+        sociolinguistic_hint: str = "",
     ) -> str:
         if mode == "role_specified":
             formatted_hints = _format_role_hints_block(role_hints)
@@ -227,10 +230,19 @@ class StoryAnalyzer:
             mode_section = """โหมดการวิเคราะห์: **no_role (ไม่อ่านข้อมูลบทบาทจากผู้เขียน)**
 - วิเคราะห์จากข้อความในเนื้อเรื่องนิยายด้านล่างเพียงอย่างเดียว ห้ามสมมติข้อมูลภายนอกที่ไม่มีหลักฐานในเรื่อง"""
 
+        hint_section = ""
+        if sociolinguistic_hint:
+            hint_section = (
+                f"\nคำใบ้เสริมด้านระดับภาษาและยุคสมัย (Sociolinguistic Hint จากการวิเคราะห์สรรพนาม/คำลงท้าย):\n"
+                f"- {sociolinguistic_hint}\n"
+                f"- ใช้ข้อมูลนี้ช่วยคุมโทนการตั้งชื่อและ `rag_search_query` ให้สอดคล้องกับยุคสมัยและระดับชนชั้นของตัวละคร\n"
+            )
+
         return f"""คุณคือผู้เชี่ยวชาญด้านวรรณกรรมไทย การวิเคราะห์ตัวละคร (Character Analysis) และการเชื่อมโยงตัวตน (Entity Resolution / Coreference Resolution)
 จงอ่านเนื้อเรื่องนิยายภาษาไทยด้านล่างอย่างละเอียดตั้งแต่ต้นจนจบ แล้วสกัดข้อมูลตัวละครเป็น JSON ตาม Schema ที่กำหนด
 
 {mode_section}
+{hint_section}
 
 กฎสำคัญในการทำ Entity Resolution (การแยกและรวมตัวตนตัวละคร):
 1. **รวมฉายาของคนเดียวกันให้เป็น 1 ตัวละครเสมอ (Coreference Merging)**:
@@ -276,10 +288,12 @@ class StoryAnalyzer:
         _validate_role_hints_safety(role_hints)
         effective_hints = role_hints if mode == "role_specified" else None
 
+        register_info = analyze_story_register(story_text)
         prompt = self._build_prompt(
             story_text=story_text,
             mode=mode,
             role_hints=effective_hints,
+            sociolinguistic_hint=register_info.get("summary_text", ""),
         )
 
         call_result = self.llm_client.generate_structured(

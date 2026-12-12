@@ -32,6 +32,7 @@ from src.llm_client import (
     sanitize_error_text,
 )
 from src.pipeline import StoryNamingPipeline, _select_top1_character_name
+from src.pronoun_analyzer import analyze_story_register, get_role_guide, get_royal_guide
 from src.retriever import HybridNameRetriever
 
 T = TypeVar("T")
@@ -904,6 +905,76 @@ def render_character_naming_result(
 # ---------------------------------------------------------------------------
 
 
+def render_register_badge(story_text: str) -> None:
+    """Render a Dark Academia badge summarizing detected Thai register, era, and pronouns."""
+    if not story_text or not story_text.strip():
+        return
+    info = analyze_story_register(story_text)
+    reg = html.escape(info.get("dominant_register", "ไม่ระบุ"))
+    era = html.escape(info.get("dominant_era", "ไม่ระบุ"))
+    genders = ", ".join(info.get("gender_signals", [])) or "ไม่ชัดเจน"
+    top_p = ", ".join(f"{p['word']} ({p['count']})" for p in info.get("pronouns_found", [])[:5]) or "—"
+    top_e = ", ".join(f"{p['word']} ({p['count']})" for p in info.get("particles_found", [])[:4]) or "—"
+
+    st.markdown(
+        f"""
+        <div style="background: rgba(34, 24, 18, 0.85); border: 1px solid rgba(212, 175, 55, 0.45);
+                    border-left: 4px solid #D4AF37; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.5rem 0 1rem 0;">
+            <div style="color: #F3D98B; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem;">
+                📜 สัญญาณระดับภาษาและยุคสมัยที่ตรวจพบ (Pure-Python Lexicon)
+            </div>
+            <div style="color: #E8DEC8; font-size: 0.88rem; line-height: 1.55;">
+                <b>ระดับภาษาหลัก:</b> {reg} &nbsp;|&nbsp;
+                <b>ยุค/บริบท:</b> {era} &nbsp;|&nbsp;
+                <b>สัญญาณเพศจากบทสนทนา:</b> {html.escape(genders)}<br/>
+                <b>สรรพนามที่พบ:</b> {html.escape(top_p)} &nbsp;|&nbsp;
+                <b>คำลงท้ายที่พบ:</b> {html.escape(top_e)}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_pronoun_tone_guide() -> None:
+    """Render the interactive character tone, role-pronoun, and royal register guide."""
+    with st.expander("คู่มือน้ำเสียงและสรรพนามตัวละคร (บทบาท-อาชีพ & ราชาศัพท์)", expanded=False):
+        roles = get_role_guide()
+        if roles:
+            role_options = [
+                f"{r.get('บทบาท/อาชีพ', '')} ({r.get('หมวด', '')})"
+                for r in roles
+                if r.get("บทบาท/อาชีพ")
+            ]
+            selected_label = st.selectbox(
+                "เลือกบทบาท / อาชีพของตัวละครเพื่อดูวิธีเรียกขานและคำลงท้าย",
+                options=role_options,
+                key="pronoun_guide_role_select",
+            )
+            selected_idx = role_options.index(selected_label) if selected_label in role_options else 0
+            row = roles[selected_idx]
+            role_df = pd.DataFrame(
+                [
+                    {
+                        "หมวด": row.get("หมวด", ""),
+                        "คนอื่นเรียก/นำหน้า": row.get("คนอื่นเรียก/นำหน้า", ""),
+                        "เรียกตัวเอง (ชาย)": row.get("เรียกตัวเอง (ชาย)", ""),
+                        "เรียกตัวเอง (หญิง)": row.get("เรียกตัวเอง (หญิง)", ""),
+                        "คำเรียกผู้อื่นที่พบบ่อย": row.get("คำเรียกผู้อื่นที่พบบ่อย", ""),
+                        "คำลงท้ายที่พบบ่อย": row.get("คำลงท้ายที่พบบ่อย", ""),
+                        "ระดับภาษา": row.get("ระดับภาษา", ""),
+                        "หมายเหตุ": row.get("หมายเหตุ", ""),
+                    }
+                ]
+            )
+            st.dataframe(role_df, use_container_width=True, hide_index=True)
+
+        royal_rows = get_royal_guide()
+        if royal_rows:
+            st.markdown("**ตารางราชาศัพท์ (สรรพนามเมื่อทูลพระมหากษัตริย์และเจ้านาย)**")
+            st.dataframe(pd.DataFrame(royal_rows), use_container_width=True, hide_index=True)
+
+
 def render_tab1_story_and_naming(
     *,
     is_demo_mode: bool,
@@ -932,6 +1003,7 @@ def render_tab1_story_and_naming(
             height=210,
             disabled=True,
         )
+        render_register_badge(demo_story_text)
 
         named_chars = analysis_data.get("named_characters") or naming_payload.get(
             "named_characters", []
@@ -1078,6 +1150,7 @@ def render_tab1_story_and_naming(
                 media_uris=media_uris,
                 is_demo_mode=True,
             )
+        render_pronoun_tone_guide()
         return
 
     # -----------------------------------------------------------------------
@@ -1106,6 +1179,7 @@ def render_tab1_story_and_naming(
         placeholder="วางต้นฉบับนิยายภาษาไทยที่นี่...",
         key="live_story_text",
     )
+    render_register_badge(story_input)
 
     initial_hints_raw = ""
     if is_role_mode:
@@ -1487,6 +1561,7 @@ def render_tab1_story_and_naming(
                 media_uris=media_uris,
                 is_demo_mode=False,
             )
+    render_pronoun_tone_guide()
 
 
 # ---------------------------------------------------------------------------
