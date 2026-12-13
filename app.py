@@ -110,6 +110,33 @@ def load_all_media_uris() -> dict[str, str]:
 
 
 @st.cache_data(show_spinner=False)
+def load_mali_fonts_css() -> str:
+    """Load main Mali font weights as Base64 @font-face rules for local & Streamlit Cloud."""
+    font_specs = [
+        ("Mali-Regular.ttf", 400, "normal"),
+        ("Mali-Medium.ttf", 500, "normal"),
+        ("Mali-SemiBold.ttf", 600, "normal"),
+        ("Mali-Bold.ttf", 700, "normal"),
+        ("Mali-Italic.ttf", 400, "italic"),
+    ]
+    rules: list[str] = []
+    for filename, weight, style in font_specs:
+        data_uri = load_asset_data_uri(str(Path("assets/fonts/Mali") / filename), "font/ttf")
+        if not data_uri:
+            continue
+        rules.append(
+            f"@font-face {{\n"
+            f"  font-family: 'Mali';\n"
+            f"  src: url('{data_uri}') format('truetype');\n"
+            f"  font-weight: {weight};\n"
+            f"  font-style: {style};\n"
+            f"  font-display: swap;\n"
+            f"}}"
+        )
+    return "\n".join(rules)
+
+
+@st.cache_data(show_spinner=False)
 def load_chunks_lookup(rel_path_str: str = str(CHUNKS_PATH)) -> dict[str, dict[str, Any]]:
     """Map chunk_id -> full chunk record (including Excel sheet/row sources)."""
     path = Path(rel_path_str)
@@ -197,14 +224,58 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
         """
 
     parchment_and_sparkles_css = """
+    /* --- Primary App Font ('Mali') --- */
+    :root {
+        --font-heading: 'Mali', 'Noto Serif Thai', Georgia, serif;
+        --font-body: 'Mali', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body, [data-testid="stAppViewContainer"], .stMarkdown, .stMarkdown p, .stMarkdown li, h1, h2, h3, h4, h5, h6 {
+        font-family: 'Mali', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     /* --- Warm Parchment / Vintage Paper Containers & Cards (Gold Border + High-Contrast Dark Ink) --- */
     [data-testid="stExpander"],
     [data-testid="stVerticalBlockBorderWrapper"] {
-        background: rgba(245, 239, 230, 0.94) !important;
-        border: 1px solid rgba(201, 164, 92, 0.65) !important;
+        background: rgba(245, 239, 230, 0.98) !important;
+        border: 1px solid rgba(201, 164, 92, 0.72) !important;
         border-radius: 12px !important;
         box-shadow: 0 8px 24px rgba(15, 10, 6, 0.28), inset 0 0 0 1px rgba(201, 164, 92, 0.22) !important;
-        color: #2C1E16 !important;
+        color: #231710 !important;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlockBorderWrapper"] {
+        background: #FBF8F3 !important;
+        border: 1px solid rgba(184, 134, 59, 0.45) !important;
+        box-shadow: 0 3px 10px rgba(15, 10, 6, 0.08) !important;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"] code {
+        background-color: #E8DEC8 !important;
+        color: #231710 !important;
+        border-radius: 4px !important;
+        padding: 0.1rem 0.35rem !important;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"] .da-badge-excel,
+    [data-testid="stVerticalBlockBorderWrapper"] .da-badge-excel *,
+    [data-testid="stVerticalBlockBorderWrapper"] .da-badge-synth,
+    [data-testid="stVerticalBlockBorderWrapper"] .da-badge-synth * {
+        color: #FFFFFF !important;
+    }
+
+    .char-rank-box {
+        background: #F5EFE6 !important;
+        border: 2px solid #C8A252;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        padding: 10px 18px;
+        margin-bottom: 10px;
+        display: inline-block;
+        color: #231710 !important;
+        font-family: 'Mali', sans-serif !important;
+        font-weight: 700;
+        font-size: 1.45rem;
     }
 
     [data-testid="stExpander"] summary,
@@ -214,10 +285,18 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
     }
 
     [data-testid="stExpander"] p,
+    [data-testid="stExpander"] span,
+    [data-testid="stExpander"] div,
+    [data-testid="stExpander"] em,
+    [data-testid="stExpander"] strong,
     [data-testid="stExpander"] li,
     [data-testid="stExpander"] label,
     [data-testid="stExpander"] .stMarkdown,
     [data-testid="stVerticalBlockBorderWrapper"] p,
+    [data-testid="stVerticalBlockBorderWrapper"] span,
+    [data-testid="stVerticalBlockBorderWrapper"] div,
+    [data-testid="stVerticalBlockBorderWrapper"] em,
+    [data-testid="stVerticalBlockBorderWrapper"] strong,
     [data-testid="stVerticalBlockBorderWrapper"] li,
     [data-testid="stVerticalBlockBorderWrapper"] label,
     [data-testid="stVerticalBlockBorderWrapper"] h1,
@@ -226,7 +305,7 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
     [data-testid="stVerticalBlockBorderWrapper"] h4,
     [data-testid="stVerticalBlockBorderWrapper"] .da-heading,
     [data-testid="stVerticalBlockBorderWrapper"] .da-muted {
-        color: #2C1E16 !important;
+        color: #231710 !important;
     }
 
     [data-testid="stVerticalBlockBorderWrapper"] .da-muted,
@@ -256,16 +335,25 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
         color: #4A3728 !important;
     }
 
-    .da-mode-banner {
+    .da-mode-banner,
+    .da-mode-banner * {
         background: rgba(245, 239, 230, 0.94) !important;
         border: 1px solid rgba(201, 164, 92, 0.65) !important;
-        color: #2C1E16 !important;
+        color: #231710 !important;
     }
 
     .stMarkdown blockquote {
-        background: rgba(245, 239, 230, 0.92) !important;
+        background: rgba(245, 239, 230, 0.96) !important;
         border-left: 3px solid #B8863B !important;
-        color: #2C1E16 !important;
+        color: #231710 !important;
+    }
+
+    .stMarkdown blockquote p,
+    .stMarkdown blockquote span,
+    .stMarkdown blockquote div,
+    .stMarkdown blockquote em,
+    .stMarkdown blockquote strong {
+        color: #231710 !important;
     }
 
     .da-guardrail-box {
@@ -341,10 +429,80 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
     .twinkle-star.ts-16 { top: 79%; left: 68%; animation-duration: 3.8s; animation-delay: -0.7s; }
     .twinkle-star.ts-17 { top: 84%; left: 84%; animation-duration: 4.9s; animation-delay: -2.4s; }
     .twinkle-star.ts-18 { top: 26%; left: 28%; animation-duration: 4.4s; animation-delay: -1.9s; }
+
+    /* --- Glowing Golden Vine & Floral Filigree Overlay (Main App Only) --- */
+    .da-vine-overlay {
+        position: fixed;
+        bottom: 0;
+        width: 320px;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 1 !important;
+        background-repeat: no-repeat;
+        background-position: right bottom;
+        background-size: contain;
+        filter: drop-shadow(0 0 10px rgba(230, 194, 122, 0.75));
+        backface-visibility: hidden;
+        will-change: clip-path, opacity;
+        contain: layout style paint;
+        animation: vineGrowAndFade 42s ease-in-out 0s infinite;
+    }
+
+    .da-vine-right {
+        right: 0;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .da-vine-left {
+        left: 18rem;
+        transform: scaleX(-1) translate3d(0, 0, 0);
+    }
+
+    @keyframes vineGrowAndFade {
+        0%   { clip-path: inset(100% 0 0 0); opacity: 0; }
+        2%   { clip-path: inset(100% 0 0 0); opacity: 0.75; }
+        15%  { clip-path: inset(0 0 0 0);    opacity: 0.8; }
+        22%  { clip-path: inset(0 0 0 0);    opacity: 0.8; }
+        29%  { clip-path: inset(0 0 0 0);    opacity: 0; }
+        30%  { clip-path: inset(100% 0 0 0); opacity: 0; }
+        100% { clip-path: inset(100% 0 0 0); opacity: 0; }
+    }
     """
 
+    mali_fonts_css = load_mali_fonts_css()
     st.html(
-        f"<style>\n{root_vars_css}\n{base_css}\n{parchment_and_sparkles_css}\n{intro_scoped_css}\n</style>"
+        f"<style>\n{mali_fonts_css}\n{root_vars_css}\n{base_css}\n{parchment_and_sparkles_css}\n{intro_scoped_css}\n</style>"
+    )
+
+
+def build_vine_filigree_html() -> str:
+    """Build full-height glowing golden floral vine overlay as a CSS data-URI SVG."""
+    svg = (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 1000' fill='none'>"
+        "<path d='M270 1000 C240 880, 190 820, 210 700 C230 580, 140 500, 185 370 C225 250, 150 150, 210 20' "
+        "stroke='%23C8A252' stroke-width='3' stroke-linecap='round'/>"
+        "<path d='M270 1000 C295 860, 250 760, 275 630 C295 510, 235 420, 265 280 C290 170, 240 90, 270 10' "
+        "stroke='%23E6C27A' stroke-width='1.8' stroke-dasharray='4 6' stroke-linecap='round'/>"
+        "<path d='M218 820 C170 795, 155 745, 185 715 C205 745, 220 785, 218 820 Z' "
+        "fill='%23E6C27A' fill-opacity='0.32' stroke='%23E6C27A' stroke-width='1.5'/>"
+        "<path d='M205 640 C255 620, 290 570, 265 535 C235 555, 210 595, 205 640 Z' "
+        "fill='%23C8A252' fill-opacity='0.30' stroke='%23E6C27A' stroke-width='1.5'/>"
+        "<path d='M178 460 C130 430, 120 380, 150 350 C170 385, 182 425, 178 460 Z' "
+        "fill='%23E6C27A' fill-opacity='0.32' stroke='%23E6C27A' stroke-width='1.5'/>"
+        "<path d='M195 260 C245 240, 275 190, 250 155 C220 175, 198 215, 195 260 Z' "
+        "fill='%23C8A252' fill-opacity='0.30' stroke='%23E6C27A' stroke-width='1.5'/>"
+        "<circle cx='210' cy='700' r='8' fill='%23E6C27A' fill-opacity='0.85'/>"
+        "<circle cx='185' cy='370' r='8' fill='%23E6C27A' fill-opacity='0.85'/>"
+        "<circle cx='210' cy='100' r='7' fill='%23FFF6D6' fill-opacity='0.9'/>"
+        "<circle cx='245' cy='900' r='3.5' fill='%23FFF6D6'/>"
+        "<circle cx='195' cy='540' r='3.5' fill='%23E6C27A'/>"
+        "<circle cx='235' cy='210' r='3.5' fill='%23FFF6D6'/>"
+        "</svg>"
+    )
+    bg_style = f'background-image: url(&quot;data:image/svg+xml;utf8,{svg}&quot;);'
+    return (
+        f'<div class="da-vine-overlay da-vine-left" style="{bg_style}" aria-hidden="true"></div>'
+        f'<div class="da-vine-overlay da-vine-right" style="{bg_style}" aria-hidden="true"></div>'
     )
 
 
@@ -370,6 +528,7 @@ def render_intro_screen(media_uris: dict[str, str]) -> None:
     intro_video_uri = media_uris.get("intro_bg", "")
     quill_uri = media_uris.get("icon_quill", "")
     stardust_html = build_ambient_stardust_html()
+    vine_html = build_vine_filigree_html()
 
     st.html(
         f"""
@@ -765,7 +924,7 @@ def render_named_characters_section(named_characters: list[dict[str, Any]]) -> N
         return
 
     st.caption(
-        "ตัวละครกลุ่มนี้ถูกสกัดชื่อจริง (ตัดคำนำหน้าอัตโนมัติ) และส่งเข้า **ตัวกรองเสียงชน 3 ชั้น "
+        "ตัวละครกลุ่มนี้ถูกสกัดชื่อจริง (ตัดคำนำหน้าอัตโนมัติ) และส่งเข้า **ตัวกรองเสียงซ้ำกัน 3 ชั้น "
         "(3-Layer Sound Clash Filter: Soundex udom83 + พยางค์แรก + พยางค์สุดท้าย)** โดยอัตโนมัติ"
     )
     cols = st.columns(min(len(named_characters), 3))
@@ -779,7 +938,7 @@ def render_named_characters_section(named_characters: list[dict[str, Any]]) -> N
                 st.markdown(f"#### 🏷️ {name}")
                 st.html(
                     '<span class="da-badge da-badge-gold">'
-                    '🛡️ ส่งเข้าตัวกรองเสียงชนอัตโนมัติ'
+                    '🛡️ ส่งเข้าตัวกรองเสียงซ้ำกันอัตโนมัติ'
                     '</span>'
                 )
                 st.markdown(f"**บทบาท:** {role}")
@@ -817,7 +976,10 @@ def render_character_naming_result(
     with st.container(border=True):
         header_cols = st.columns([3, 2])
         with header_cols[0]:
-            st.markdown(f"### ✦ ลำดับที่ {step_idx}: {label}")
+            st.markdown(
+                f'<div class="char-rank-box">✦ ลำดับที่ {step_idx}: {html.escape(str(label))}</div>',
+                unsafe_allow_html=True,
+            )
             st.markdown(f"**คำค้นความหมาย RAG (`rag_search_query`):** `{query_used}`")
         with header_cols[1]:
             if is_refused:
@@ -831,7 +993,7 @@ def render_character_naming_result(
                 safe_sel = html.escape(str(selected_top1))
                 st.html(
                     f'<span class="da-badge da-badge-gold">'
-                    f'✦ ชื่ออันดับ #1 ที่ล็อกกันเสียงชน: <strong>{safe_sel}</strong>'
+                    f'✦ ชื่ออันดับ #1 ที่ล็อกกันเสียงซ้ำกัน: <strong>{safe_sel}</strong>'
                     f'</span>'
                 )
             if max_cos is not None:
@@ -841,7 +1003,7 @@ def render_character_naming_result(
                 )
 
         st.caption(
-            "**รายชื่อในตัวกรองเสียงชนก่อนตั้งชื่อตัวนี้ (`existing_character_names`):** "
+            "**รายชื่อในตัวกรองเสียงซ้ำกันก่อนตั้งชื่อตัวนี้:** "
             + (", ".join(f"`{n}`" for n in existing_before) if existing_before else "*(ไม่มี)*")
         )
 
@@ -865,7 +1027,7 @@ def render_character_naming_result(
                     </div>
                     <p class="da-guardrail-msg">{html.escape(str(guardrail_msg))}</p>
                     <ul class="da-guardrail-meta">
-                        <li><strong>คำค้นที่สกัดได้ตามจริง (Anti-Whitewashing):</strong> <code>{html.escape(str(query_used))}</code></li>
+                        <li><strong>คำค้นที่สกัดได้ตามจริง:</strong> <code>{html.escape(str(query_used))}</code></li>
                         <li><strong>ค่าความคล้ายสูงสุด (max_raw_cosine):</strong> <code>{cos_str}</code> &lt; เกณฑ์ขั้นต่ำ <code>{thresh_str}</code></li>
                         <li><strong>จำนวนการเรียก LLM ในขั้นตั้งชื่อ:</strong> <code>{llm_used}</code> ครั้ง (ประหยัดโควตาและป้องกันการฝืนตั้งชื่อมงคลให้ตัวละครด้านลบ/นอกขอบเขตคลัง)</li>
                     </ul>
@@ -906,11 +1068,11 @@ def render_character_naming_result(
                     <div class="da-col-heading">
                         <span class="da-col-heading-left">
                             <img class="da-icon da-icon-section" src="{icon_search_uri}" alt="Search Corpus">
-                            <span>(a) ชื่อตรงจากคลัง Excel</span>
+                            <span>(a) ชื่อตรงจากคลังข้อมูล</span>
                         </span>
                         <span class="da-badge da-badge-excel">
-                            <img class="da-icon da-icon-badge" src="{icon_search_uri}" alt="Excel">
-                            ชื่อตรงจากคลัง Excel
+                            <img class="da-icon da-icon-badge" src="{icon_search_uri}" alt="Search">
+                            ชื่อตรงจากคลังข้อมูล
                         </span>
                     </div>
                     """
@@ -929,8 +1091,8 @@ def render_character_naming_result(
                             f'    #{rank_i} {html.escape(str(rec.get("name", "-")))}'
                             f'  </span>'
                             f'  <span class="da-badge da-badge-excel">'
-                            f'    <img class="da-icon da-icon-badge" src="{icon_search_uri}" alt="Excel">'
-                            f'    ชื่อตรงจากคลัง Excel'
+                            f'    <img class="da-icon da-icon-badge" src="{icon_search_uri}" alt="Search">'
+                            f'    ชื่อตรงจากคลังข้อมูล'
                             f'  </span>'
                             f'</div>'
                         )
@@ -953,18 +1115,18 @@ def render_character_naming_result(
                     <div class="da-col-heading">
                         <span class="da-col-heading-left">
                             <img class="da-icon da-icon-section" src="{icon_quill_uri}" alt="Quill Synthesis">
-                            <span>(b) ชื่อผสมหน่วยคำใหม่</span>
+                            <span>(b) ชื่อที่ผสมใหม่</span>
                         </span>
                         <span class="da-badge da-badge-synth">
                             <img class="da-icon da-icon-badge" src="{icon_quill_uri}" alt="Synthesized">
-                            ชื่อผสมหน่วยคำใหม่
+                            ชื่อที่ผสมใหม่
                         </span>
                     </div>
                     """
                 )
                 if not filtered_synth:
                     st.warning(
-                        f"ไม่มีชื่อผสมหน่วยคำใหม่ในช่วง {min_syllables}–{max_syllables} พยางค์สำหรับผลลัพธ์ชุดนี้"
+                        f"ไม่มีชื่อที่ผสมใหม่ในช่วง {min_syllables}–{max_syllables} พยางค์สำหรับผลลัพธ์ชุดนี้"
                     )
                 for rank_i, syn in enumerate(filtered_synth, start=1):
                     breakdown = syn.get("morpheme_breakdown") or []
@@ -982,7 +1144,7 @@ def render_character_naming_result(
                             f'  </span>'
                             f'  <span class="da-badge da-badge-synth">'
                             f'    <img class="da-icon da-icon-badge" src="{icon_quill_uri}" alt="Synthesized">'
-                            f'    ชื่อผสมหน่วยคำใหม่'
+                            f'    ชื่อที่ผสมใหม่'
                             f'  </span>'
                             f'</div>'
                         )
@@ -1020,14 +1182,14 @@ def render_character_naming_result(
         total_clashes = len(retrieval_clashes) + len(synth_clashes)
 
         with st.expander(
-            f"🔇 รายการชื่อที่ถูกตัดออกเพราะเสียงชน (Sound Clash Rejected Log) — {total_clashes} รายการ"
+            f"🔇 รายการชื่อที่ถูกตัดออกเพราะเสียงซ้ำกัน — {total_clashes} รายการ"
         ):
             if total_clashes == 0:
-                st.info("ไม่มีชื่อที่ถูกตัดออกเพราะเสียงชนในรอบของตัวละครนี้")
+                st.info("ไม่มีชื่อที่ถูกตัดออกเพราะเสียงซ้ำกันในรอบของตัวละครนี้")
             else:
                 if retrieval_clashes:
                     st.markdown(
-                        f"**1) ชื่อจากคลังที่ถูกตัวกรองเสียงชน 3 ชั้นคัดออกก่อนส่งให้ LLM ({len(retrieval_clashes)} รายการ):**"
+                        f"**1) ชื่อจากคลังที่ถูกตัวกรองเสียงซ้ำกัน 3 ชั้นคัดออกก่อนส่งให้ระบบ ({len(retrieval_clashes)} รายการ):**"
                     )
                     clash_rows = [
                         {
@@ -1035,7 +1197,7 @@ def render_character_naming_result(
                             "ชื่อที่ถูกตัดออก": item.get("name", "-"),
                             "คำอ่าน": item.get("pronunciation", "-"),
                             "Soundex": item.get("soundex", "-"),
-                            "เหตุผลที่เสียงชน (3-Layer Check)": item.get("reason", "-"),
+                            "เหตุผลที่เสียงซ้ำกัน": item.get("reason", "-"),
                         }
                         for item in retrieval_clashes
                     ]
@@ -1043,7 +1205,7 @@ def render_character_naming_result(
 
                 if synth_clashes:
                     st.markdown(
-                        f"**2) ชื่อผสมใหม่จาก LLM ที่ถูก 5-Gate Validator คัดออก ({len(synth_clashes)} รายการ):**"
+                        f"**2) ชื่อผสมใหม่ที่ถูกคัดออก ({len(synth_clashes)} รายการ):**"
                     )
                     synth_rows = [
                         {
@@ -1079,7 +1241,7 @@ def render_register_badge(story_text: str) -> None:
         <div style="background: rgba(34, 24, 18, 0.85); border: 1px solid rgba(212, 175, 55, 0.45);
                     border-left: 4px solid #D4AF37; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.5rem 0 1rem 0;">
             <div style="color: #F3D98B; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem;">
-                📜 สัญญาณระดับภาษาและยุคสมัยที่ตรวจพบ (Pure-Python Lexicon)
+                📜 สัญญาณระดับภาษาและยุคสมัยที่ตรวจพบ
             </div>
             <div style="color: #E8DEC8; font-size: 0.88rem; line-height: 1.55;">
                 <b>ระดับภาษาหลัก:</b> {reg} &nbsp;|&nbsp;
@@ -1154,9 +1316,9 @@ def render_tab1_story_and_naming(
             str(NAMING_ROLE_PATH if is_role_mode else NAMING_NOROLE_PATH)
         )
 
-        st.subheader("เนื้อเรื่องนิยายตัวอย่าง (`data/test_story.txt`)")
+        st.subheader("เนื้อเรื่องนิยายตัวอย่าง")
         st.text_area(
-            "เนื้อเรื่องนิยาย (โหลดอัตโนมัติในโหมดพื้นฐาน — สลับเป็นโหมดขั้นสูงที่แถบซ้ายเพื่อวางนิยายเรื่องใหม่)",
+            "เนื้อเรื่องนิยาย (โหลดอัตโนมัติในตัวอย่างการใช้งาน — สลับเป็นเริ่มวางนิยายของคุณที่แถบซ้ายเพื่อวางนิยายเรื่องใหม่)",
             value=demo_story_text,
             height=210,
             disabled=True,
@@ -1200,7 +1362,7 @@ def render_tab1_story_and_naming(
                     if is_neg:
                         st.html(
                             '<span class="da-badge" style="background:#3D2B1F;border:1px solid #E09F3E;color:#F2BE68;">'
-                            '⚠️ บุคลิกด้านลบ (Anti-Whitewashing)'
+                            '⚠️ คลังข้อมูลไม่มีข้อมูล'
                             '</span>'
                         )
                     else:
@@ -1225,14 +1387,14 @@ def render_tab1_story_and_naming(
                     for t in traits:
                         st.markdown(f"- {t}")
                 with detail_cols[1]:
-                    st.markdown("**คำพูด / ข้อความอ้างอิงจากเนื้อเรื่อง (`evidence_quotes`):**")
+                    st.markdown("**คำพูด / ข้อความอ้างอิงจากเนื้อเรื่อง:**")
                     for q in quotes:
                         st.markdown(f'> *"{q}"*')
 
                 if is_role_mode:
                     matched_hint = match_role_hint_for_character(uc, role_hints_used)
                     st.text_input(
-                        f"Role Hint ของผู้เขียนสำหรับ '{label}' (ในโหมดพื้นฐานแสดงค่าจากตัวอย่าง — สลับเป็นโหมดขั้นสูงเพื่อแก้และรันใหม่)",
+                        f"คำแนะนำบทบาทสำหรับ '{label}' (ในตัวอย่างการใช้งานแสดงค่าจากตัวอย่าง — สลับเป็นเริ่มวางนิยายของคุณเพื่อแก้และรันใหม่)",
                         value=matched_hint,
                         key=f"demo_role_hint_{idx}",
                     )
@@ -1240,7 +1402,7 @@ def render_tab1_story_and_naming(
                 st.caption(f"**RAG Search Query ที่สกัดได้:** `{uc.get('rag_search_query', '-')}`")
 
         st.divider()
-        st.subheader("3) พิธีคัดเลือกและเฉลยชื่อตัวละคร (Sequential Clash-Free Naming)")
+        st.subheader("3) พิธีคัดเลือกและเฉลยชื่อตัวละคร")
 
         selected_entries = [
             step_entry
@@ -1342,7 +1504,7 @@ def render_tab1_story_and_naming(
     initial_hints_raw = ""
     if is_role_mode:
         with st.expander(
-            "📝 ระบุ Role Hints เบื้องต้นก่อนสกัดตัวละคร (ไม่บังคับ — สามารถกรอกหรือแก้รายตัวละครด้านล่างหลังขั้นที่ 1 ได้)"
+            "📝 ระบุคำแนะนำบทบาทเบื้องต้นก่อนสกัดตัวละคร (ไม่บังคับ — สามารถกรอกหรือแก้รายตัวละครด้านล่างหลังขั้นที่ 1 ได้)"
         ):
             initial_hints_raw = st.text_area(
                 "ระบุในรูปแบบ 'คำเรียกตัวละคร: บทบาทและโทนที่ต้องการ' (บรรทัดละ 1 ตัวละคร)",
@@ -1351,7 +1513,7 @@ def render_tab1_story_and_naming(
                 key="live_initial_role_hints",
             )
 
-    if st.button("🔍 ขั้นที่ 1: วิเคราะห์เนื้อเรื่องและสกัดตัวละคร (Entity Resolution)", type="primary"):
+    if st.button("🔍 ขั้นที่ 1: วิเคราะห์เนื้อเรื่องและสกัดตัวละคร", type="primary"):
         if not api_key_candidates:
             st.error(
                 "ไม่พบ Gemini API Key กรุณาตั้งค่าใน .env / st.secrets หรือกรอกในเมนู '⚙️ ตั้งค่าขั้นสูง (API Key สำรอง)' ที่แถบซ้าย"
@@ -1404,7 +1566,7 @@ def render_tab1_story_and_naming(
     render_named_characters_section(live_analysis.get("named_characters", []))
 
     st.divider()
-    st.subheader("2) ตัวละครหลักที่ยังไม่มีชื่อ — เลือกตัวละครและปรับ Role Hint")
+    st.subheader("2) ตัวละครหลักที่ยังไม่มีชื่อ — เลือกตัวละครและปรับคำแนะนำบทบาท")
 
     unnamed_list: list[dict[str, Any]] = live_analysis.get("unnamed_characters", [])
     if not unnamed_list:
@@ -1434,7 +1596,7 @@ def render_tab1_story_and_naming(
                 if is_neg:
                     st.html(
                         '<span class="da-badge" style="background:#3D2B1F;border:1px solid #E09F3E;color:#F2BE68;">'
-                        '⚠️ บุคลิกด้านลบ (Anti-Whitewashing)'
+                        '⚠️ คลังข้อมูลไม่มีข้อมูล'
                         '</span>'
                     )
                 else:
@@ -1468,7 +1630,7 @@ def render_tab1_story_and_naming(
                     uc, st.session_state.get("live_applied_role_hints")
                 )
                 hint_val = st.text_input(
-                    f"Role Hint ของผู้เขียนสำหรับ '{label}' (ระบุบทบาท/โทนที่ต้องการเน้น)",
+                    f"คำแนะนำบทบาทสำหรับ '{label}' (ระบุบทบาท/โทนที่ต้องการเน้น)",
                     value=default_hint,
                     placeholder="เช่น นางเอกผู้สง่างาม ซื่อตรง เด็ดขาด / ตัวร้ายเจ้าเล่ห์ เอาเปรียบ",
                     key=f"live_hint_{idx}_{label}",
@@ -1483,7 +1645,7 @@ def render_tab1_story_and_naming(
     if is_role_mode:
         with action_cols[0]:
             reanalyze_clicked = st.button(
-                "🔄 อัปเดตคำค้น RAG ตาม Role Hint ที่กรอก",
+                "🔄 อัปเดตคำค้นหาชื่อตามคำแนะนำบทบาทที่กรอก",
                 disabled=not bool(edited_role_hints),
             )
     generate_col = action_cols[1] if is_role_mode else action_cols[0]
@@ -1498,14 +1660,14 @@ def render_tab1_story_and_naming(
         if not api_key_candidates:
             st.error("ไม่พบ Gemini API Key กรุณาตั้งค่าใน .env / st.secrets หรือกรอกคีย์สำรองที่แถบซ้าย")
         elif not edited_role_hints:
-            st.warning("กรุณากรอก Role Hint อย่างน้อย 1 ตัวละครก่อนกดอัปเดต")
+            st.warning("กรุณากรอกคำแนะนำบทบาทอย่างน้อย 1 ตัวละครก่อนกดอัปเดต")
         else:
             try:
                 story_for_analysis = (
                     (story_input or "").strip()
                     or st.session_state.get("live_analyzed_story_snapshot", "")
                 )
-                with st.spinner("กำลังวิเคราะห์ตัวละครและคำค้น RAG ใหม่พร้อม Role Hints..."):
+                with st.spinner("กำลังวิเคราะห์ตัวละครและคำค้นหาชื่อใหม่พร้อมคำแนะนำบทบาท..."):
                     updated_analysis, used_source, switched_backup = execute_with_key_fallback(
                         api_key_candidates,
                         lambda pipe: pipe.analyzer.analyze_text(
@@ -2056,35 +2218,35 @@ def main() -> None:
         app_mode_label = st.radio(
             "1. โหมดการทำงานของระบบ",
             options=[
-                "โหมดพื้นฐาน (ตัวอย่างพร้อมใช้งาน)",
-                "โหมดขั้นสูง (วางนิยายของคุณเอง)",
+                "ตัวอย่างการใช้งาน",
+                "เริ่มวางนิยายของคุณ",
             ],
             index=0,
         )
-        is_demo_mode = app_mode_label.startswith("โหมดพื้นฐาน")
+        is_demo_mode = app_mode_label == "ตัวอย่างการใช้งาน"
 
         st.divider()
         naming_mode_label = st.radio(
             "2. โหมดตั้งชื่อตัวละคร",
             options=[
-                "ไม่ระบุบทบาท (No-Role)",
-                "ระบุบทบาท (Role-Specified)",
+                "ไม่ระบุบทบาท",
+                "ระบุบทบาท",
             ],
             index=1,
         )
         naming_mode = (
-            "role_specified" if "Role-Specified" in naming_mode_label else "no_role"
+            "role_specified" if naming_mode_label == "ระบุบทบาท" else "no_role"
         )
 
         st.divider()
         min_syl, max_syl = st.slider(
-            "3. ช่วงจำนวนพยางค์ (min_syllables – max_syllables)",
+            "3. ช่วงจำนวนพยางค์",
             min_value=1,
             max_value=6,
             value=(2, 4),
             step=1,
         )
-        st.caption(f"กำหนดช่วงพยางค์ปัจจุบัน: `min_syllables = {min_syl}`, `max_syllables = {max_syl}`")
+        st.caption(f"กำหนดช่วงพยางค์ปัจจุบัน: {min_syl} – {max_syl} พยางค์")
 
         st.divider()
         with st.expander("⚙️ ตั้งค่าขั้นสูง (API Key สำรอง)", expanded=False):
@@ -2102,34 +2264,34 @@ def main() -> None:
             elif len(api_key_candidates) == 1:
                 st.caption(f"🔑 พร้อมใช้งาน {api_key_candidates[0][1]}")
             else:
-                st.caption("⚠️ ยังไม่พบ API Key ในระบบ — กรุณากรอกคีย์ด้านบนสำหรับโหมดขั้นสูง")
+                st.caption("⚠️ ยังไม่พบ API Key ในระบบ — กรุณากรอกคีย์ด้านบนสำหรับโหมดเริ่มวางนิยายของคุณ")
 
     # ---------------- Main Hogwarts Library Header + Mode Description Banner ----------------
     quill_uri = media_uris.get("icon_quill", "")
     stardust_html = build_ambient_stardust_html()
+    vine_html = build_vine_filigree_html()
     mode_banner_html = (
         '<div class="da-mode-banner">'
-        '📖 <strong>โหมดพื้นฐาน:</strong> ทดลองดูผลการวิเคราะห์ตัวละครและการตั้งชื่อจากเรื่องสั้นตัวอย่างในคลังได้ทันที โหลดไว ไม่ต้องรอประมวลผล'
+        '📖 <strong>ตัวอย่างการใช้งาน:</strong> ทดลองดูผลการวิเคราะห์ตัวละครและการตั้งชื่อจากเรื่องสั้นตัวอย่างในคลังได้ทันที โหลดไว ไม่ต้องรอประมวลผล'
         '</div>'
         if is_demo_mode
         else '<div class="da-mode-banner" style="border-left-color:#E09F3E;">'
-        '✨ <strong>โหมดขั้นสูง:</strong> พิมพ์หรือวางเนื้อเรื่องนิยายของคุณเอง เพื่อให้ระบบวิเคราะห์ตัวละครและคัดสรรชื่อจากคลัง 1,125 ชื่อแบบเรียลไทม์'
+        '✨ <strong>เริ่มวางนิยายของคุณ:</strong> พิมพ์หรือวางเนื้อเรื่องนิยายของคุณเอง เพื่อให้ระบบวิเคราะห์ตัวละครและคัดสรรชื่อจากคลัง 1,125 ชื่อแบบเรียลไทม์'
         '</div>'
     )
     st.html(
         f"""
         {stardust_html}
+        {vine_html}
         <div class="da-library-header">
-            <div class="da-header-eyebrow">Hogwarts Library · Lexicon Scriptorium</div>
             <div class="da-header-title-row">
                 <img class="da-icon da-icon-header" src="{quill_uri}" alt="Quill">
                 <h1 class="da-header-title">
-                    ระบบวิเคราะห์นิยายและตั้งชื่อตัวละครไทยด้วย <span class="gold-hl">Hybrid RAG &amp; Morpheme Synthesis</span>
+                    ระบบวิเคราะห์นิยายและตั้งชื่อตัวละครไทย
                 </h1>
             </div>
             <p class="da-header-subtitle">
-                สกัดตัวละครอัตโนมัติ (Entity Resolution) · คัดกรองเสียงชน 3 ชั้น ·
-                อ้างอิงคลังชื่อจริงจากตำรา Excel 1,125 ชื่อ พร้อมเจียระไนชื่อผสมหน่วยคำใหม่ผ่าน 5-Gate Validator
+                สกัดตัวละครอัตโนมัติ · สกัดไม่ให้เสียงซ้ำกัน · อ้างอิงจากคลังชื่อ 1,125 ชื่อ พร้อมสร้างชื่อผสมใหม่ที่ไพเราะ
             </p>
         </div>
         {mode_banner_html}
@@ -2138,27 +2300,16 @@ def main() -> None:
 
     chunk_lookup = load_chunks_lookup()
 
-    # ---------------- Main Tabs ----------------
-    tab1, tab2 = st.tabs(
-        [
-            "✒️ วิเคราะห์นิยายและตั้งชื่อตัวละคร",
-            "🔎 หลักฐานเปรียบเทียบ (Baseline vs No-Role vs Role-Specified)",
-        ]
+    # ---------------- Main Content ----------------
+    render_tab1_story_and_naming(
+        is_demo_mode=is_demo_mode,
+        naming_mode=naming_mode,
+        min_syllables=min_syl,
+        max_syllables=max_syl,
+        api_key_candidates=api_key_candidates,
+        chunk_lookup=chunk_lookup,
+        media_uris=media_uris,
     )
-
-    with tab1:
-        render_tab1_story_and_naming(
-            is_demo_mode=is_demo_mode,
-            naming_mode=naming_mode,
-            min_syllables=min_syl,
-            max_syllables=max_syl,
-            api_key_candidates=api_key_candidates,
-            chunk_lookup=chunk_lookup,
-            media_uris=media_uris,
-        )
-
-    with tab2:
-        render_tab2_evaluation_evidence(media_uris)
 
 
 if __name__ == "__main__":
