@@ -441,31 +441,42 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
         background-repeat: no-repeat;
         background-position: right bottom;
         background-size: contain;
-        filter: drop-shadow(0 0 10px rgba(230, 194, 122, 0.75));
-        backface-visibility: hidden;
-        will-change: clip-path, opacity;
-        contain: layout style paint;
         animation: vineGrowAndFade 42s ease-in-out 0s infinite;
     }
 
     .da-vine-right {
         right: 0;
-        transform: translate3d(0, 0, 0);
     }
 
     .da-vine-left {
         left: 18rem;
-        transform: scaleX(-1) translate3d(0, 0, 0);
+        transform: scaleX(-1);
     }
 
     @keyframes vineGrowAndFade {
-        0%   { clip-path: inset(100% 0 0 0); opacity: 0; }
-        2%   { clip-path: inset(100% 0 0 0); opacity: 0.75; }
-        15%  { clip-path: inset(0 0 0 0);    opacity: 0.8; }
-        22%  { clip-path: inset(0 0 0 0);    opacity: 0.8; }
-        29%  { clip-path: inset(0 0 0 0);    opacity: 0; }
-        30%  { clip-path: inset(100% 0 0 0); opacity: 0; }
-        100% { clip-path: inset(100% 0 0 0); opacity: 0; }
+        0%   { opacity: 0.8; }
+        22%  { opacity: 0.8; }
+        29%  { opacity: 0; }
+        100% { opacity: 0; }
+    }
+
+    @media (max-width: 1180px) {
+        .da-vine-left,
+        .da-vine-right {
+            display: none !important;
+        }
+    }
+
+    @media (max-width: 900px) {
+        [data-testid="stHorizontalBlock"] {
+            flex-direction: column !important;
+            gap: 0.75rem !important;
+        }
+        [data-testid="stColumn"] {
+            width: 100% !important;
+            flex: 1 1 100% !important;
+            min-width: 0 !important;
+        }
     }
     """
 
@@ -1381,7 +1392,7 @@ def render_tab1_story_and_naming(
                     + (", ".join(f"`{a}`" for a in aliases) if aliases else "-")
                 )
 
-                detail_cols = st.columns(2)
+                detail_cols = st.columns([1, 1])
                 with detail_cols[0]:
                     st.markdown("**จุดเด่น / บุคลิกนิสัย (`traits`):**")
                     for t in traits:
@@ -1615,7 +1626,7 @@ def render_tab1_story_and_naming(
                 + (", ".join(f"`{a}`" for a in aliases) if aliases else "-")
             )
 
-            detail_cols = st.columns(2)
+            detail_cols = st.columns([1, 1])
             with detail_cols[0]:
                 st.markdown("**จุดเด่น / บุคลิกนิสัย (`traits`):**")
                 for t in traits:
