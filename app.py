@@ -441,7 +441,7 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
         background-repeat: no-repeat;
         background-position: right bottom;
         background-size: contain;
-        animation: vineGrowAndFade 42s ease-in-out 0s infinite;
+        animation: vineGrowAndFade 42s ease-out 0s infinite;
     }
 
     .da-vine-right {
@@ -454,10 +454,13 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
     }
 
     @keyframes vineGrowAndFade {
-        0%   { opacity: 0.8; }
-        22%  { opacity: 0.8; }
-        29%  { opacity: 0; }
-        100% { opacity: 0; }
+        0%   { clip-path: inset(100% 0 0 0); opacity: 0; }
+        2%   { clip-path: inset(92% 0 0 0);  opacity: 0.75; }
+        16%  { clip-path: inset(0 0 0 0);    opacity: 0.85; }
+        22%  { clip-path: inset(0 0 0 0);    opacity: 0.85; }
+        29%  { clip-path: inset(0 0 0 0);    opacity: 0; }
+        30%  { clip-path: inset(100% 0 0 0); opacity: 0; }
+        100% { clip-path: inset(100% 0 0 0); opacity: 0; }
     }
 
     @media (max-width: 1180px) {
