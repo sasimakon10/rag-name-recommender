@@ -451,15 +451,7 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
     .da-vine-left {
         left: 0;
         transform: scaleX(-1);
-        transition: left 0.3s ease;
-    }
-
-    body:has([data-testid="stSidebar"][aria-expanded="true"]) .da-vine-left {
-        left: 21rem;
-    }
-
-    body:has([data-testid="stSidebar"][aria-expanded="false"]) .da-vine-left {
-        left: 0;
+        transition: left 0.15s ease;
     }
 
     @keyframes vineGrowAndFade {
@@ -470,6 +462,38 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
         29%  { clip-path: inset(0 0 0 0);    opacity: 0; }
         30%  { clip-path: inset(100% 0 0 0); opacity: 0; }
         100% { clip-path: inset(100% 0 0 0); opacity: 0; }
+    }
+
+    /* --- Main Area Captions & TextArea Labels (Beige Card + Dark Text) --- */
+    [data-testid="stMain"] [data-testid="stCaptionContainer"],
+    [data-testid="stMain"] [data-testid="stTextArea"] label[data-testid="stWidgetLabel"] {
+        background-color: #f3ead8 !important;
+        border: 1px solid #c5a87a !important;
+        border-radius: 8px !important;
+        padding: 8px 14px !important;
+        margin: 6px 0 12px 0 !important;
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    [data-testid="stMain"] [data-testid="stCaptionContainer"] p,
+    [data-testid="stMain"] [data-testid="stCaptionContainer"] span,
+    [data-testid="stMain"] [data-testid="stCaptionContainer"] strong,
+    [data-testid="stMain"] [data-testid="stCaptionContainer"] div,
+    [data-testid="stMain"] [data-testid="stTextArea"] label[data-testid="stWidgetLabel"] p,
+    [data-testid="stMain"] [data-testid="stTextArea"] label[data-testid="stWidgetLabel"] span,
+    [data-testid="stMain"] [data-testid="stTextArea"] label[data-testid="stWidgetLabel"] strong,
+    [data-testid="stMain"] [data-testid="stTextArea"] label[data-testid="stWidgetLabel"] div {
+        color: #2b1e16 !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stCaptionContainer"] code,
+    [data-testid="stMain"] [data-testid="stTextArea"] label[data-testid="stWidgetLabel"] code {
+        background-color: #3a2a20 !important;
+        color: #f7f0e2 !important;
+        padding: 2px 8px !important;
+        border-radius: 5px !important;
     }
 
     @media (max-width: 1180px) {
@@ -552,6 +576,33 @@ def render_intro_screen(media_uris: dict[str, str]) -> None:
     quill_uri = media_uris.get("icon_quill", "")
     stardust_html = build_ambient_stardust_html()
     vine_html = build_vine_filigree_html()
+    import streamlit.components.v1 as _st_components
+
+    _st_components.html(
+        """
+        <script>
+        (function() {
+            const doc = window.parent.document;
+            function updateVineLeft() {
+                const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+                const vineLeft = doc.querySelector('.da-vine-left');
+                if (mainEl && vineLeft) {
+                    const rect = mainEl.getBoundingClientRect();
+                    vineLeft.style.left = Math.max(0, rect.left) + 'px';
+                }
+            }
+            updateVineLeft();
+            const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+            if (mainEl && typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(updateVineLeft);
+                ro.observe(mainEl);
+            }
+            window.parent.addEventListener('resize', updateVineLeft);
+        })();
+        </script>
+        """,
+        height=0,
+    )
 
     st.html(
         f"""
@@ -1422,7 +1473,7 @@ def render_tab1_story_and_naming(
                         key=f"demo_role_hint_{idx}",
                     )
 
-                st.caption(f"**RAG Search Query ที่สกัดได้:** `{uc.get('rag_search_query', '-')}`")
+                st.caption(f"**คำสำคัญที่ใช้ค้นหาในคลังชื่อ:** `{uc.get('rag_search_query', '-')}`")
 
         st.divider()
         st.subheader("3) พิธีคัดเลือกและเฉลยชื่อตัวละคร")
@@ -2293,6 +2344,33 @@ def main() -> None:
     quill_uri = media_uris.get("icon_quill", "")
     stardust_html = build_ambient_stardust_html()
     vine_html = build_vine_filigree_html()
+    import streamlit.components.v1 as _st_components
+
+    _st_components.html(
+        """
+        <script>
+        (function() {
+            const doc = window.parent.document;
+            function updateVineLeft() {
+                const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+                const vineLeft = doc.querySelector('.da-vine-left');
+                if (mainEl && vineLeft) {
+                    const rect = mainEl.getBoundingClientRect();
+                    vineLeft.style.left = Math.max(0, rect.left) + 'px';
+                }
+            }
+            updateVineLeft();
+            const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+            if (mainEl && typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(updateVineLeft);
+                ro.observe(mainEl);
+            }
+            window.parent.addEventListener('resize', updateVineLeft);
+        })();
+        </script>
+        """,
+        height=0,
+    )
     mode_banner_html = (
         '<div class="da-mode-banner">'
         '📖 <strong>ตัวอย่างการใช้งาน:</strong> ทดลองดูผลการวิเคราะห์ตัวละครและการตั้งชื่อจากเรื่องสั้นตัวอย่างในคลังได้ทันที โหลดไว ไม่ต้องรอประมวลผล'
