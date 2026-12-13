@@ -449,8 +449,17 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
     }
 
     .da-vine-left {
-        left: 18rem;
+        left: 0;
         transform: scaleX(-1);
+        transition: left 0.3s ease;
+    }
+
+    body:has([data-testid="stSidebar"][aria-expanded="true"]) .da-vine-left {
+        left: 21rem;
+    }
+
+    body:has([data-testid="stSidebar"][aria-expanded="false"]) .da-vine-left {
+        left: 0;
     }
 
     @keyframes vineGrowAndFade {
