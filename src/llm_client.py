@@ -27,10 +27,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 PRIMARY_LLM_MODEL = "gemini-3.5-flash"
 FALLBACK_LLM_MODEL = "gemini-3.5-flash-lite"
-DEFAULT_API_SLEEP_SECONDS = 3.0
+DEFAULT_API_SLEEP_SECONDS = 0.5
 DEFAULT_MAX_RETRIES = 2
 DEFAULT_BASE_BACKOFF_SECONDS = 4.0
-DEFAULT_HTTP_TIMEOUT_MS = 90_000
+DEFAULT_HTTP_TIMEOUT_MS = 20_000
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
 
@@ -96,7 +96,7 @@ def reset_global_api_stats() -> None:
 
 
 def wait_before_api_call(sleep_seconds: float = DEFAULT_API_SLEEP_SECONDS) -> None:
-    """Sleep `time.sleep(3)` between consecutive Gemini API calls to prevent rate limits."""
+    """Sleep briefly between consecutive Gemini API calls to prevent rate limits."""
     if _GLOBAL_STATS.has_made_any_api_call and sleep_seconds > 0:
         time.sleep(sleep_seconds)
 
@@ -263,7 +263,6 @@ class GeminiLLMClient:
         }
         if system_instruction:
             config_kwargs["system_instruction"] = system_instruction
-        config = types.GenerateContentConfig(**config_kwargs)
 
         model_chain = build_model_fallback_chain(
             preferred_model=preferred_model or self.default_model,
@@ -292,6 +291,12 @@ class GeminiLLMClient:
                 )
 
                 try:
+                    call_config_kwargs = dict(config_kwargs)
+                    if "flash" in candidate_model.lower() and "lite" not in candidate_model.lower():
+                        call_config_kwargs["thinking_config"] = types.ThinkingConfig(
+                            thinking_budget=0
+                        )
+                    config = types.GenerateContentConfig(**call_config_kwargs)
                     t0 = time.monotonic()
                     print(
                         f"  [LLM] Calling {candidate_model} (attempt {retry_idx + 1}/{self.max_retries + 1})...",
@@ -304,7 +309,7 @@ class GeminiLLMClient:
                     )
                     elapsed = time.monotonic() - t0
                     print(
-                        f"  [LLM] {candidate_model} responded in {elapsed:.1f}s.",
+                        f"  [LLM] {candidate_model} responded in {elapsed:.2f}s.",
                         flush=True,
                     )
                     raw_text = response.text or ""
@@ -327,8 +332,13 @@ class GeminiLLMClient:
                         fallback_used=(model_idx > 0),
                     )
                 except Exception as exc:
+                    elapsed = time.monotonic() - t0
                     last_exc = exc
                     safe_msg = sanitize_error_text(str(exc), self._api_key)
+                    print(
+                        f"  [LLM] {candidate_model} failed after {elapsed:.2f}s: {safe_msg[:160]}",
+                        flush=True,
+                    )
 
                     # Rule 1: Never retry daily quota errors; auto-fallback only if quota is per-model
                     # and another un-exhausted model exists in model_chain, otherwise stop immediately.
@@ -350,7 +360,23 @@ class GeminiLLMClient:
                             f"Gemini daily quota exhausted ({candidate_model}): {safe_msg}"
                         ) from None
 
-                    # Rule 2: Retry with exponential backoff up to max_retries (2) on 503/429.
+                    # Rule 2: On 503/504/transient server error, immediately fallback if another model is available.
+                    if is_transient_503(exc):
+                        remaining_models = [
+                            m
+                            for m in model_chain[model_idx + 1 :]
+                            if m not in _DAILY_EXHAUSTED_MODELS
+                        ]
+                        if remaining_models:
+                            err_code = getattr(exc, "code", None) or "503/504"
+                            print(
+                                f"  [LLM] Transient error ({err_code}) on {candidate_model}; "
+                                f"auto-falling back immediately to {remaining_models[0]}...",
+                                flush=True,
+                            )
+                            break
+
+                    # Retry with exponential backoff up to max_retries (2) on 429 (or 503 if no fallback left).
                     if is_rate_limit_429(exc) or is_transient_503(exc):
                         if retry_idx < self.max_retries:
                             retries_used += 1

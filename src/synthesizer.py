@@ -140,6 +140,9 @@ class NameSynthesizer:
         top_existing: int,
         retrieved_chunks: list[dict[str, Any]],
         enable_synthesis: bool,
+        check_prefix: bool = True,
+        check_middle: bool = True,
+        check_suffix: bool = True,
     ) -> str:
         min_syl, max_syl = syllable_range
         gender_text = target_gender if target_gender else "ไม่จำกัดเพศ"
@@ -164,20 +167,37 @@ class NameSynthesizer:
                 prof = estimate_name_profile(
                     ex_name, name_lookup=self.retriever.name_lookup
                 )
+                pos_rules: list[str] = [f"ห้ามใช้ชื่อซ้ำตรงตัวกับ '{prof['name']}'"]
+                if check_prefix and prof["first_syllable"]:
+                    pos_rules.append(f"ห้ามขึ้นต้นด้วยพยางค์ '{prof['first_syllable']}'")
+                if check_suffix and prof["last_syllable"]:
+                    pos_rules.append(f"ห้ามลงท้ายด้วยพยางค์ '{prof['last_syllable']}'")
+                if check_middle and prof["soundex"]:
+                    pos_rules.append(f"soundex={prof['soundex']}")
                 avoid_lines.append(
-                    f"- {prof['name']} (คำอ่าน: {prof['pronunciation']}, "
-                    f"ห้ามขึ้นต้นด้วยพยางค์ '{prof['first_syllable']}', "
-                    f"ห้ามลงท้ายด้วยพยางค์ '{prof['last_syllable']}', "
-                    f"soundex={prof['soundex']})"
+                    f"- {prof['name']} (คำอ่าน: {prof['pronunciation']}, {', '.join(pos_rules)})"
                 )
             avoid_block = "\n".join(avoid_lines)
+
+        clash_positions: list[str] = []
+        if check_prefix:
+            clash_positions.append("พยางค์แรก")
+        if check_suffix:
+            clash_positions.append("พยางค์สุดท้าย")
+        if check_middle:
+            clash_positions.append("เสียงพ้องตาม soundex")
+        clash_instruction = (
+            f"ห้ามมี{' หรือ '.join(clash_positions)}ซ้ำกับตัวละครเดิมในเรื่อง"
+            if clash_positions
+            else "ห้ามใช้ชื่อซ้ำตรงตัวกับตัวละครเดิมในเรื่อง (อนุญาตให้ตั้งชื่อคล้องจองพยางค์ต้น/ท้ายร่วมกันได้)"
+        )
 
         synthesis_instructions = (
             f"""2) **synthesized_candidates**: สร้างชื่อตัวละครใหม่จำนวน **{SYNTHESIS_CANDIDATE_POOL} ตัวเลือก** (สร้างเผื่อการคัดกรอง) โดยปฏิบัติตามกฎเหล่านี้อย่างเคร่งครัด:
    - **Ground-Truth Morphemes เท่านั้น:** หน่วยคำ (morpheme) ทุกตัวต้องดึงมาจากชื่อในรายการ Top-{len(retrieved_chunks)} ด้านล่างนี้เท่านั้น และระบุ `source_id` + `source_name` ให้ตรงเป๊ะ ห้ามมโนรหัส ID เองเด็ดขาด
    - **ต้องเป็นชื่อใหม่ (Novelty):** ห้ามซ้ำกับชื่อที่มีอยู่ในรายการ Top-{len(retrieved_chunks)} หรือชื่อที่มีใช้ทั่วไปอยู่แล้วในคลัง ให้เลือกหน่วยคำอย่างน้อย 2 หน่วยคำ (นิยมดึงจาก 2 ชื่อคนละ `source_id`) มาประสม/สมาส/สนธิกันอย่างไพเราะและมีความหมายลงตัว
    - **อักขรวิธีและจำนวนพยางค์:** ต้องเป็นตัวอักษรไทยล้วน ไม่มีช่องว่างหรือเครื่องหมาย และมีจำนวนพยางค์อยู่ในช่วง **{min_syl}–{max_syl} พยางค์** เท่านั้น โดยระบุคำอ่าน `pronunciation` คั่นด้วยขีด `-` ให้จำนวนพยางค์ตรงกับ `{min_syl}–{max_syl}` พยางค์จริง
-   - **หลีกเลี่ยงเสียงชนและคำต้องห้าม:** ห้ามมีพยางค์แรกหรือพยางค์สุดท้ายซ้ำกับตัวละครเดิมในเรื่อง และหลีกเลี่ยงคำ/เสียงที่ไม่เป็นมงคล
+   - **หลีกเลี่ยงเสียงชนและคำต้องห้าม:** {clash_instruction} และหลีกเลี่ยงคำ/เสียงที่ไม่เป็นมงคล
    - **ระบุรายละเอียดครบถ้วน:** `name`, `pronunciation`, `combined_meaning`, `gender_fit`, `morphological_rule` (เช่น ประสมคำไทย / สมาส / สนธิ), `morpheme_breakdown` (อย่างน้อย 2 หน่วยคำ พร้อม `morpheme`, `meaning`, `source_id`, `source_name`), และ `rationale`"""
             if enable_synthesis
             else "2) **synthesized_candidates**: ให้คืนค่าเป็นลิสต์ว่าง `[]` (ปิดโหมดสร้างชื่อใหม่)"
@@ -226,6 +246,9 @@ class NameSynthesizer:
         top_existing: int = 5,
         top_synthesized: int = 3,
         enable_synthesis: bool = True,
+        check_prefix: bool = True,
+        check_middle: bool = True,
+        check_suffix: bool = True,
     ) -> dict[str, Any]:
         """Retrieve Top-20 chunks, enforce Refusal Guardrail, call Gemini once, and validate outputs."""
         min_syl, max_syl = int(syllable_range[0]), int(syllable_range[1])
@@ -248,6 +271,9 @@ class NameSynthesizer:
             min_syllables=min_syl,
             max_syllables=max_syl,
             candidate_pool_size=RETRIEVAL_POOL_SIZE,
+            check_prefix=check_prefix,
+            check_middle=check_middle,
+            check_suffix=check_suffix,
         )
         new_embed_calls = len(self.retriever._query_embedding_cache) - cache_before
         if new_embed_calls > 0:
@@ -290,6 +316,9 @@ class NameSynthesizer:
             top_existing=top_existing,
             retrieved_chunks=retrieved_chunks,
             enable_synthesis=enable_synthesis,
+            check_prefix=check_prefix,
+            check_middle=check_middle,
+            check_suffix=check_suffix,
         )
         llm_output = self._call_llm_structured(prompt)
         llm_calls_used = 1
@@ -315,6 +344,9 @@ class NameSynthesizer:
                 syllable_range=(min_syl, max_syl),
                 corpus_names=self._corpus_names,
                 name_lookup=self.retriever.name_lookup,
+                check_prefix=check_prefix,
+                check_middle=check_middle,
+                check_suffix=check_suffix,
             )
             selected_synth = valid_synth_all[:top_synthesized]
             extra_valid_count = max(0, len(valid_synth_all) - len(selected_synth))
@@ -359,6 +391,9 @@ def recommend_and_synthesize(
     enable_synthesis: bool = True,
     *,
     synthesizer: NameSynthesizer | None = None,
+    check_prefix: bool = True,
+    check_middle: bool = True,
+    check_suffix: bool = True,
 ) -> dict[str, Any]:
     """Module-level entrypoint matching Step 2.2 specification, reusing a cached NameSynthesizer."""
     global _DEFAULT_SYNTHESIZER
@@ -371,6 +406,9 @@ def recommend_and_synthesize(
             top_existing=top_existing,
             top_synthesized=top_synthesized,
             enable_synthesis=enable_synthesis,
+            check_prefix=check_prefix,
+            check_middle=check_middle,
+            check_suffix=check_suffix,
         )
     if _DEFAULT_SYNTHESIZER is None:
         _DEFAULT_SYNTHESIZER = NameSynthesizer()
@@ -382,4 +420,7 @@ def recommend_and_synthesize(
         top_existing=top_existing,
         top_synthesized=top_synthesized,
         enable_synthesis=enable_synthesis,
+        check_prefix=check_prefix,
+        check_middle=check_middle,
+        check_suffix=check_suffix,
     )

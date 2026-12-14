@@ -252,13 +252,16 @@ def filter_sound_clash(
     candidates: list[dict[str, Any]],
     existing_names: list[str] | None,
     name_lookup: dict[str, dict[str, Any]] | None = None,
+    check_prefix: bool = True,
+    check_middle: bool = True,
+    check_suffix: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Filter out candidate names that clash phonetically with existing character names.
 
-    3-Layer Sound Clash Check:
-      Layer 1: Identical PyThaiNLP soundex (engine='udom83')
-      Layer 2: Identical first syllable from 'pronunciation'
-      Layer 3: Identical last syllable from 'pronunciation'
+    3-Layer Sound Clash Check (configurable per position; exact duplicate is always blocked):
+      Layer 1 (check_middle): Identical PyThaiNLP soundex (engine='udom83')
+      Layer 2 (check_prefix): Identical first syllable from 'pronunciation'
+      Layer 3 (check_suffix): Identical last syllable from 'pronunciation'
 
     Returns:
       (passed_candidates, rejected_log)
@@ -295,14 +298,20 @@ def filter_sound_clash(
             triggered_layers: list[str] = []
             details: list[str] = []
 
-            if cand_soundex and ex["soundex"] and cand_soundex == ex["soundex"]:
+            if (
+                check_middle
+                and cand_soundex
+                and ex["soundex"]
+                and cand_soundex == ex["soundex"]
+            ):
                 triggered_layers.append("Layer 1: soundex(udom83)")
                 details.append(
                     f"Layer 1 soundex(udom83) ตรงกัน ({cand_soundex}) กับ '{ex['name']}'"
                 )
 
             if (
-                cand_first
+                check_prefix
+                and cand_first
                 and ex["first_syllable"]
                 and cand_first == ex["first_syllable"]
             ):
@@ -311,10 +320,26 @@ def filter_sound_clash(
                     f"Layer 2 พยางค์แรกตรงกัน ('{cand_first}') กับ '{ex['name']}' ({ex['pronunciation']})"
                 )
 
-            if cand_last and ex["last_syllable"] and cand_last == ex["last_syllable"]:
+            if (
+                check_suffix
+                and cand_last
+                and ex["last_syllable"]
+                and cand_last == ex["last_syllable"]
+            ):
                 triggered_layers.append("Layer 3: พยางค์สุดท้าย")
                 details.append(
                     f"Layer 3 พยางค์สุดท้ายตรงกัน ('{cand_last}') กับ '{ex['name']}' ({ex['pronunciation']})"
+                )
+
+            if (
+                not triggered_layers
+                and cand_name
+                and ex["name"]
+                and cand_name == ex["name"]
+            ):
+                triggered_layers.append("Exact Match: ชื่อซ้ำตรงตัว")
+                details.append(
+                    f"ชื่อซ้ำตรงตัว ('{cand_name}') กับ '{ex['name']}'"
                 )
 
             if triggered_layers:

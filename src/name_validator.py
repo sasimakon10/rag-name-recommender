@@ -232,9 +232,12 @@ def _resolve_pronunciation_and_syllables(
 def _check_orthographic_stem_clash(
     cleaned_name: str,
     existing_character_names: list[str],
+    *,
+    check_prefix: bool = True,
+    check_suffix: bool = True,
 ) -> list[str]:
     """Supplementary check comparing PyThaiNLP orthographic syllables (e.g., 'กนก' in 'กนกธารา' vs 'กนกพร')."""
-    if not cleaned_name or not existing_character_names:
+    if not cleaned_name or not existing_character_names or (not check_prefix and not check_suffix):
         return []
 
     cand_tokens = [
@@ -260,11 +263,11 @@ def _check_orthographic_stem_clash(
         ]
         if not ex_tokens:
             continue
-        if cand_first == ex_tokens[0]:
+        if check_prefix and cand_first == ex_tokens[0]:
             reasons.append(
                 f"ไม่ผ่าน Sound Clash Check: พยางค์ต้นรูปคำ '{cand_first}' ซ้ำกับ '{ex_clean}'"
             )
-        if cand_last == ex_tokens[-1]:
+        if check_suffix and cand_last == ex_tokens[-1]:
             reasons.append(
                 f"ไม่ผ่าน Sound Clash Check: พยางค์ท้ายรูปคำ '{cand_last}' ซ้ำกับ '{ex_clean}'"
             )
@@ -285,6 +288,9 @@ def validate_synthesized_name(
     syllable_range: tuple[int, int] = (2, 4),
     corpus_names: set[str] | None = None,
     name_lookup: dict[str, dict[str, Any]] | None = None,
+    check_prefix: bool = True,
+    check_middle: bool = True,
+    check_suffix: bool = True,
 ) -> dict[str, Any]:
     """Validate a synthesized Thai name against all 5 anti-hallucination and linguistic rules.
 
@@ -408,6 +414,9 @@ def validate_synthesized_name(
                 [cand_record],
                 existing_names=cleaned_existing,
                 name_lookup=name_lookup,
+                check_prefix=check_prefix,
+                check_middle=check_middle,
+                check_suffix=check_suffix,
             )
             if sc_rejected:
                 rejection_reasons.append(
@@ -415,7 +424,10 @@ def validate_synthesized_name(
                 )
             else:
                 stem_clashes = _check_orthographic_stem_clash(
-                    cleaned_name, cleaned_existing
+                    cleaned_name,
+                    cleaned_existing,
+                    check_prefix=check_prefix,
+                    check_suffix=check_suffix,
                 )
                 rejection_reasons.extend(stem_clashes)
 
@@ -544,6 +556,9 @@ def validate_synthesized_candidates(
     syllable_range: tuple[int, int] = (2, 4),
     corpus_names: set[str] | None = None,
     name_lookup: dict[str, dict[str, Any]] | None = None,
+    check_prefix: bool = True,
+    check_middle: bool = True,
+    check_suffix: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Validate a batch of synthesized name candidates, deduplicating identical names."""
     if name_lookup is None:
@@ -591,6 +606,9 @@ def validate_synthesized_candidates(
             syllable_range=syllable_range,
             corpus_names=corpus_names,
             name_lookup=name_lookup,
+            check_prefix=check_prefix,
+            check_middle=check_middle,
+            check_suffix=check_suffix,
         )
 
         enriched = {

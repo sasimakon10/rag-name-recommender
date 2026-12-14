@@ -202,7 +202,7 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
             padding-bottom: 2rem !important;
             max-width: 760px !important;
         }
-        /* Hide "เปิดตำรา (Tap to Open)" button during 0–4.8s, fade in 4.8–5.8s and hold */
+        /* Hide "เปิดตำรา" button during 0–4.8s, fade in 4.8–5.8s and hold */
         .st-key-open_grimoire_btn,
         [data-testid="stButton"] {
             opacity: 0;
@@ -464,6 +464,80 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
         100% { clip-path: inset(100% 0 0 0); opacity: 0; }
     }
 
+    /* --- Sidebar Collapse/Expand & Main Sidebar Buttons (High-Contrast Gold) --- */
+    [data-testid="stSidebarCollapsedControl"] button,
+    [data-testid="collapsedControl"] button,
+    [data-testid="stExpandSidebarButton"],
+    section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
+    section[data-testid="stSidebar"] button[kind="header"],
+    section[data-testid="stSidebar"] [data-testid="stBaseButton-headerNoPadding"] {
+        background: rgba(20, 16, 12, 0.92) !important;
+        border: 1.5px solid #D4AF37 !important;
+        border-radius: 10px !important;
+        color: #F5E6C8 !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 8px rgba(212, 175, 55, 0.25) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] button:hover,
+    [data-testid="collapsedControl"] button:hover,
+    [data-testid="stExpandSidebarButton"]:hover,
+    section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:hover,
+    section[data-testid="stSidebar"] button[kind="header"]:hover,
+    section[data-testid="stSidebar"] [data-testid="stBaseButton-headerNoPadding"]:hover {
+        background: rgba(212, 175, 55, 0.22) !important;
+        border-color: #F3D58D !important;
+        color: #FFF3D1 !important;
+        box-shadow: 0 0 14px rgba(212, 175, 55, 0.5) !important;
+    }
+
+    section[data-testid="stSidebar"] .stButton > button {
+        background: rgba(24, 19, 14, 0.92) !important;
+        border: 1.5px solid #D4AF37 !important;
+        color: #F5E6C8 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    section[data-testid="stSidebar"] .stButton > button:hover {
+        background: rgba(212, 175, 55, 0.2) !important;
+        border-color: #F3D58D !important;
+        color: #FFF3D1 !important;
+        box-shadow: 0 0 12px rgba(212, 175, 55, 0.45) !important;
+    }
+
+    /* --- Sidebar Control Cards (4 Sections: Beige Parchment + Dark Text) --- */
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {
+        border: 1.5px solid #B8964C !important;
+        border-radius: 12px !important;
+        background: #F4ECD8 !important;
+        padding: 0.75rem 0.85rem !important;
+        margin-bottom: 0.65rem !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] p,
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] span,
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] div,
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] label,
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] strong {
+        color: #2B1E16 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] label[data-testid="stWidgetLabel"] p {
+        color: #2B1E16 !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] p {
+        color: #2B1E16 !important;
+        opacity: 0.92 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] [role="radiogroup"] label > div:first-child,
+    [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCheckbox"] label > span:first-child {
+        border-color: #6B5344 !important;
+    }
+
     /* --- Main Area Captions & TextArea Labels (Beige Card + Dark Text) --- */
     [data-testid="stMain"] [data-testid="stCaptionContainer"],
     [data-testid="stMain"] [data-testid="stTextArea"] label[data-testid="stWidgetLabel"] {
@@ -497,9 +571,16 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
     }
 
     @media (max-width: 1180px) {
-        .da-vine-left,
-        .da-vine-right {
-            display: none !important;
+        .da-vine-overlay {
+            height: 50vh !important;
+            max-height: 50vh !important;
+            pointer-events: none !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .da-vine-overlay {
+            width: 200px !important;
         }
     }
 
@@ -518,7 +599,76 @@ def inject_global_theme(media_uris: dict[str, str], *, is_intro_screen: bool) ->
 
     mali_fonts_css = load_mali_fonts_css()
     st.html(
-        f"<style>\n{mali_fonts_css}\n{root_vars_css}\n{base_css}\n{parchment_and_sparkles_css}\n{intro_scoped_css}\n</style>"
+        f"<style>\n{mali_fonts_css}\n{root_vars_css}\n{base_css}\n{parchment_and_sparkles_css}\n{intro_scoped_css}\n"
+        """
+        [data-testid="stSidebar"] .st-key-sidebar_card_1,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 {
+            background-color: #F4ECD8 !important;
+            border: 1.5px solid #B8964C !important;
+            border-radius: 12px !important;
+            padding: 14px !important;
+        }
+
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 p,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 span,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 label,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 div,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 strong,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 h1,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 h2,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 h3,
+        [data-testid="stSidebar"] .st-key-sidebar_card_1 h4,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 p,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 span,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 label,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 div,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 strong,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 h1,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 h2,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 h3,
+        [data-testid="stSidebar"] .st-key-sidebar_card_2 h4,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 p,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 span,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 label,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 div,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 strong,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 h1,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 h2,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 h3,
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 h4,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 p,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 span,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 label,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 div,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 strong,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 h1,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 h2,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 h3,
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 h4 {
+            color: #2B1E16 !important;
+        }
+
+        [data-testid="stSidebar"] .st-key-sidebar_card_3 .syllable-range-caption {
+            color: #000000 !important;
+            font-weight: 700 !important;
+            opacity: 1 !important;
+            font-size: 0.85rem !important;
+            line-height: 1.4 !important;
+            margin-bottom: 4px !important;
+        }
+
+        [data-testid="stSidebar"] .st-key-sidebar_card_4 .sound-clash-hint {
+            color: #B22222 !important;
+            font-weight: 600 !important;
+            font-size: 0.82rem !important;
+            line-height: 1.45 !important;
+            margin-top: 4px !important;
+            margin-bottom: 4px !important;
+        }
+        </style>
+        """
     )
 
 
@@ -583,21 +733,43 @@ def render_intro_screen(media_uris: dict[str, str]) -> None:
         <script>
         (function() {
             const doc = window.parent.document;
-            function updateVineLeft() {
-                const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+            function syncVineState() {
+                const isProcessing = Boolean(doc.querySelector('[data-testid="stStatusWidget"]'));
+                const vines = doc.querySelectorAll('.da-vine-overlay');
                 const vineLeft = doc.querySelector('.da-vine-left');
+                const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+
+                if (isProcessing) {
+                    vines.forEach(function(v) {
+                        v.style.display = 'none';
+                        v.style.animationPlayState = 'paused';
+                    });
+                    return;
+                }
+
+                vines.forEach(function(v) {
+                    v.style.display = '';
+                    v.style.animationPlayState = 'running';
+                });
+
                 if (mainEl && vineLeft) {
                     const rect = mainEl.getBoundingClientRect();
                     vineLeft.style.left = Math.max(0, rect.left) + 'px';
+                    vineLeft.style.zIndex = '1';
                 }
             }
-            updateVineLeft();
+
+            syncVineState();
             const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
             if (mainEl && typeof ResizeObserver !== 'undefined') {
-                const ro = new ResizeObserver(updateVineLeft);
+                const ro = new ResizeObserver(syncVineState);
                 ro.observe(mainEl);
             }
-            window.parent.addEventListener('resize', updateVineLeft);
+            if (doc.body && typeof MutationObserver !== 'undefined') {
+                const mo = new MutationObserver(syncVineState);
+                mo.observe(doc.body, { childList: true, subtree: true });
+            }
+            window.parent.addEventListener('resize', syncVineState);
         })();
         </script>
         """,
@@ -628,7 +800,7 @@ def render_intro_screen(media_uris: dict[str, str]) -> None:
     btn_cols = st.columns([1.1, 1.6, 1.1])
     with btn_cols[1]:
         if st.button(
-            "✨ เปิดตำรา (Tap to Open)",
+            "✨ เปิดตำรา",
             key="open_grimoire_btn",
             type="primary",
             use_container_width=True,
@@ -1378,6 +1550,9 @@ def render_tab1_story_and_naming(
     api_key_candidates: list[tuple[str, str]],
     chunk_lookup: dict[str, dict[str, Any]],
     media_uris: dict[str, str],
+    check_prefix: bool = True,
+    check_middle: bool = True,
+    check_suffix: bool = True,
 ) -> None:
     is_role_mode = naming_mode == "role_specified"
 
@@ -1880,6 +2055,9 @@ def render_tab1_story_and_naming(
                             top_existing=5,
                             top_synthesized=3,
                             enable_synthesis=True,
+                            check_prefix=check_prefix,
+                            check_middle=check_middle,
+                            check_suffix=check_suffix,
                         ),
                     )
                     if sw:
@@ -2288,39 +2466,64 @@ def main() -> None:
             st.session_state["entered"] = False
             st.rerun()
 
-        st.divider()
-        app_mode_label = st.radio(
-            "1. โหมดการทำงานของระบบ",
-            options=[
-                "ตัวอย่างการใช้งาน",
-                "เริ่มวางนิยายของคุณ",
-            ],
-            index=0,
-        )
+        with st.container(border=True, key="sidebar_card_1"):
+            app_mode_label = st.radio(
+                "1. โหมดการทำงานของระบบ",
+                options=[
+                    "ตัวอย่างการใช้งาน",
+                    "เริ่มวางนิยายของคุณ",
+                ],
+                index=0,
+            )
         is_demo_mode = app_mode_label == "ตัวอย่างการใช้งาน"
 
-        st.divider()
-        naming_mode_label = st.radio(
-            "2. โหมดตั้งชื่อตัวละคร",
-            options=[
-                "ไม่ระบุบทบาท",
-                "ระบุบทบาท",
-            ],
-            index=1,
-        )
+        with st.container(border=True, key="sidebar_card_2"):
+            naming_mode_label = st.radio(
+                "2. โหมดตั้งชื่อตัวละคร",
+                options=[
+                    "ไม่ระบุบทบาท",
+                    "ระบุบทบาท",
+                ],
+                index=1,
+            )
         naming_mode = (
             "role_specified" if naming_mode_label == "ระบุบทบาท" else "no_role"
         )
 
-        st.divider()
-        min_syl, max_syl = st.slider(
-            "3. ช่วงจำนวนพยางค์",
-            min_value=1,
-            max_value=6,
-            value=(2, 4),
-            step=1,
-        )
-        st.caption(f"กำหนดช่วงพยางค์ปัจจุบัน: {min_syl} – {max_syl} พยางค์")
+        with st.container(border=True, key="sidebar_card_3"):
+            min_syl, max_syl = st.slider(
+                "3. ช่วงจำนวนพยางค์",
+                min_value=1,
+                max_value=6,
+                value=(2, 4),
+                step=1,
+            )
+            st.markdown(
+                f'<div class="syllable-range-caption">กำหนดช่วงพยางค์ปัจจุบัน: {min_syl} – {max_syl} พยางค์</div>',
+                unsafe_allow_html=True,
+            )
+
+        with st.container(border=True, key="sidebar_card_4"):
+            st.markdown("**4. การกันเสียงชน (Sound Clash)**")
+            check_prefix = st.checkbox(
+                "กันพยางค์ต้นชน (เช่น กนกพร vs กนกวรรณ)",
+                value=True,
+                key="sound_clash_check_prefix",
+            )
+            check_middle = st.checkbox(
+                "กันพยางค์กลาง/เสียงซ้ำในคำ",
+                value=True,
+                key="sound_clash_check_middle",
+            )
+            check_suffix = st.checkbox(
+                "กันพยางค์ท้ายชน (เช่น กนกพร vs ณัฐพร)",
+                value=True,
+                key="sound_clash_check_suffix",
+            )
+            st.markdown(
+                '<div class="sound-clash-hint">เอาติ๊กพยางค์ต้นออกได้ หากต้องการตั้งชื่อคล้องจองในครอบครัว</div>',
+                unsafe_allow_html=True,
+            )
 
         st.divider()
         with st.expander("⚙️ ตั้งค่าขั้นสูง (API Key สำรอง)", expanded=False):
@@ -2351,21 +2554,43 @@ def main() -> None:
         <script>
         (function() {
             const doc = window.parent.document;
-            function updateVineLeft() {
-                const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+            function syncVineState() {
+                const isProcessing = Boolean(doc.querySelector('[data-testid="stStatusWidget"]'));
+                const vines = doc.querySelectorAll('.da-vine-overlay');
                 const vineLeft = doc.querySelector('.da-vine-left');
+                const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
+
+                if (isProcessing) {
+                    vines.forEach(function(v) {
+                        v.style.display = 'none';
+                        v.style.animationPlayState = 'paused';
+                    });
+                    return;
+                }
+
+                vines.forEach(function(v) {
+                    v.style.display = '';
+                    v.style.animationPlayState = 'running';
+                });
+
                 if (mainEl && vineLeft) {
                     const rect = mainEl.getBoundingClientRect();
                     vineLeft.style.left = Math.max(0, rect.left) + 'px';
+                    vineLeft.style.zIndex = '1';
                 }
             }
-            updateVineLeft();
+
+            syncVineState();
             const mainEl = doc.querySelector('[data-testid="stMain"]') || doc.querySelector('.main');
             if (mainEl && typeof ResizeObserver !== 'undefined') {
-                const ro = new ResizeObserver(updateVineLeft);
+                const ro = new ResizeObserver(syncVineState);
                 ro.observe(mainEl);
             }
-            window.parent.addEventListener('resize', updateVineLeft);
+            if (doc.body && typeof MutationObserver !== 'undefined') {
+                const mo = new MutationObserver(syncVineState);
+                mo.observe(doc.body, { childList: true, subtree: true });
+            }
+            window.parent.addEventListener('resize', syncVineState);
         })();
         </script>
         """,
@@ -2410,6 +2635,9 @@ def main() -> None:
         api_key_candidates=api_key_candidates,
         chunk_lookup=chunk_lookup,
         media_uris=media_uris,
+        check_prefix=check_prefix,
+        check_middle=check_middle,
+        check_suffix=check_suffix,
     )
 
 
