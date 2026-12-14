@@ -27,9 +27,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 PRIMARY_LLM_MODEL = "gemini-3.5-flash"
 FALLBACK_LLM_MODEL = "gemini-3.5-flash-lite"
-SECONDARY_FALLBACK_LLM_MODEL = "gemini-2.5-flash"
 DEFAULT_API_SLEEP_SECONDS = 0.5
 DEFAULT_MAX_RETRIES = 2
+DEFAULT_LAST_MODEL_503_MAX_RETRIES = 3
+DEFAULT_LAST_MODEL_503_BACKOFF_SECONDS = 1.5
 DEFAULT_BASE_BACKOFF_SECONDS = 4.0
 DEFAULT_HTTP_TIMEOUT_MS = 20_000
 
@@ -189,22 +190,19 @@ def build_model_fallback_chain(
     preferred_model: str | None = None,
     fallback_models: list[str] | tuple[str, ...] | None = None,
 ) -> list[str]:
-    """Build ordered deduplicated model chain across 3.5-flash, 3.5-flash-lite, and 2.5-flash."""
+    """Build ordered deduplicated model chain across 3.5-flash and 3.5-flash-lite."""
     primary = (preferred_model or PRIMARY_LLM_MODEL).strip()
     if fallback_models is not None:
         raw_chain = [primary, *fallback_models]
     elif primary == PRIMARY_LLM_MODEL:
-        raw_chain = [PRIMARY_LLM_MODEL, FALLBACK_LLM_MODEL, SECONDARY_FALLBACK_LLM_MODEL]
+        raw_chain = [PRIMARY_LLM_MODEL, FALLBACK_LLM_MODEL]
     elif primary == FALLBACK_LLM_MODEL:
-        raw_chain = [FALLBACK_LLM_MODEL, PRIMARY_LLM_MODEL, SECONDARY_FALLBACK_LLM_MODEL]
-    elif primary == SECONDARY_FALLBACK_LLM_MODEL:
-        raw_chain = [SECONDARY_FALLBACK_LLM_MODEL, PRIMARY_LLM_MODEL, FALLBACK_LLM_MODEL]
+        raw_chain = [FALLBACK_LLM_MODEL, PRIMARY_LLM_MODEL]
     else:
         raw_chain = [
             primary,
             PRIMARY_LLM_MODEL,
             FALLBACK_LLM_MODEL,
-            SECONDARY_FALLBACK_LLM_MODEL,
         ]
 
     chain: list[str] = []
@@ -287,7 +285,15 @@ class GeminiLLMClient:
             if model_idx > 0:
                 _GLOBAL_STATS.llm_fallbacks_total += 1
 
-            for retry_idx in range(self.max_retries + 1):
+            has_fallback = any(
+                m not in _DAILY_EXHAUSTED_MODELS for m in model_chain[model_idx + 1 :]
+            )
+            model_max_retries = (
+                self.max_retries
+                if has_fallback
+                else max(self.max_retries, DEFAULT_LAST_MODEL_503_MAX_RETRIES)
+            )
+            for retry_idx in range(model_max_retries + 1):
                 if retry_idx == 0:
                     wait_before_api_call(self.inter_call_sleep_seconds)
 
@@ -311,7 +317,7 @@ class GeminiLLMClient:
                     config = types.GenerateContentConfig(**call_config_kwargs)
                     t0 = time.monotonic()
                     print(
-                        f"  [LLM] Calling {candidate_model} (attempt {retry_idx + 1}/{self.max_retries + 1})...",
+                        f"  [LLM] Calling {candidate_model} (attempt {retry_idx + 1}/{model_max_retries + 1})...",
                         flush=True,
                     )
                     try:
@@ -390,15 +396,17 @@ class GeminiLLMClient:
                             f"Gemini daily quota exhausted ({candidate_model}): {safe_msg}"
                         ) from None
 
-                    # Rule 2: On 503/504/transient server error, immediately fallback if another model is available.
-                    if is_transient_503(exc):
+                    # Rule 2: Fail-Fast on 503/504/429 when another fallback model is available.
+                    if is_transient_503(exc) or is_rate_limit_429(exc):
                         remaining_models = [
                             m
                             for m in model_chain[model_idx + 1 :]
                             if m not in _DAILY_EXHAUSTED_MODELS
                         ]
                         if remaining_models:
-                            err_code = getattr(exc, "code", None) or "503/504"
+                            err_code = getattr(exc, "code", None) or (
+                                "429" if is_rate_limit_429(exc) else "503/504"
+                            )
                             print(
                                 f"  [LLM] Transient error ({err_code}) on {candidate_model}; "
                                 f"auto-falling back immediately to {remaining_models[0]}...",
@@ -406,8 +414,28 @@ class GeminiLLMClient:
                             )
                             break
 
-                    # Retry with exponential backoff up to max_retries (2) on 429 (or 503 if no fallback left).
-                    if is_rate_limit_429(exc) or is_transient_503(exc):
+                    # Retry on last model: up to 3 retries with short delay on 503/504,
+                    # or up to self.max_retries with base backoff on 429.
+                    if is_transient_503(exc):
+                        max_503_retries = max(self.max_retries, DEFAULT_LAST_MODEL_503_MAX_RETRIES)
+                        if retry_idx < max_503_retries:
+                            retries_used += 1
+                            _GLOBAL_STATS.llm_retries_total += 1
+                            backoff_delay = DEFAULT_LAST_MODEL_503_BACKOFF_SECONDS * (2**retry_idx)
+                            print(
+                                f"  [LLM] Transient error on {candidate_model} ({safe_msg[:120]}); "
+                                f"retry {retry_idx + 1}/{max_503_retries} after {backoff_delay:.1f}s...",
+                                flush=True,
+                            )
+                            time.sleep(backoff_delay)
+                            continue
+                        print(
+                            f"  [LLM] Exhausted {max_503_retries} retries on {candidate_model}; switching to fallback model if available...",
+                            flush=True,
+                        )
+                        break
+
+                    if is_rate_limit_429(exc):
                         if retry_idx < self.max_retries:
                             retries_used += 1
                             _GLOBAL_STATS.llm_retries_total += 1

@@ -2446,7 +2446,7 @@ def main() -> None:
         page_title="ตำราตั้งชื่อตัวละครนิยายไทย — Hybrid RAG",
         page_icon="📜",
         layout="wide",
-        initial_sidebar_state="expanded" if is_entered else "collapsed",
+        initial_sidebar_state="expanded",
     )
 
     media_uris = load_all_media_uris()
@@ -2490,7 +2490,7 @@ def main() -> None:
                     "ไม่ระบุบทบาท",
                     "ระบุบทบาท",
                 ],
-                index=1,
+                index=0,
             )
         naming_mode = (
             "role_specified" if naming_mode_label == "ระบุบทบาท" else "no_role"
@@ -2501,7 +2501,7 @@ def main() -> None:
                 "3. ช่วงจำนวนพยางค์",
                 min_value=1,
                 max_value=6,
-                value=(2, 4),
+                value=(2, 3),
                 step=1,
             )
             st.markdown(
@@ -2517,7 +2517,7 @@ def main() -> None:
                     "เลือกตำแหน่งกันเสียงเอง (Orthographic)",
                     "ไม่กันเสียงชน (Allow Overlap)",
                 ],
-                index=0,
+                index=2,
                 key="sound_clash_filter_mode",
             )
             if filter_mode_label == "เลือกตำแหน่งกันเสียงเอง (Orthographic)":
@@ -2565,6 +2565,14 @@ def main() -> None:
                 st.caption("⚠️ ยังไม่พบ API Key ในระบบ — กรุณากรอกคีย์ด้านบนสำหรับโหมดเริ่มวางนิยายของคุณ")
 
     # ---------------- Main Hogwarts Library Header + Mode Description Banner ----------------
+    st.markdown(
+        '<div style="text-align: left; font-size: 1.35rem; font-weight: 700; color: #E5C158; '
+        'margin: 0 0 0.75rem 0; line-height: 1.4; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);">'
+        '⬅️ แผงควบคุม (ตั้งค่า) อยู่ฝั่งซ้าย '
+        '<span style="font-size: 1rem; font-weight: 600; opacity: 0.9;">(กดปุ่ม &gt;&gt; มุมซ้ายบนหากแถบพับอยู่)</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     quill_uri = media_uris.get("icon_quill", "")
     stardust_html = build_ambient_stardust_html()
     vine_html = build_vine_filigree_html()
