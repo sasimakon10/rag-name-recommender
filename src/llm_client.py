@@ -27,6 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 PRIMARY_LLM_MODEL = "gemini-3.5-flash"
 FALLBACK_LLM_MODEL = "gemini-3.5-flash-lite"
+SECONDARY_FALLBACK_LLM_MODEL = "gemini-2.5-flash"
 DEFAULT_API_SLEEP_SECONDS = 0.5
 DEFAULT_MAX_RETRIES = 2
 DEFAULT_BASE_BACKOFF_SECONDS = 4.0
@@ -188,16 +189,23 @@ def build_model_fallback_chain(
     preferred_model: str | None = None,
     fallback_models: list[str] | tuple[str, ...] | None = None,
 ) -> list[str]:
-    """Build ordered deduplicated model chain between gemini-3.5-flash and gemini-3.5-flash-lite."""
+    """Build ordered deduplicated model chain across 3.5-flash, 3.5-flash-lite, and 2.5-flash."""
     primary = (preferred_model or PRIMARY_LLM_MODEL).strip()
     if fallback_models is not None:
         raw_chain = [primary, *fallback_models]
     elif primary == PRIMARY_LLM_MODEL:
-        raw_chain = [PRIMARY_LLM_MODEL, FALLBACK_LLM_MODEL]
+        raw_chain = [PRIMARY_LLM_MODEL, FALLBACK_LLM_MODEL, SECONDARY_FALLBACK_LLM_MODEL]
     elif primary == FALLBACK_LLM_MODEL:
-        raw_chain = [FALLBACK_LLM_MODEL, PRIMARY_LLM_MODEL]
+        raw_chain = [FALLBACK_LLM_MODEL, PRIMARY_LLM_MODEL, SECONDARY_FALLBACK_LLM_MODEL]
+    elif primary == SECONDARY_FALLBACK_LLM_MODEL:
+        raw_chain = [SECONDARY_FALLBACK_LLM_MODEL, PRIMARY_LLM_MODEL, FALLBACK_LLM_MODEL]
     else:
-        raw_chain = [primary, PRIMARY_LLM_MODEL, FALLBACK_LLM_MODEL]
+        raw_chain = [
+            primary,
+            PRIMARY_LLM_MODEL,
+            FALLBACK_LLM_MODEL,
+            SECONDARY_FALLBACK_LLM_MODEL,
+        ]
 
     chain: list[str] = []
     for m in raw_chain:
@@ -292,7 +300,11 @@ class GeminiLLMClient:
 
                 try:
                     call_config_kwargs = dict(config_kwargs)
-                    if "flash" in candidate_model.lower() and "lite" not in candidate_model.lower():
+                    use_thinking_zero = (
+                        "flash" in candidate_model.lower()
+                        and "lite" not in candidate_model.lower()
+                    )
+                    if use_thinking_zero:
                         call_config_kwargs["thinking_config"] = types.ThinkingConfig(
                             thinking_budget=0
                         )
@@ -302,11 +314,29 @@ class GeminiLLMClient:
                         f"  [LLM] Calling {candidate_model} (attempt {retry_idx + 1}/{self.max_retries + 1})...",
                         flush=True,
                     )
-                    response = self.client.models.generate_content(
-                        model=candidate_model,
-                        contents=prompt,
-                        config=config,
-                    )
+                    try:
+                        response = self.client.models.generate_content(
+                            model=candidate_model,
+                            contents=prompt,
+                            config=config,
+                        )
+                    except Exception as inner_exc:
+                        err_lower = str(inner_exc).lower()
+                        if use_thinking_zero and (
+                            "thinking" in err_lower or "invalid_argument" in err_lower
+                        ):
+                            print(
+                                f"  [LLM] {candidate_model} rejected thinking_config; retrying without it...",
+                                flush=True,
+                            )
+                            fallback_cfg = types.GenerateContentConfig(**config_kwargs)
+                            response = self.client.models.generate_content(
+                                model=candidate_model,
+                                contents=prompt,
+                                config=fallback_cfg,
+                            )
+                        else:
+                            raise
                     elapsed = time.monotonic() - t0
                     print(
                         f"  [LLM] {candidate_model} responded in {elapsed:.2f}s.",

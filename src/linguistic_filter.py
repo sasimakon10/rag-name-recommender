@@ -252,20 +252,35 @@ def filter_sound_clash(
     candidates: list[dict[str, Any]],
     existing_names: list[str] | None,
     name_lookup: dict[str, dict[str, Any]] | None = None,
+    filter_mode: str = "phonetic",
     check_prefix: bool = True,
-    check_middle: bool = True,
     check_suffix: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Filter out candidate names that clash phonetically with existing character names.
+    """Filter out candidate names that clash with existing character names.
 
-    3-Layer Sound Clash Check (configurable per position; exact duplicate is always blocked):
-      Layer 1 (check_middle): Identical PyThaiNLP soundex (engine='udom83')
-      Layer 2 (check_prefix): Identical first syllable from 'pronunciation'
-      Layer 3 (check_suffix): Identical last syllable from 'pronunciation'
+    Modes:
+      - 'phonetic' (default): Full 3-Layer Sound Clash Check (soundex, prefix, suffix) + Exact Match.
+      - 'orthographic': Exact Match is always blocked; prefix/suffix blocking is controlled by
+        `check_prefix` and `check_suffix` (soundex is not checked).
+      - 'none': Exact Match only (allows phonetic/syllable overlap).
 
     Returns:
       (passed_candidates, rejected_log)
     """
+    mode_norm = (filter_mode or "phonetic").strip().lower()
+    if mode_norm not in ("phonetic", "orthographic", "none"):
+        raise ValueError(
+            f"Unsupported filter_mode '{filter_mode}'. Choose 'phonetic', 'orthographic', or 'none'."
+        )
+
+    effective_prefix = (
+        True if mode_norm == "phonetic" else (bool(check_prefix) if mode_norm == "orthographic" else False)
+    )
+    effective_suffix = (
+        True if mode_norm == "phonetic" else (bool(check_suffix) if mode_norm == "orthographic" else False)
+    )
+    effective_soundex = mode_norm == "phonetic"
+
     cleaned_existing = [_clean_text(n) for n in (existing_names or []) if _clean_text(n)]
     if not cleaned_existing:
         return [dict(c) for c in candidates], []
@@ -299,7 +314,7 @@ def filter_sound_clash(
             details: list[str] = []
 
             if (
-                check_middle
+                effective_soundex
                 and cand_soundex
                 and ex["soundex"]
                 and cand_soundex == ex["soundex"]
@@ -310,7 +325,7 @@ def filter_sound_clash(
                 )
 
             if (
-                check_prefix
+                effective_prefix
                 and cand_first
                 and ex["first_syllable"]
                 and cand_first == ex["first_syllable"]
@@ -321,7 +336,7 @@ def filter_sound_clash(
                 )
 
             if (
-                check_suffix
+                effective_suffix
                 and cand_last
                 and ex["last_syllable"]
                 and cand_last == ex["last_syllable"]

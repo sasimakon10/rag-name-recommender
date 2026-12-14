@@ -347,8 +347,8 @@ class HybridNameRetriever:
         max_syllables: int | None = None,
         min_cosine_threshold: float | None = None,
         candidate_pool_size: int = 60,
+        filter_mode: str = "phonetic",
         check_prefix: bool = True,
-        check_middle: bool = True,
         check_suffix: bool = True,
     ) -> RetrievalResponse:
         """Search name meanings with BM25, Vector, or Hybrid RRF + Guardrail + Linguistic Filters.
@@ -471,8 +471,8 @@ class HybridNameRetriever:
             candidates,
             existing_names=existing_names,
             name_lookup=self.name_lookup,
+            filter_mode=filter_mode,
             check_prefix=check_prefix,
-            check_middle=check_middle,
             check_suffix=check_suffix,
         )
 
@@ -505,8 +505,8 @@ class HybridNameRetriever:
                 extra_candidates,
                 existing_names=existing_names,
                 name_lookup=self.name_lookup,
+                filter_mode=filter_mode,
                 check_prefix=check_prefix,
-                check_middle=check_middle,
                 check_suffix=check_suffix,
             )
             extra_candidates = apply_tiered_gender_filter(

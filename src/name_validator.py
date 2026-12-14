@@ -288,8 +288,8 @@ def validate_synthesized_name(
     syllable_range: tuple[int, int] = (2, 4),
     corpus_names: set[str] | None = None,
     name_lookup: dict[str, dict[str, Any]] | None = None,
+    filter_mode: str = "phonetic",
     check_prefix: bool = True,
-    check_middle: bool = True,
     check_suffix: bool = True,
 ) -> dict[str, Any]:
     """Validate a synthesized Thai name against all 5 anti-hallucination and linguistic rules.
@@ -403,6 +403,12 @@ def validate_synthesized_name(
 
     # (4) Sound Clash (3-layer) & Taboo Phonetic Filter
     if cleaned_name and not ortho_errors:
+        mode_norm = (filter_mode or "phonetic").strip().lower()
+        if mode_norm not in ("phonetic", "orthographic", "none"):
+            raise ValueError(
+                f"Unsupported filter_mode '{filter_mode}'. Choose 'phonetic', 'orthographic', or 'none'."
+            )
+
         cleaned_existing = [_clean(n) for n in (existing_character_names or []) if _clean(n)]
         if cleaned_existing:
             cand_record = {
@@ -414,20 +420,26 @@ def validate_synthesized_name(
                 [cand_record],
                 existing_names=cleaned_existing,
                 name_lookup=name_lookup,
+                filter_mode=mode_norm,
                 check_prefix=check_prefix,
-                check_middle=check_middle,
                 check_suffix=check_suffix,
             )
             if sc_rejected:
+                if mode_norm == "phonetic":
+                    label = "Sound Clash Check (3-Layer)"
+                elif mode_norm == "orthographic":
+                    label = "Position-Aware Check (Orthographic)"
+                else:
+                    label = "Exact-Match Check (Allow Overlap)"
                 rejection_reasons.append(
-                    f"ไม่ผ่าน Sound Clash Check (3-Layer): {sc_rejected[0]['reason']}"
+                    f"ไม่ผ่าน {label}: {sc_rejected[0]['reason']}"
                 )
-            else:
+            elif mode_norm in ("phonetic", "orthographic"):
                 stem_clashes = _check_orthographic_stem_clash(
                     cleaned_name,
                     cleaned_existing,
-                    check_prefix=check_prefix,
-                    check_suffix=check_suffix,
+                    check_prefix=True if mode_norm == "phonetic" else check_prefix,
+                    check_suffix=True if mode_norm == "phonetic" else check_suffix,
                 )
                 rejection_reasons.extend(stem_clashes)
 
@@ -556,8 +568,8 @@ def validate_synthesized_candidates(
     syllable_range: tuple[int, int] = (2, 4),
     corpus_names: set[str] | None = None,
     name_lookup: dict[str, dict[str, Any]] | None = None,
+    filter_mode: str = "phonetic",
     check_prefix: bool = True,
-    check_middle: bool = True,
     check_suffix: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Validate a batch of synthesized name candidates, deduplicating identical names."""
@@ -606,8 +618,8 @@ def validate_synthesized_candidates(
             syllable_range=syllable_range,
             corpus_names=corpus_names,
             name_lookup=name_lookup,
+            filter_mode=filter_mode,
             check_prefix=check_prefix,
-            check_middle=check_middle,
             check_suffix=check_suffix,
         )
 

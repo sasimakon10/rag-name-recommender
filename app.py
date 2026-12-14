@@ -1281,6 +1281,12 @@ def render_character_naming_result(
                 """
             )
         else:
+            if naming_res.get("is_rag_fallback"):
+                st.warning(
+                    "ขณะนี้เซิร์ฟเวอร์ AI มีผู้ใช้งานหนาแน่น ระบบจึงแสดงรายชื่อที่ผ่านการกรองเสียงชนจากคลัง 1,125 ชื่อ "
+                    "(โหมด RAG สำรอง) ให้ทันที — สามารถกดลองใหม่ในอีกสักครู่เพื่อรับชื่อผสมใหม่จาก AI"
+                )
+
             all_existing_recs = naming_res.get("existing_recommendations") or []
             all_synth_recs = naming_res.get("synthesized_names") or []
 
@@ -1550,8 +1556,8 @@ def render_tab1_story_and_naming(
     api_key_candidates: list[tuple[str, str]],
     chunk_lookup: dict[str, dict[str, Any]],
     media_uris: dict[str, str],
+    filter_mode: str = "phonetic",
     check_prefix: bool = True,
-    check_middle: bool = True,
     check_suffix: bool = True,
 ) -> None:
     is_role_mode = naming_mode == "role_specified"
@@ -2055,8 +2061,8 @@ def render_tab1_story_and_naming(
                             top_existing=5,
                             top_synthesized=3,
                             enable_synthesis=True,
+                            filter_mode=filter_mode,
                             check_prefix=check_prefix,
-                            check_middle=check_middle,
                             check_suffix=check_suffix,
                         ),
                     )
@@ -2504,24 +2510,39 @@ def main() -> None:
             )
 
         with st.container(border=True, key="sidebar_card_4"):
-            st.markdown("**4. การกันเสียงชน (Sound Clash)**")
-            check_prefix = st.checkbox(
-                "กันพยางค์ต้นชน (เช่น กนกพร vs กนกวรรณ)",
-                value=True,
-                key="sound_clash_check_prefix",
+            filter_mode_label = st.radio(
+                "4. การกันเสียงชน (Sound Clash)",
+                options=[
+                    "กันเสียงชนทั้งหมด (Phonetic)",
+                    "เลือกตำแหน่งกันเสียงเอง (Orthographic)",
+                    "ไม่กันเสียงชน (Allow Overlap)",
+                ],
+                index=0,
+                key="sound_clash_filter_mode",
             )
-            check_middle = st.checkbox(
-                "กันพยางค์กลาง/เสียงซ้ำในคำ",
-                value=True,
-                key="sound_clash_check_middle",
-            )
-            check_suffix = st.checkbox(
-                "กันพยางค์ท้ายชน (เช่น กนกพร vs ณัฐพร)",
-                value=True,
-                key="sound_clash_check_suffix",
-            )
+            if filter_mode_label == "เลือกตำแหน่งกันเสียงเอง (Orthographic)":
+                filter_mode = "orthographic"
+                check_prefix = st.checkbox(
+                    "กันส่วนหน้า / พยางค์ต้น (เช่น กนกพร vs กนกวรรณ)",
+                    value=False,
+                    key="sound_clash_check_prefix",
+                )
+                check_suffix = st.checkbox(
+                    "กันส่วนท้าย / พยางค์ท้าย (เช่น กนกพร vs ณัฐพร)",
+                    value=True,
+                    key="sound_clash_check_suffix",
+                )
+            elif filter_mode_label == "ไม่กันเสียงชน (Allow Overlap)":
+                filter_mode = "none"
+                check_prefix = False
+                check_suffix = False
+            else:
+                filter_mode = "phonetic"
+                check_prefix = True
+                check_suffix = True
+
             st.markdown(
-                '<div class="sound-clash-hint">เอาติ๊กพยางค์ต้นออกได้ หากต้องการตั้งชื่อคล้องจองในครอบครัว</div>',
+                '<div class="sound-clash-hint">เลือก Phonetic เพื่อกันเสียงชนทุกตำแหน่ง, Orthographic เพื่อตั้งชื่อคล้องจองเฉพาะส่วนในครอบครัว (เช่น กนกพร vs กนกวรรณ), หรือ Allow Overlap เพื่ออนุญาตให้เสียงและพยางค์ซ้ำได้</div>',
                 unsafe_allow_html=True,
             )
 
@@ -2635,8 +2656,8 @@ def main() -> None:
         api_key_candidates=api_key_candidates,
         chunk_lookup=chunk_lookup,
         media_uris=media_uris,
+        filter_mode=filter_mode,
         check_prefix=check_prefix,
-        check_middle=check_middle,
         check_suffix=check_suffix,
     )
 

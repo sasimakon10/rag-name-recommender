@@ -46,6 +46,7 @@ from src.llm_client import (
     is_rate_limit_429 as _is_rate_limit_429,
     is_transient_503 as _is_transient_503,
     mark_embedding_api_call,
+    sanitize_error_text,
     wait_before_api_call,
 )
 from src.name_validator import (
@@ -140,8 +141,8 @@ class NameSynthesizer:
         top_existing: int,
         retrieved_chunks: list[dict[str, Any]],
         enable_synthesis: bool,
+        filter_mode: str = "phonetic",
         check_prefix: bool = True,
-        check_middle: bool = True,
         check_suffix: bool = True,
     ) -> str:
         min_syl, max_syl = syllable_range
@@ -160,6 +161,12 @@ class NameSynthesizer:
             for c in retrieved_chunks
         ]
 
+        mode_norm = (filter_mode or "phonetic").strip().lower()
+        if mode_norm not in ("phonetic", "orthographic", "none"):
+            raise ValueError(
+                f"Unsupported filter_mode '{filter_mode}'. Choose 'phonetic', 'orthographic', or 'none'."
+            )
+
         avoid_block = "ไม่มีตัวละครเดิมในเรื่อง"
         if existing_character_names:
             avoid_lines = []
@@ -168,29 +175,57 @@ class NameSynthesizer:
                     ex_name, name_lookup=self.retriever.name_lookup
                 )
                 pos_rules: list[str] = [f"ห้ามใช้ชื่อซ้ำตรงตัวกับ '{prof['name']}'"]
-                if check_prefix and prof["first_syllable"]:
-                    pos_rules.append(f"ห้ามขึ้นต้นด้วยพยางค์ '{prof['first_syllable']}'")
-                if check_suffix and prof["last_syllable"]:
-                    pos_rules.append(f"ห้ามลงท้ายด้วยพยางค์ '{prof['last_syllable']}'")
-                if check_middle and prof["soundex"]:
-                    pos_rules.append(f"soundex={prof['soundex']}")
+                if mode_norm == "phonetic":
+                    if prof["first_syllable"]:
+                        pos_rules.append(f"ห้ามขึ้นต้นด้วยพยางค์ '{prof['first_syllable']}'")
+                    if prof["last_syllable"]:
+                        pos_rules.append(f"ห้ามลงท้ายด้วยพยางค์ '{prof['last_syllable']}'")
+                    if prof["soundex"]:
+                        pos_rules.append(f"soundex={prof['soundex']}")
+                elif mode_norm == "orthographic":
+                    if check_prefix and prof["first_syllable"]:
+                        pos_rules.append(f"ห้ามขึ้นต้นด้วยพยางค์ '{prof['first_syllable']}'")
+                    elif not check_prefix:
+                        pos_rules.append(f"อนุญาตให้ตั้งชื่อขึ้นต้นคล้องจองกับ '{prof['name']}' ได้")
+                    if check_suffix and prof["last_syllable"]:
+                        pos_rules.append(f"ห้ามลงท้ายด้วยพยางค์ '{prof['last_syllable']}'")
+                    elif not check_suffix:
+                        pos_rules.append(f"อนุญาตให้ตั้งชื่อลงท้ายคล้องจองกับ '{prof['name']}' ได้")
+                else:
+                    pos_rules.append("อนุญาตให้มีเสียงหรือพยางค์ซ้ำได้ตามความเหมาะสมของบริบท")
                 avoid_lines.append(
                     f"- {prof['name']} (คำอ่าน: {prof['pronunciation']}, {', '.join(pos_rules)})"
                 )
             avoid_block = "\n".join(avoid_lines)
 
-        clash_positions: list[str] = []
-        if check_prefix:
-            clash_positions.append("พยางค์แรก")
-        if check_suffix:
-            clash_positions.append("พยางค์สุดท้าย")
-        if check_middle:
-            clash_positions.append("เสียงพ้องตาม soundex")
-        clash_instruction = (
-            f"ห้ามมี{' หรือ '.join(clash_positions)}ซ้ำกับตัวละครเดิมในเรื่อง"
-            if clash_positions
-            else "ห้ามใช้ชื่อซ้ำตรงตัวกับตัวละครเดิมในเรื่อง (อนุญาตให้ตั้งชื่อคล้องจองพยางค์ต้น/ท้ายร่วมกันได้)"
-        )
+        if mode_norm == "phonetic":
+            clash_instruction = (
+                "ห้ามมีพยางค์แรก พยางค์สุดท้าย หรือเสียงพ้องตาม soundex ซ้ำกับตัวละครเดิมในเรื่อง"
+            )
+        elif mode_norm == "none":
+            clash_instruction = (
+                "ห้ามใช้ชื่อซ้ำตรงตัวกับตัวละครเดิมในเรื่อง "
+                "(โหมดไม่กันเสียงชน: สามารถตั้งชื่อที่มีเสียงพ้อง พยางค์ต้น กลาง หรือท้ายซ้ำกับตัวละครเดิมได้ตามความเหมาะสมของบริบท)"
+            )
+        elif not check_prefix and check_suffix:
+            clash_instruction = (
+                "ห้ามใช้ชื่อซ้ำตรงตัว และห้ามลงท้ายซ้ำกับตัวละครเดิมในเรื่อง "
+                "(อนุญาตให้ตั้งชื่อขึ้นต้นคล้องจองกับตัวละครเดิมในครอบครัวได้ แต่ห้ามลงท้ายซ้ำ)"
+            )
+        elif check_prefix and not check_suffix:
+            clash_instruction = (
+                "ห้ามใช้ชื่อซ้ำตรงตัว และห้ามขึ้นต้นซ้ำกับตัวละครเดิมในเรื่อง "
+                "(อนุญาตให้ตั้งชื่อลงท้ายคล้องจองกับตัวละครเดิมได้ แต่ห้ามขึ้นต้นซ้ำ)"
+            )
+        elif check_prefix and check_suffix:
+            clash_instruction = (
+                "ห้ามใช้ชื่อซ้ำตรงตัว และห้ามขึ้นต้นหรือลงท้ายซ้ำกับตัวละครเดิมในเรื่อง"
+            )
+        else:
+            clash_instruction = (
+                "ห้ามใช้ชื่อซ้ำตรงตัวกับตัวละครเดิมในเรื่อง "
+                "(อนุญาตให้ตั้งชื่อคล้องจองพยางค์ต้น/ท้ายร่วมกันได้)"
+            )
 
         synthesis_instructions = (
             f"""2) **synthesized_candidates**: สร้างชื่อตัวละครใหม่จำนวน **{SYNTHESIS_CANDIDATE_POOL} ตัวเลือก** (สร้างเผื่อการคัดกรอง) โดยปฏิบัติตามกฎเหล่านี้อย่างเคร่งครัด:
@@ -246,8 +281,8 @@ class NameSynthesizer:
         top_existing: int = 5,
         top_synthesized: int = 3,
         enable_synthesis: bool = True,
+        filter_mode: str = "phonetic",
         check_prefix: bool = True,
-        check_middle: bool = True,
         check_suffix: bool = True,
     ) -> dict[str, Any]:
         """Retrieve Top-20 chunks, enforce Refusal Guardrail, call Gemini once, and validate outputs."""
@@ -271,8 +306,8 @@ class NameSynthesizer:
             min_syllables=min_syl,
             max_syllables=max_syl,
             candidate_pool_size=RETRIEVAL_POOL_SIZE,
+            filter_mode=filter_mode,
             check_prefix=check_prefix,
-            check_middle=check_middle,
             check_suffix=check_suffix,
         )
         new_embed_calls = len(self.retriever._query_embedding_cache) - cache_before
@@ -290,6 +325,8 @@ class NameSynthesizer:
                 "min_cosine_threshold": retrieval.min_cosine_threshold,
                 "is_low_confidence": True,
                 "guardrail_message": retrieval.guardrail_message,
+                "is_rag_fallback": False,
+                "rag_fallback_reason": None,
                 "llm_calls_used": 0,
                 "model_used": None,
                 "retrieved_top_k_count": 0,
@@ -316,11 +353,58 @@ class NameSynthesizer:
             top_existing=top_existing,
             retrieved_chunks=retrieved_chunks,
             enable_synthesis=enable_synthesis,
+            filter_mode=filter_mode,
             check_prefix=check_prefix,
-            check_middle=check_middle,
             check_suffix=check_suffix,
         )
-        llm_output = self._call_llm_structured(prompt)
+        try:
+            llm_output = self._call_llm_structured(prompt)
+        except Exception as exc:
+            safe_err = sanitize_error_text(
+                str(exc), getattr(getattr(self, "llm_client", None), "_api_key", None)
+            )
+            print(
+                f"  [Synthesizer] All LLM models failed ({safe_err[:160]}); "
+                "activating Graceful RAG Fallback.",
+                flush=True,
+            )
+            fallback_existing = [
+                {
+                    "chunk_id": c.get("chunk_id"),
+                    "name": c.get("name"),
+                    "pronunciation": c.get("pronunciation"),
+                    "syllable_count": c.get("syllable_count"),
+                    "meaning": c.get("meaning"),
+                    "gender": c.get("gender"),
+                    "gender_tier_label": c.get("gender_tier_label", ""),
+                    "reason": "คัดเลือกจากคลังข้อมูล RAG โดยตรง (ผ่านการกรองเสียงชนและช่วงพยางค์แล้ว)",
+                }
+                for c in retrieved_chunks[:top_existing]
+            ]
+            return {
+                "query": query,
+                "target_gender": target_gender,
+                "syllable_range": [min_syl, max_syl],
+                "existing_character_names": list(existing_character_names or []),
+                "max_raw_cosine": retrieval.max_raw_cosine_score,
+                "min_cosine_threshold": retrieval.min_cosine_threshold,
+                "is_low_confidence": False,
+                "guardrail_message": None,
+                "is_rag_fallback": True,
+                "rag_fallback_reason": safe_err,
+                "llm_calls_used": 0,
+                "model_used": None,
+                "retrieved_top_k_count": len(retrieved_chunks),
+                "retrieved_chunk_ids": allowed_chunk_ids,
+                "existing_recommendations": fallback_existing,
+                "rejected_existing_recommendations": [],
+                "synthesized_names": [],
+                "rejected_synthesized": [],
+                "extra_valid_synthesized_count": 0,
+                "sound_clash_rejected_log": retrieval.sound_clash_rejected_log,
+                "syllable_rejected_log": retrieval.syllable_rejected_log,
+            }
+
         llm_calls_used = 1
         actual_model_used = self._last_model_used or self.model_name
 
@@ -344,8 +428,8 @@ class NameSynthesizer:
                 syllable_range=(min_syl, max_syl),
                 corpus_names=self._corpus_names,
                 name_lookup=self.retriever.name_lookup,
+                filter_mode=filter_mode,
                 check_prefix=check_prefix,
-                check_middle=check_middle,
                 check_suffix=check_suffix,
             )
             selected_synth = valid_synth_all[:top_synthesized]
@@ -364,6 +448,8 @@ class NameSynthesizer:
             "min_cosine_threshold": retrieval.min_cosine_threshold,
             "is_low_confidence": False,
             "guardrail_message": None,
+            "is_rag_fallback": False,
+            "rag_fallback_reason": None,
             "llm_calls_used": llm_calls_used,
             "model_used": actual_model_used,
             "retrieved_top_k_count": len(retrieved_chunks),
@@ -391,8 +477,8 @@ def recommend_and_synthesize(
     enable_synthesis: bool = True,
     *,
     synthesizer: NameSynthesizer | None = None,
+    filter_mode: str = "phonetic",
     check_prefix: bool = True,
-    check_middle: bool = True,
     check_suffix: bool = True,
 ) -> dict[str, Any]:
     """Module-level entrypoint matching Step 2.2 specification, reusing a cached NameSynthesizer."""
@@ -406,8 +492,8 @@ def recommend_and_synthesize(
             top_existing=top_existing,
             top_synthesized=top_synthesized,
             enable_synthesis=enable_synthesis,
+            filter_mode=filter_mode,
             check_prefix=check_prefix,
-            check_middle=check_middle,
             check_suffix=check_suffix,
         )
     if _DEFAULT_SYNTHESIZER is None:
@@ -420,7 +506,7 @@ def recommend_and_synthesize(
         top_existing=top_existing,
         top_synthesized=top_synthesized,
         enable_synthesis=enable_synthesis,
+        filter_mode=filter_mode,
         check_prefix=check_prefix,
-        check_middle=check_middle,
         check_suffix=check_suffix,
     )

@@ -127,8 +127,8 @@ class StoryNamingPipeline:
         top_synthesized: int = 3,
         enable_synthesis: bool = True,
         selection_strategy: SelectionStrategy = "existing_top1",
+        filter_mode: str = "phonetic",
         check_prefix: bool = True,
-        check_middle: bool = True,
         check_suffix: bool = True,
     ) -> dict[str, Any]:
         """Analyze story (or load cached JSON) and sequentially name all unnamed characters."""
@@ -194,8 +194,8 @@ class StoryNamingPipeline:
                 top_existing=top_existing,
                 top_synthesized=top_synthesized,
                 enable_synthesis=enable_synthesis,
+                filter_mode=filter_mode,
                 check_prefix=check_prefix,
-                check_middle=check_middle,
                 check_suffix=check_suffix,
             )
 
@@ -256,8 +256,8 @@ class StoryNamingPipeline:
         top_synthesized: int = 3,
         enable_synthesis: bool = True,
         selection_strategy: SelectionStrategy = "existing_top1",
+        filter_mode: str = "phonetic",
         check_prefix: bool = True,
-        check_middle: bool = True,
         check_suffix: bool = True,
     ) -> dict[str, Any]:
         """Run sequential naming for baseline single-keyword queries with incremental JSON saving."""
@@ -305,8 +305,8 @@ class StoryNamingPipeline:
                 top_existing=top_existing,
                 top_synthesized=top_synthesized,
                 enable_synthesis=enable_synthesis,
+                filter_mode=filter_mode,
                 check_prefix=check_prefix,
-                check_middle=check_middle,
                 check_suffix=check_suffix,
             )
 
